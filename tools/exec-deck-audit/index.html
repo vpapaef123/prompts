@@ -288,12 +288,22 @@ table.bank{min-width:600px}
             <input id="f-bu" type="text" placeholder="Cement, Southern Europe">
           </div>
           <div class="f">
-            <label for="f-juris">Regulatory jurisdiction</label>
+            <label for="f-juris">Which committee</label>
             <select id="f-juris">
-              <option value="eu">EU</option>
-              <option value="us">United States</option>
-              <option value="both" selected>EU + United States</option>
+              <option value="eu" selected>EU committee</option>
+              <option value="us">US committee</option>
+              <option value="both">Group / board (EU + US)</option>
               <option value="other">Neither / other</option>
+            </select>
+          </div>
+          <div class="f">
+            <label for="f-basis">Return basis in the deck</label>
+            <select id="f-basis">
+              <option>Not stated in the deck</option>
+              <option>After-tax, nominal</option>
+              <option>After-tax, real</option>
+              <option>Pre-tax, nominal</option>
+              <option>Pre-tax, real</option>
             </select>
           </div>
           <div class="f">
@@ -475,7 +485,12 @@ var BANK = [
   ["COO","Does this trigger New Source Review, and what did you assume for permitting duration?","A written NSR applicability determination or the counsel opinion behind it","us"],
   ["Strategy Director","What is landed import parity in this market, and does this move us against it?","Delivered cost vs landed imported clinker or cement at current freight","us"],
   ["CSO","Without a federal carbon price, who actually pays us for this carbon reduction?","The named state programme, procurement rule or customer contract, with its legal durability","us"],
-  ["Board member","If the tax credit disappears in the next administration, is this still a yes?","NPV with and without 45Q/48C, and the decision that follows each","us"]
+  ["Board member","If the tax credit disappears in the next administration, is this still a yes?","NPV with and without 45Q/48C, and the decision that follows each","us"],
+  ["CFO","Is that IRR after-tax, nominal, and discounted at the group hurdle? Say which.","The basis printed on the slide, with the pre-tax figure alongside it as secondary"],
+  ["CFO","Where is the tax shield - in the cash flows or in the discount rate?","Depreciation schedule visible in the model and the hurdle left untouched"],
+  ["CFO","Are you carrying a country risk premium on top of cash flows that already carry that risk?","Either the premium or the cash flow adjustment, never both, with the choice stated"],
+  ["Board member","If this same project sat in the other region, would it still clear the hurdle?","The case restated with the other jurisdiction's tax, carbon cost and permitting timeline"],
+  ["Strategy Director","Is this the best use of the group's next hundred million, or only the best thing this region brought us?","Ranking against the projects the other regional committee is approving this cycle"]
 ];
 
 /* ---------- pre-flight checks ---------- */
@@ -513,6 +528,12 @@ var CHECKS = [
   {g:"Execution", w:2, l:"KPIs with targets", f:has(/\bkpi|target of|measured by|success criteria|tracked (monthly|weekly)/i)},
   {g:"Execution", w:2, l:"Dependencies / critical path", f:has(/dependenc|prerequisite|critical path|long[- ]lead/i)},
   {g:"Execution", w:1, l:"Resource and capability plan", f:has(/\bfte\b|headcount|resourc|capabilit|recruit|training/i)},
+
+  {g:"Return basis", w:3, l:"After-tax or pre-tax declared", f:has(/after[- ]tax|pre[- ]tax|post[- ]tax/i)},
+  {g:"Return basis", w:2, l:"Tax shield located in the cash flows", f:has(/tax shield|depreciation|\bmacrs\b|effective tax|tax rate of/i)},
+  {g:"Return basis", w:2, l:"Real or nominal declared", f:has(/\bnominal\b|real terms|in real |constant (price|currency)|inflation assum/i)},
+  {g:"Return basis", w:2, l:"Asset life or terminal value", f:has(/asset life|useful life|terminal value|residual value|\b(15|20|25|30)[ -]year/i)},
+  {g:"Return basis", w:1, l:"FX basis for cross-border cash flows", f:has(/\bfx\b|exchange rate|currency basis|translated at|eur\/usd|usd\/eur/i)},
 
   {g:"EU exposure", j:"eu", w:3, l:"Free allocation phase-out handled", f:has(/free allocation|phase[- ]?out|phase[- ]?down|allocation schedule/i)},
   {g:"EU exposure", j:"eu", w:3, l:"CBAM addressed", f:has(/cbam|border adjustment|carbon border/i)},
@@ -588,7 +609,7 @@ var EXAMPLE_DECK = [
 var EXAMPLE_BRIEF = {
   title:"Kiln 4 alternative fuel & SCM upgrade", type:"Decarbonisation / ETS-CBAM",
   ask:"EUR 48m", hurdle:"9.5%", payback:"4 yrs", bu:"Cement, Southern Europe",
-  decision:"Approve funding (full release)", mins:"20"
+  decision:"Approve funding (full release)", mins:"20", juris:"eu", basis:"Not stated in the deck"
 };
 var EXAMPLE = {
   verdict:{call:"REWORK", one_line:"The engineering is credible and the carbon logic is directionally right, but the case rests on a 62% TSR that no plant in the group has held for a full year, and the carbon price used is the spot price rather than a forward curve. On these numbers the committee cannot distinguish a EUR 48m investment from a EUR 48m bet on EUA prices.", board_readiness:41, confidence:"medium"},
@@ -725,6 +746,18 @@ var JURIS_US = [
 "- MSHA governs quarry and plant safety with its own inspection regime, and aggregates permitting plus community consent is routinely slower than the capital approval itself."
 ].join("\n");
 
+var CONVENTION = [
+"CAPITAL CONVENTION (the house rule this review enforces - flag every departure from it inside the financial case dimension):",
+"- One group hurdle rate, applied after-tax, in nominal terms, to after-tax free cash flow. Regional committees may sit separately, but a project in Ohio and a project in Bavaria must remain comparable at group level, or capital is being allocated on differences in convention rather than differences in merit.",
+"- Jurisdiction differences belong in the CASH FLOWS, never in the discount rate. Tax rates, MACRS or local depreciation, carbon cost or carbon credit, permit delay, grant and tax-credit income are all modelled cash items. A US case that moves its tax shield into a lower hurdle, or an EU case that buries carbon cost in a risk premium, has hidden the assumption where nobody can test it.",
+"- A country or currency risk premium on the discount rate is legitimate only for genuine sovereign or convertibility exposure, and only where that risk is not already in the cash flows. Applying both is double counting and typically manufactures 200-400 basis points of phantom hurdle that kills sound projects.",
+"- Real and nominal must not be mixed. Nominal cash flows at a nominal rate, or real at real. A nominal rate applied to real cash flows understates the return; the reverse flatters it. If the deck does not say which it is, that is a finding on its own.",
+"- Cross-border cases must state the FX basis and whether the exposure is translated or transactional.",
+"- A pre-tax IRR is acceptable only as a secondary figure shown alongside the after-tax number, and never as the figure compared to a hurdle rate.",
+"- Where the return basis stated in the brief conflicts with what the deck shows, say so explicitly and state which number the committee will actually use.",
+"- Separate regional committees create one structural blind spot: neither sees the group-level ranking of competing capital uses. Where the deck argues merit only against regional peers, say so - the question 'is this the best use of the group's next hundred million' is the one nobody in that room is positioned to ask."
+].join("\n");
+
 function jurisBlock(){
   var j = ($("f-juris") ? $("f-juris").value : "eu");
   if(j === "eu") return "\n\n" + JURIS_EU;
@@ -761,7 +794,8 @@ function brief(){
   p.push("Hurdle rate / WACC: " + str($("f-hurdle").value,"(not stated)"));
   p.push("Payback target: " + str($("f-payback").value,"(not stated)"));
   p.push("Business unit / geography: " + str($("f-bu").value,"(not stated)"));
-  p.push("Regulatory jurisdiction: " + ({eu:"European Union",us:"United States",both:"European Union and United States",other:"Neither EU nor US"}[$("f-juris").value] || "European Union"));
+  p.push("Committee being presented to: " + ({eu:"EU regional investment committee",us:"US regional investment committee",both:"Group board / global committee, EU and US exposure",other:"Committee outside EU and US"}[$("f-juris").value] || "EU regional investment committee"));
+  p.push("Return basis stated by the presenter: " + $("f-basis").value);
   p.push("Decision requested: " + $("f-decision").value);
   p.push("Time in the room: " + str($("f-mins").value,"(not stated)") + " minutes");
   p.push("In the room: " + (per.length? per.join(", ") : "full executive committee"));
@@ -774,7 +808,7 @@ function deckBlock(limit){
   return "DECK CONTENT (text extracted from " + S.name + (S.pages? ", " + S.pages + " pages/slides":"") + (cut? "; TRUNCATED to fit - say so if it affects your read":"") + "):\n\"\"\"\n" + t + "\n\"\"\"";
 }
 function promptA(){
-  return COMMON_RULES + "\n" + SECTOR + jurisBlock() + "\n\n" + brief() + "\n\n" + deckBlock(26000) + "\n\n" +
+  return COMMON_RULES + "\n" + SECTOR + jurisBlock() + "\n\n" + CONVENTION + "\n\n" + brief() + "\n\n" + deckBlock(26000) + "\n\n" +
   "TASK A - verdict, scorecard, strengths, weaknesses, approval risks.\n" +
   "Reply with only a JSON object, no prose around it:\n" +
   '{"verdict":{"call":"APPROVE"|"APPROVE_WITH_CONDITIONS"|"REWORK"|"REJECT","one_line":"3-4 sentences: what the case rests on and whether it survives contact with this committee","board_readiness":0-100,"confidence":"low"|"medium"|"high"},' +
@@ -786,7 +820,7 @@ function promptA(){
   "3-5 strengths, 4-7 weaknesses, 3-6 red flags. Order weaknesses and red flags by what most threatens approval.";
 }
 function promptB(){
-  return COMMON_RULES + "\n" + SECTOR + jurisBlock() + "\n\n" + brief() + "\n\n" + deckBlock(22000) + "\n\n" +
+  return COMMON_RULES + "\n" + SECTOR + jurisBlock() + "\n\n" + CONVENTION + "\n\n" + brief() + "\n\n" + deckBlock(22000) + "\n\n" +
   "TASK B - the interrogation and the fix list.\n" +
   "Reply with only a JSON object, no prose around it:\n" +
   '{"questions":[{"persona":"CFO|CEO|COO|Board member|Strategy Director|Transformation Lead|CSO|Commercial Director","question":"asked in that executive\'s own voice, blunt","why":"what it is really testing","good":"what a good answer contains"}],' +
@@ -800,7 +834,7 @@ function promptB(){
   "The room_plan sequence must fit the stated minutes in the room and must put the decision and the number in the first two minutes. Pre-empt an objection only where raising it yourself buys credibility; otherwise park it.";
 }
 function fullPrompt(){
-  return COMMON_RULES + "\n" + SECTOR + jurisBlock() + "\n\n" + brief() + "\n\n" +
+  return COMMON_RULES + "\n" + SECTOR + jurisBlock() + "\n\n" + CONVENTION + "\n\n" + brief() + "\n\n" +
   "The deck is attached to this conversation. Review the attached file directly - read the charts and figures, not only the text.\n\n" +
   "Produce, in this order, with headings:\n" +
   "1. VERDICT - approve / approve with conditions / rework / reject, in one paragraph, plus a board-readiness score out of 100.\n" +
@@ -883,7 +917,7 @@ function renderBank(){
     bh.appendChild(tr);
   });
   var note = $("bank-note");
-  if(note) note.textContent = n + " questions for this jurisdiction. Answer them before you present, every time.";
+  if(note) note.textContent = n + " questions for this committee. Answer them before you walk in, every time.";
 }
 
 /* ---------- result render ---------- */
@@ -1076,7 +1110,7 @@ function toMarkdown(){
   L.push("# Kiln Gate Review - " + (str($("f-title").value,"Untitled submission")));
   L.push("");
   L.push("Source: " + S.name + (S.pages? " (" + S.pages + " pages/slides)":"") + "  ");
-  L.push("Ask: " + str($("f-ask").value,"n/a") + " | Hurdle: " + str($("f-hurdle").value,"n/a") + " | Decision: " + $("f-decision").value + " | Jurisdiction: " + $("f-juris").value.toUpperCase());
+  L.push("Ask: " + str($("f-ask").value,"n/a") + " | Hurdle: " + str($("f-hurdle").value,"n/a") + " (" + $("f-basis").value + ") | Decision: " + $("f-decision").value + " | Committee: " + $("f-juris").value.toUpperCase());
   L.push("");
   L.push("## Verdict: " + str(v.call,"n/a").replace(/_/g," "));
   L.push("Board readiness " + clamp(v.board_readiness,0,100) + "/100 | confidence " + str(v.confidence,"n/a"));
@@ -1320,7 +1354,7 @@ function mount(){
     }, 260);
   });
 
-  ["f-title","f-type","f-ask","f-hurdle","f-payback","f-bu","f-decision","f-mins","f-juris"].forEach(function(id){
+  ["f-title","f-type","f-ask","f-hurdle","f-payback","f-bu","f-decision","f-mins","f-juris","f-basis"].forEach(function(id){
     $(id).addEventListener("change", function(){
       try{ localStorage.setItem("kgr."+id, $(id).value); }catch(e){}
     });
@@ -1376,7 +1410,7 @@ function mount(){
     var saved = localStorage.getItem("kgr.deck");
     if(saved && saved.trim()){ $("deck").value = saved; S.deckText = saved; S.name = "saved draft"; }
     else { $("deck").value = EXAMPLE_DECK; S.deckText = EXAMPLE_DECK; S.name = "example deck"; S.pages = 12; }
-    ["f-title","f-type","f-ask","f-hurdle","f-payback","f-bu","f-decision","f-mins","f-juris"].forEach(function(id){
+    ["f-title","f-type","f-ask","f-hurdle","f-payback","f-bu","f-decision","f-mins","f-juris","f-basis"].forEach(function(id){
       var v = localStorage.getItem("kgr."+id); if(v) $(id).value = v;
     });
   }catch(e){}
