@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.19",
+  "version": "1.0.0",
+  "id": "92bcf652-b40b-4c32-b72a-a7899ebc7131",
+  "developer": {
+    "name": "REPLACE WITH YOUR ORGANISATION",
+    "websiteUrl": "https://example.com",
+    "privacyUrl": "https://example.com/privacy",
+    "termsOfUseUrl": "https://example.com/terms"
+  },
+  "packageName": "com.example.kilngatereview",
+  "name": {
+    "short": "Kiln Gate Review",
+    "full": "Kiln Gate Review - exec committee deck audit"
+  },
+  "description": {
+    "short": "Audits a deck the way your investment committee will.",
+    "full": "Kiln Gate Review audits a capital or transformation submission for heavy building materials - cement and clinker, ready-mix concrete, aggregates, dry mortars and building chemicals - with the combined lens of Board Member, CEO, CFO, COO, Strategy Director, Transformation Lead and Chief Sustainability Officer. It is written for the person presenting the deck upward: it returns a verdict, a weighted scorecard, the objections the deck will attract, a room plan for the slot you have, and a fix list with the exact missing figures. It enforces one capital convention - after-tax, nominal, one group hurdle, jurisdiction differences in the cash flows rather than the discount rate - and carries separate EU and US regulatory context. Industry benchmarks it cites are reference ranges to challenge a deck against, not verified figures for any company."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#B8431A",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "kilnGateReview",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "permissions": [
+    "identity",
+    "messageTeamMembers"
+  ],
+  "validDomains": []
+}

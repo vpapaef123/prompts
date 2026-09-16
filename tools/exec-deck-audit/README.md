@@ -76,6 +76,15 @@ standing question bank, and the regulatory block appended to the reviewer prompt
 Every policy item is framed as "verify current status". Both regimes have moved
 repeatedly, and a deck that treats either as static is itself a finding.
 
+## Microsoft Copilot export
+
+`copilot/` carries the same reviewer as a Microsoft 365 agent: a paste-ready
+prompt, Copilot Studio instructions, and a packaged declarative agent
+(`kiln-gate-review-agent.zip`). The prompt layer ports in full and gains the
+ability to read the real PPTX or PDF including charts. The deterministic
+pre-flight scan does not port — it is regex, and an agent judging the same
+checklist will not score the same deck identically twice. See `copilot/README.md`.
+
 ## Sector reference ranges
 
 The prompt carries industry typicals for cement and aggregates (specific thermal
