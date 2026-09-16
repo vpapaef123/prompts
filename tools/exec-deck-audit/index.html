@@ -1,0 +1,1224 @@
+<title>Kiln Gate Review</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+:root{
+  --ground:#EBECE8; --surface:#FBFBF9; --surface-2:#F2F3EF; --surface-3:#E3E5DF;
+  --ink:#15181A; --ink-2:#414745; --muted:#6D746F;
+  --rule:#D5D8D1; --rule-2:#BFC3BA;
+  --ember:#B8431A; --ember-ink:#8E3313; --ember-soft:#F4E3DB;
+  --good:#2C6A4C; --good-soft:#DFEDE4;
+  --warn:#8A6410; --warn-soft:#F1E8D3;
+  --crit:#8E1C14; --crit-soft:#F5DDDA;
+  --steel:#33505E;
+  --shadow:0 1px 2px rgba(20,24,20,.06), 0 8px 24px -16px rgba(20,24,20,.35);
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#121412; --surface:#1A1D1A; --surface-2:#212421; --surface-3:#2A2E29;
+    --ink:#EAE8E2; --ink-2:#C0C3BB; --muted:#8C928B;
+    --rule:#2E322D; --rule-2:#3F443E;
+    --ember:#E07B4D; --ember-ink:#F0A582; --ember-soft:#362017;
+    --good:#6BBE93; --good-soft:#16301F;
+    --warn:#D3A550; --warn-soft:#31280F;
+    --crit:#E4756A; --crit-soft:#3A1916;
+    --steel:#8FB3C4;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#121412; --surface:#1A1D1A; --surface-2:#212421; --surface-3:#2A2E29;
+  --ink:#EAE8E2; --ink-2:#C0C3BB; --muted:#8C928B;
+  --rule:#2E322D; --rule-2:#3F443E;
+  --ember:#E07B4D; --ember-ink:#F0A582; --ember-soft:#362017;
+  --good:#6BBE93; --good-soft:#16301F;
+  --warn:#D3A550; --warn-soft:#31280F;
+  --crit:#E4756A; --crit-soft:#3A1916;
+  --steel:#8FB3C4;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.9);
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.015em}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:0 64px}
+.mast{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--ground) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin-inline:-20px;padding-inline:20px}
+.mast-in{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px}
+.brandmark{display:flex;align-items:center;gap:10px;margin-right:auto}
+.kiln{width:26px;height:26px;flex:none}
+.brand-t{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.02em;line-height:1.1}
+.brand-s{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sec{margin-top:34px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--rule-2);padding-bottom:8px;margin-bottom:18px}
+.sec-head h2{font-size:21px;font-weight:700}
+.sec-head .note{font-size:12.5px;color:var(--muted);margin-left:auto}
+
+.btn{border:1px solid var(--rule-2);background:var(--surface);border-radius:3px;padding:9px 14px;font-weight:600;font-size:13.5px;cursor:pointer;transition:background .12s,border-color .12s}
+.btn:hover{background:var(--surface-2);border-color:var(--muted)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-p{background:var(--ember);border-color:var(--ember);color:#fff}
+.btn-p:hover{background:var(--ember-ink);border-color:var(--ember-ink)}
+:root[data-theme="dark"] .btn-p,:root:not([data-theme="light"]) .btn-p{color:#1A0E08}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .btn-p{color:#fff}}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+
+.grid-intake{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+@media (max-width:820px){.grid-intake{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:16px}
+.panel>h3{font-size:13px;font-family:var(--mono);font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+.drop{border:1.5px dashed var(--rule-2);border-radius:4px;padding:18px;text-align:center;background:var(--surface-2);cursor:pointer;transition:border-color .12s,background .12s}
+.drop.over{border-color:var(--ember);background:var(--ember-soft)}
+.drop b{font-family:var(--display);font-weight:700}
+.drop span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+textarea#deck{width:100%;min-height:190px;margin-top:12px;background:var(--surface-2);border:1px solid var(--rule);border-radius:3px;padding:11px;font-family:var(--mono);font-size:12.5px;line-height:1.55;resize:vertical}
+.deckbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.deckbar b{color:var(--ink-2);font-weight:600}
+
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+@media (max-width:420px){.fields{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:4px}
+.f.full{grid-column:1/-1}
+.f>label{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.f input,.f select{background:var(--surface-2);border:1px solid var(--rule);border-radius:3px;padding:7px 8px;font-size:13.5px;width:100%}
+.persona-box{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.pchip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-family:var(--body);text-transform:none;letter-spacing:0;color:var(--ink);border:1px solid var(--rule-2);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;background:var(--surface-2);user-select:none}
+.pchip input{accent-color:var(--ember);margin:0}
+.pchip.on{background:var(--ember-soft);border-color:var(--ember)}
+
+.runbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:14px 16px;border:1px solid var(--rule-2);border-radius:4px;background:var(--surface-3)}
+.runbar .status{font-family:var(--mono);font-size:12px;color:var(--muted);flex:1;min-width:180px}
+
+/* preflight */
+.pf-top{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start}
+@media (max-width:720px){.pf-top{grid-template-columns:1fr}}
+.meter{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:16px;text-align:center}
+.meter .n{font-family:var(--display);font-weight:800;font-size:46px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.meter .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.bar{height:6px;background:var(--surface-3);border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--ember);border-radius:99px}
+.pf-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.pf-g h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:7px}
+.pf-l{display:flex;flex-direction:column;gap:3px}
+.pf-i{display:flex;align-items:flex-start;gap:8px;font-size:13px;padding:3px 0}
+.dot{width:7px;height:7px;border-radius:2px;flex:none;margin-top:6px}
+.dot.ok{background:var(--good)}.dot.no{background:var(--crit)}
+.pf-i.no span{color:var(--ink)}
+.pf-i.ok span{color:var(--muted)}
+.weasel{margin-top:14px;font-size:13px;color:var(--ink-2);background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--warn);border-radius:3px;padding:10px 12px}
+.weasel b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);display:block;margin-bottom:4px}
+.wlist{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+
+/* verdict */
+.banner{display:flex;gap:10px;align-items:center;background:var(--warn-soft);border:1px solid var(--warn);border-radius:3px;padding:9px 12px;font-size:13px;margin-bottom:16px}
+.banner b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+.verdict{display:grid;grid-template-columns:1fr 260px;gap:0;border:1px solid var(--rule-2);border-radius:4px;overflow:hidden;background:var(--surface)}
+@media (max-width:760px){.verdict{grid-template-columns:1fr}}
+.v-main{padding:20px 22px;border-right:1px solid var(--rule)}
+@media (max-width:760px){.v-main{border-right:none;border-bottom:1px solid var(--rule)}}
+.v-call{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;line-height:1.05}
+.v-call.approve{color:var(--good)}.v-call.conditions{color:var(--warn)}.v-call.rework{color:var(--ember)}.v-call.reject{color:var(--crit)}
+.v-line{margin-top:10px;font-size:15px;color:var(--ink-2);max-width:62ch}
+.v-side{padding:20px 22px;display:flex;flex-direction:column;gap:14px;background:var(--surface-2)}
+.v-stat .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.v-stat .v{font-family:var(--display);font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+
+.score{margin-top:18px;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--surface)}
+.srow{display:grid;grid-template-columns:1fr 60px 130px;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--rule)}
+.srow:last-child{border-bottom:none}
+@media (max-width:640px){.srow{grid-template-columns:1fr 52px}.srow .scell{grid-column:1/-1}}
+.srow .sd{font-weight:600;font-size:14px}
+.srow .sg{font-size:12.5px;color:var(--muted);margin-top:2px;max-width:70ch}
+.srow .sn{font-family:var(--display);font-weight:700;font-size:20px;text-align:right;font-variant-numeric:tabular-nums}
+.strack{height:7px;background:var(--surface-3);border-radius:99px;overflow:hidden}
+.strack i{display:block;height:100%;border-radius:99px}
+.sw{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:right;margin-top:3px}
+
+.findings{display:grid;gap:10px;margin-top:4px}
+.fnd{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:13px 15px}
+.fnd.rail{border-left-width:3px}
+.fnd.high{border-left-color:var(--crit)}.fnd.medium{border-left-color:var(--warn)}.fnd.low{border-left-color:var(--muted)}
+.fnd h4{font-size:15px;font-weight:700;display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;padding:2px 6px;border-radius:2px;font-weight:500;white-space:nowrap}
+.tag.high{background:var(--crit-soft);color:var(--crit)}
+.tag.medium{background:var(--warn-soft);color:var(--warn)}
+.tag.low{background:var(--surface-3);color:var(--muted)}
+.tag.good{background:var(--good-soft);color:var(--good)}
+.tag.p{background:var(--ember-soft);color:var(--ember-ink)}
+.fnd dl{display:grid;grid-template-columns:78px 1fr;gap:4px 12px;margin:9px 0 0;font-size:13.5px}
+@media (max-width:520px){.fnd dl{grid-template-columns:1fr;gap:1px}.fnd dt{margin-top:7px}}
+.fnd dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.fnd dd{margin:0;color:var(--ink-2)}
+.fnd dd.num{font-family:var(--mono);font-size:12.5px;color:var(--ember-ink)}
+
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.q{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:13px 15px}
+.q .who{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ember-ink);margin-bottom:5px}
+.q .txt{font-size:14.5px;font-weight:500;line-height:1.45}
+.q .ans{font-size:12.5px;color:var(--muted);margin-top:7px;border-top:1px dotted var(--rule-2);padding-top:7px}
+
+.steps{display:grid;gap:8px;counter-reset:s}
+.step{display:grid;grid-template-columns:30px 1fr;gap:12px;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:12px 14px}
+.step .i{font-family:var(--display);font-weight:800;font-size:18px;color:var(--ember);font-variant-numeric:tabular-nums}
+.step .m{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.step .m b{color:var(--ink-2);font-weight:500}
+
+table.bank{width:100%;border-collapse:collapse;font-size:13.5px}
+table.bank th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:7px 10px;border-bottom:1px solid var(--rule-2)}
+table.bank td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.bank tr:last-child td{border-bottom:none}
+table.bank td.w{white-space:nowrap;font-family:var(--mono);font-size:11.5px;color:var(--ember-ink)}
+.scroller{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:4px}
+table.bank{min-width:600px}
+
+.foot{margin-top:38px;border-top:1px solid var(--rule-2);padding-top:16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.foot p{font-size:12px;color:var(--muted);max-width:60ch}
+.muted{color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:8px}
+.spin{display:inline-block;width:9px;height:9px;border:2px solid var(--ember);border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+
+<div class="mast">
+  <div class="mast-in">
+    <div class="brandmark">
+      <svg class="kiln" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 17.5 L20 8.5" stroke="var(--muted)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M2 17.5 L20 8.5" stroke="var(--surface)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <circle cx="20.2" cy="8.3" r="3" fill="var(--ember)"/>
+        <path d="M3 21 h18" stroke="var(--rule-2)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="brand-t">Kiln Gate Review</div>
+        <div class="brand-s">Exec committee deck audit &middot; heavy building materials</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="btn-example" type="button">Load example</button>
+      <button class="btn btn-p" id="btn-run" type="button">Run audit</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="sec" id="intake">
+    <div class="sec-head">
+      <span class="eyebrow">01</span>
+      <h2>Submission intake</h2>
+      <span class="note">Nothing leaves this page until you press Run audit.</span>
+    </div>
+    <div class="grid-intake">
+      <div class="panel">
+        <h3>The deck</h3>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a deck file">
+          <b>Drop a PDF, PPTX, DOCX or TXT</b>
+          <span>or click to choose &middot; text is extracted in your browser</span>
+        </div>
+        <input type="file" id="file" class="sr" accept=".pdf,.pptx,.docx,.txt,.md,.csv">
+        <textarea id="deck" spellcheck="false" placeholder="...or paste the deck text here, slide by slide. Keep slide numbers and titles - sequencing is part of what gets audited."></textarea>
+        <div class="deckbar">
+          <span>Source: <b id="m-name">example</b></span>
+          <span>Pages/slides: <b id="m-pages">--</b></span>
+          <span>Words: <b id="m-words">0</b></span>
+          <span>Figures per 1k words: <b id="m-dens">0</b></span>
+        </div>
+        <div class="hint" id="extract-note"></div>
+      </div>
+
+      <div class="panel">
+        <h3>The ask</h3>
+        <div class="fields">
+          <div class="f full">
+            <label for="f-title">Initiative</label>
+            <input id="f-title" type="text" placeholder="e.g. Kiln 4 alternative fuel &amp; SCM upgrade">
+          </div>
+          <div class="f">
+            <label for="f-type">Type</label>
+            <select id="f-type">
+              <option>Growth capex / new capacity</option>
+              <option>Plant upgrade / debottlenecking</option>
+              <option>Decarbonisation / ETS-CBAM</option>
+              <option>M&amp;A or divestment</option>
+              <option>Cost-out / operational excellence</option>
+              <option>Commercial / pricing programme</option>
+              <option>Digital / IT deployment</option>
+              <option>Quarry / reserves / permitting</option>
+              <option>Logistics / distribution network</option>
+              <option>Org restructuring / transformation</option>
+              <option>Real estate / land</option>
+            </select>
+          </div>
+          <div class="f">
+            <label for="f-ask">Capital ask</label>
+            <input id="f-ask" type="text" placeholder="EUR 48m">
+          </div>
+          <div class="f">
+            <label for="f-hurdle">Hurdle / WACC</label>
+            <input id="f-hurdle" type="text" placeholder="9.5%">
+          </div>
+          <div class="f">
+            <label for="f-payback">Payback target</label>
+            <input id="f-payback" type="text" placeholder="4 yrs">
+          </div>
+          <div class="f">
+            <label for="f-bu">Business unit / geography</label>
+            <input id="f-bu" type="text" placeholder="Cement, Southern Europe">
+          </div>
+          <div class="f">
+            <label for="f-decision">Decision requested</label>
+            <select id="f-decision">
+              <option>Approve funding (full release)</option>
+              <option>Approve stage gate / FEL-3 spend</option>
+              <option>Endorse strategy, funding later</option>
+              <option>Information / progress update</option>
+            </select>
+          </div>
+          <div class="f">
+            <label for="f-mins">Minutes in the room</label>
+            <input id="f-mins" type="text" placeholder="20">
+          </div>
+          <div class="f full">
+            <label>Who is in the room</label>
+            <div class="persona-box" id="personas"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="runbar">
+      <div class="status" id="status">Example audit loaded. Replace the deck text, then run your own.</div>
+      <div class="btn-row">
+        <button class="btn" id="btn-prompt" type="button">Copy full prompt</button>
+        <button class="btn" id="btn-export" type="button">Export report</button>
+        <button class="btn" id="btn-stop" type="button" hidden>Stop</button>
+      </div>
+    </div>
+    <div class="hint">Text extraction loses charts, layout and anything living in an image. For a full-fidelity review, use <b>Copy full prompt</b> and attach the original file in a Claude conversation.</div>
+  </section>
+
+  <section class="sec" id="pf">
+    <div class="sec-head">
+      <span class="eyebrow">02</span>
+      <h2>Pre-flight scan</h2>
+      <span class="note">Deterministic. Runs as you type. No model involved.</span>
+    </div>
+    <div class="pf-top">
+      <div class="meter">
+        <div class="n" id="pf-score">0</div>
+        <div class="l">Evidence cover</div>
+        <div class="bar"><i id="pf-bar" style="width:0%"></i></div>
+        <div class="l" id="pf-sub" style="margin-top:10px">0 of 0 markers present</div>
+      </div>
+      <div>
+        <div class="pf-groups" id="pf-groups"></div>
+        <div class="weasel" id="weasel" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="out">
+    <div class="sec-head">
+      <span class="eyebrow">03</span>
+      <h2>Committee verdict</h2>
+      <span class="note" id="verdict-note"></span>
+    </div>
+    <div id="example-banner" class="banner"><b>Example</b><span>Worked example from a cement upgrade case. Load your own deck and run the audit to replace it.</span></div>
+    <div id="verdict-host"></div>
+    <div class="score" id="score-host"></div>
+  </section>
+
+  <section class="sec" id="sec-strong">
+    <div class="sec-head"><span class="eyebrow">04</span><h2>What holds up</h2><span class="note">Lean on these. They are why anyone stays in the room.</span></div>
+    <div class="findings" id="strong-host"></div>
+  </section>
+
+  <section class="sec" id="sec-weak">
+    <div class="sec-head"><span class="eyebrow">05</span><h2>What gets attacked</h2><span class="note">The objection, why it lands, and the number that kills it.</span></div>
+    <div class="findings" id="weak-host"></div>
+  </section>
+
+  <section class="sec" id="sec-flags">
+    <div class="sec-head"><span class="eyebrow">06</span><h2>Approval risks</h2><span class="note">What quietly stalls a submission between meetings.</span></div>
+    <div class="findings" id="flag-host"></div>
+  </section>
+
+  <section class="sec" id="sec-q">
+    <div class="sec-head"><span class="eyebrow">07</span><h2>The questions you will get</h2><span class="note">Rehearse answers with numbers attached.</span></div>
+    <div class="qgrid" id="q-host"></div>
+  </section>
+
+  <section class="sec" id="sec-fix">
+    <div class="sec-head"><span class="eyebrow">08</span><h2>Fix list</h2><span class="note">Ordered by what moves the decision, not by slide number.</span></div>
+    <div class="steps" id="fix-host"></div>
+    <h3 style="font-size:15px;margin:20px 0 10px">Slides that are missing</h3>
+    <div class="findings" id="missing-host"></div>
+    <h3 style="font-size:15px;margin:20px 0 10px">Numbers to produce before the meeting</h3>
+    <div class="findings" id="numbers-host"></div>
+  </section>
+
+  <section class="sec" id="sec-next">
+    <div class="sec-head"><span class="eyebrow">09</span><h2>Next actions</h2><span class="note">Owner and date, or it does not exist.</span></div>
+    <div class="steps" id="next-host"></div>
+  </section>
+
+  <section class="sec" id="sec-bank">
+    <div class="sec-head"><span class="eyebrow">10</span><h2>Standing question bank</h2><span class="note">Sector-fixed. Answer these before you present, every time.</span></div>
+    <div class="scroller">
+      <table class="bank">
+        <thead><tr><th style="width:130px">Asked by</th><th>Question</th><th style="width:210px">A good answer contains</th></tr></thead>
+        <tbody id="bank-host"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="foot">
+    <p>Reference ranges built into the review are industry typicals for cement, ready-mix, aggregates and dry mortars. Verify against your own plant and market data before quoting any of them to a board.</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+"use strict";
+
+/* ---------- small helpers ---------- */
+function el(tag, cls, text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
+function $(id){ return document.getElementById(id); }
+function str(v, fb){ return (typeof v==="string" && v.trim()) ? v.trim() : (fb||""); }
+function arr(v){ return Array.isArray(v) ? v : []; }
+function clamp(n,a,b){ n=Number(n); if(!isFinite(n)) n=a; return Math.max(a,Math.min(b,n)); }
+function dl(pairs){
+  var d=el("dl");
+  for(var i=0;i<pairs.length;i++){
+    if(!pairs[i][1]) continue;
+    d.appendChild(el("dt",null,pairs[i][0]));
+    d.appendChild(el("dd", pairs[i][2]?"num":null, pairs[i][1]));
+  }
+  return d;
+}
+
+/* ---------- personas ---------- */
+var PERSONAS = [
+  {id:"board", label:"Board member", on:true},
+  {id:"ceo",   label:"CEO", on:true},
+  {id:"cfo",   label:"CFO", on:true},
+  {id:"coo",   label:"COO", on:true},
+  {id:"strategy", label:"Strategy Director", on:true},
+  {id:"transformation", label:"Transformation Lead", on:true},
+  {id:"sustainability", label:"Chief Sustainability Officer", on:true},
+  {id:"cro", label:"Commercial Director", on:false},
+  {id:"hse", label:"Group HSE", on:false}
+];
+
+/* ---------- standing question bank (works with no model at all) ---------- */
+var BANK = [
+  ["CFO","What is the IRR on the base case, and at what capacity utilisation does it fall below WACC?","Utilisation breakeven as a % of nameplate, IRR at that point"],
+  ["CFO","Is this growth capex or deferred maintenance wearing a growth label?","Split of the ask into sustaining vs expansion, with the maintenance backlog it absorbs"],
+  ["CFO","What does the do-nothing case cost us over five years?","Quantified counterfactual, not a qualitative risk statement"],
+  ["Board member","What is the replacement cost per tonne of capacity versus buying the same tonnes in the market?","EUR/t of capacity built vs recent regional transaction multiples"],
+  ["Board member","If demand comes in 15% below plan, what is the downside NPV and who decides to stop?","Downside case plus a named stop-gate and trigger metric"],
+  ["CEO","Why us, why now, and what happens if we wait two years?","Cost of delay in EUR, plus the competitor or regulatory clock driving it"],
+  ["COO","What is the kiln or plant availability assumption, and what is our actual last-24-months number?","Planned run factor vs actuals, with the gap explained"],
+  ["COO","How long is the ramp, and what is the production loss during tie-in and commissioning?","Ramp curve in months, lost tonnes, and how they are covered"],
+  ["COO","Who physically does this work while running the plant, and what else stops?","Named delivery resource and the displaced projects"],
+  ["Strategy Director","What is the market radius this serves, and what stops an importer or a nearer competitor from taking it?","Delivered cost position vs the two nearest competitors and the import parity price"],
+  ["Strategy Director","Is the demand forecast our own, or is it a consultant's national number applied to our catchment?","Bottom-up catchment demand with the named projects behind it"],
+  ["Transformation Lead","Which benefits are already in someone's budget, and which are new?","Benefit-to-budget traceability by cost centre and owner"],
+  ["Transformation Lead","What are the stage gates, and what evidence releases the next tranche of money?","Gate list with the number that must be proven at each"],
+  ["CSO","What does this do to specific CO2 per tonne of cementitious, and to our ETS/CBAM exposure?","kgCO2/t change, tonnes of allowances affected, EUR at the assumed carbon price"],
+  ["CSO","Does the fuel, SCM or raw material this depends on still exist at that price in 2032?","Supply availability and price curve for slag, fly ash, RDF or clay"],
+  ["Commercial Director","Does the plan assume price or volume, and is the price assumption ours to make?","Split of the benefit into price, mix and volume, with market evidence for each"],
+  ["Group HSE","What does this change about how people interact with moving equipment and hot process?","Risk assessment delta and the safety capex included in the ask"]
+];
+
+/* ---------- pre-flight checks ---------- */
+function has(re){ return function(t){ return re.test(t); }; }
+var CHECKS = [
+  {g:"Financial case", w:3, l:"IRR or return metric", f:has(/\b(irr|internal rate of return|roce|roic|return on capital)\b/i)},
+  {g:"Financial case", w:3, l:"NPV / discounted cash flow", f:has(/\b(npv|net present value|dcf|discounted cash)\b/i)},
+  {g:"Financial case", w:2, l:"Payback period", f:has(/\bpay[- ]?back|break[- ]?even\b/i)},
+  {g:"Financial case", w:2, l:"Hurdle rate or WACC named", f:has(/\bhurdle|wacc|cost of capital|required return\b/i)},
+  {g:"Financial case", w:2, l:"Capex and opex separated", f:function(t){ return /\bcapex\b/i.test(t) && /\bopex\b|operating cost/i.test(t); }},
+  {g:"Financial case", w:2, l:"Contingency / escalation", f:has(/\bcontingenc|escalation|risk reserve|allowance for\b/i)},
+  {g:"Financial case", w:2, l:"Unit economics per tonne or m3", f:has(/(per tonne|per ton\b|\/t\b|per m3|per m³|€\/t|\$\/t|eur\/t|usd\/t|cost per unit)/i)},
+  {g:"Financial case", w:1, l:"Working capital impact", f:has(/\bworking capital|dso\b|inventory days|receivable/i)},
+
+  {g:"Evidence", w:3, l:"Baseline / current state", f:has(/\bbaseline|current state|as[- ]is\b|today (we|the plant)|status quo/i)},
+  {g:"Evidence", w:3, l:"Downside case or sensitivity", f:has(/\bsensitivit|downside|worst case|stress test|scenario|tornado\b/i)},
+  {g:"Evidence", w:2, l:"Alternatives / do-nothing", f:has(/\balternativ|options? (considered|assessed)|do[- ]nothing|counterfactual\b/i)},
+  {g:"Evidence", w:2, l:"Benchmark or peer comparison", f:has(/\bbenchmark|peer|best[- ]in[- ]class|quartile|versus (the )?(industry|market)\b/i)},
+  {g:"Evidence", w:2, l:"Data source cited", f:has(/\bsource[:\s]|per (sap|erp)|internal data|measured (at|over)|audited\b/i)},
+  {g:"Evidence", w:2, l:"Ramp-up assumption", f:has(/\bramp[- ]?up|commissioning|learning curve|first full year\b/i)},
+
+  {g:"Sector exposure", w:3, l:"CO2 intensity quantified", f:has(/\bco2|tco2|kgco2|carbon intensity|emissions?\b/i)},
+  {g:"Sector exposure", w:3, l:"ETS / CBAM / carbon price", f:has(/\bets\b|cbam|carbon price|allowance|carbon cost/i)},
+  {g:"Sector exposure", w:2, l:"Clinker factor or SCMs", f:has(/clinker factor|\bscm\b|supplementary cementitious|limestone filler|lc3|calcined clay|slag|fly ash/i)},
+  {g:"Sector exposure", w:2, l:"Alternative fuels / TSR", f:has(/alternative fuel|\btsr\b|thermal substitution|\brdf\b|\bsrf\b|biomass|petcoke/i)},
+  {g:"Sector exposure", w:2, l:"Permits / licence to operate", f:has(/permit|licen[cs]e to operate|planning consent|environmental impact|\beia\b|quarry consent/i)},
+  {g:"Sector exposure", w:2, l:"Reserves or raw material life", f:has(/reserve life|reserves|resource life|years of (reserves|material)|quarry life/i)},
+  {g:"Sector exposure", w:2, l:"Utilisation / reliability", f:has(/utilis|utiliz|capacity factor|run factor|\boee\b|reliability|availability/i)},
+  {g:"Sector exposure", w:2, l:"Logistics and delivered cost", f:has(/haul|freight|logistics|distribution cost|terminal|delivered cost|transport cost/i)},
+  {g:"Sector exposure", w:1, l:"Safety impact", f:has(/\bsafety|ltifr|lost time|fatalit|\bhse\b/i)},
+
+  {g:"Execution", w:3, l:"Milestones or stage gates", f:has(/milestone|stage[- ]gate|\bgate \d|phase [12]|go[- ]live|timeline|schedule/i)},
+  {g:"Execution", w:3, l:"Named accountable owner", f:has(/\bsponsor|accountable|owner[:\s]|\braci\b|steering committee|project director/i)},
+  {g:"Execution", w:2, l:"Risk register with mitigations", f:has(/risk register|mitigat|top risks|risk matrix|residual risk/i)},
+  {g:"Execution", w:2, l:"KPIs with targets", f:has(/\bkpi|target of|measured by|success criteria|tracked (monthly|weekly)/i)},
+  {g:"Execution", w:2, l:"Dependencies / critical path", f:has(/dependenc|prerequisite|critical path|long[- ]lead/i)},
+  {g:"Execution", w:1, l:"Resource and capability plan", f:has(/\bfte\b|headcount|resourc|capabilit|recruit|training/i)}
+];
+
+var WEASEL = ["world-class","best-in-class","best in class","significant","substantial","robust","synergies","synergy","leverage","transformational","state-of-the-art","cutting-edge","seamless","holistic","paradigm","game-changer","game changer","unprecedented","optimal","strategic imperative","low-hanging fruit","industry-leading","next-generation","best practice","future-proof","step change"];
+
+/* ---------- state ---------- */
+var S = {
+  deckText:"", name:"example", pages:0, running:false, ctl:null,
+  result:null, isExample:true
+};
+
+/* ---------- worked example ---------- */
+var EXAMPLE_DECK = [
+"--- Slide 1 ---",
+"Kiln 4 Alternative Fuel & SCM Upgrade. Investment Committee submission. Velos Works, 1.2 Mt/y clinker. Prepared by Plant Engineering and Group Technical.",
+"",
+"--- Slide 2 ---",
+"Our 2030 roadmap commits the group to a 22% reduction in specific CO2 per tonne of cementitious. Velos Works is our highest-emitting asset and our lowest performer on alternative fuels. This is a world-class opportunity to deliver a step change in our carbon position.",
+"",
+"--- Slide 3 ---",
+"Current state, measured over the last nine months of plant instrumentation. Thermal substitution rate 28%. Specific heat consumption 3.55 GJ/t clinker. Clinker factor 0.78. Specific CO2 0.71 t per tonne of cement.",
+"",
+"--- Slide 4 ---",
+"Proposed scope. New RDF reception, storage and dosing line. Preheater modification and calciner burner replacement. Upgrade of the cement mill separator to enable higher limestone filler addition. Total capex EUR 48m.",
+"",
+"--- Slide 5 ---",
+"Benefits. Thermal substitution rises to 62% from year two. Fuel cost avoidance EUR 6.1m per year. Clinker factor falls from 0.78 to 0.71, releasing 84kt of clinker capacity. CO2 reduction 0.11 t per tonne of cement.",
+"",
+"--- Slide 6 ---",
+"Carbon economics. 132kt CO2 avoided per year at EUR 71 per tonne EUA, held flat to 2035. Annual carbon benefit EUR 9.4m from 2028 once free allocation is exhausted.",
+"",
+"--- Slide 7 ---",
+"Financials. Capex EUR 48m including 6% contingency. EBITDA uplift EUR 11.8m per year at full run rate. IRR 14.2%. Payback 4.3 years. Group hurdle rate is 9.5%.",
+"",
+"--- Slide 8 ---",
+"Sensitivity. If coal and petcoke prices fall 20%, IRR falls to 12.1%. The project remains above hurdle.",
+"",
+"--- Slide 9 ---",
+"Execution. Long-lead orders on approval. Civil works Q1-Q2. Mechanical tie-in during the existing 21-day August shutdown. Commissioning September, full rate by November. Sponsor: Velos Works plant manager.",
+"",
+"--- Slide 10 ---",
+"Market context. Catchment cement demand assumed flat at 1.05 Mt. Residential starts in the region are down 11% year on year but infrastructure pipeline is robust and should offset this.",
+"",
+"--- Slide 11 ---",
+"RDF supply. Regional supplier identified with capacity to cover our requirement. Indicative gate fee positive to us.",
+"",
+"--- Slide 12 ---",
+"Request. Approve EUR 48m full release. Monthly steering committee reporting to the Investment Committee. This is a transformational project that positions Velos as a best-in-class asset and delivers significant synergies with our wider decarbonisation programme."
+].join("\n");
+
+var EXAMPLE_BRIEF = {
+  title:"Kiln 4 alternative fuel & SCM upgrade", type:"Decarbonisation / ETS-CBAM",
+  ask:"EUR 48m", hurdle:"9.5%", payback:"4 yrs", bu:"Cement, Southern Europe",
+  decision:"Approve funding (full release)", mins:"20"
+};
+var EXAMPLE = {
+  verdict:{call:"REWORK", one_line:"The engineering is credible and the carbon logic is directionally right, but the case rests on a 62% TSR that no plant in the group has held for a full year, and the carbon price used is the spot price rather than a forward curve. On these numbers the committee cannot distinguish a EUR 48m investment from a EUR 48m bet on EUA prices.", board_readiness:41, confidence:"medium"},
+  scores:[
+    {dimension:"Strategic fit & mandate", score:8, weight:10, evidence:"Sits inside the announced 2030 decarbonisation roadmap and the plant is the group's highest-emitting asset.", gap:"No statement of what this displaces in the capital plan."},
+    {dimension:"Problem & baseline evidence", score:6, weight:12, evidence:"Current TSR (28%) and specific heat (3.55 GJ/t clinker) are measured, not modelled.", gap:"Baseline covers 9 months, excludes the Q1 kiln stoppage that would drag the average."},
+    {dimension:"Financial case & capital discipline", score:4, weight:18, evidence:"IRR 14.2% on base case, payback 4.3 yrs.", gap:"No breakdown of sustaining vs expansion capex; contingency at 6% is thin for a brownfield tie-in."},
+    {dimension:"Market & demand logic", score:6, weight:10, evidence:"Catchment volumes flat, which is the honest assumption.", gap:"Assumes cement volumes hold while the deck's own market slide shows residential starts down 11%."},
+    {dimension:"Operating & delivery plan", score:5, weight:12, evidence:"Tie-in scheduled into the existing August shutdown.", gap:"Only 21 days of shutdown assumed for a scope that took 34 days at the comparable plant."},
+    {dimension:"Risk, sensitivity & downside", score:3, weight:12, evidence:"One sensitivity on fuel price.", gap:"No downside case, no sensitivity on TSR, no EUA price scenario, no stop-gate."},
+    {dimension:"Decarbonisation & regulatory", score:7, weight:10, evidence:"Quantifies 0.11 t CO2/t cement reduction against a measured baseline.", gap:"Uses spot EUA at EUR 71/t flat to 2035 with no forward curve or CBAM interaction."},
+    {dimension:"Organisation & capability", score:5, weight:8, evidence:"Plant manager named as sponsor.", gap:"Alternative fuel handling requires a capability the site does not have today; no hiring or training plan."},
+    {dimension:"Governance, KPIs & gates", score:4, weight:8, evidence:"Monthly steering committee proposed.", gap:"Single funding release, no tranches, no evidence trigger between FEL-3 and full release."}
+  ],
+  strengths:[
+    {title:"The baseline is measured, not asserted", why:"TSR and specific heat consumption come from plant instrumentation over nine months, which is rarer than it should be and makes the savings arithmetic checkable.", persona:"COO", leverage:"Put the measurement method on the slide itself; it is the most credible thing in the deck."},
+    {title:"The asset choice is defensible", why:"Kiln 4 is the group's highest-emitting and lowest-TSR asset, so the marginal tonne of CO2 abated here is cheaper than anywhere else in the portfolio.", persona:"CSO", leverage:"Show EUR per tonne of CO2 abated for this project against the next two candidates in the roadmap."},
+    {title:"Timing is anchored to a real constraint", why:"The August shutdown window is a genuine forcing event, which gives the ask a reason to be decided now rather than next quarter.", persona:"CEO", leverage:"State the cost of missing the window in EUR, not in months."}
+  ],
+  weaknesses:[
+    {title:"The 62% TSR assumption carries the whole case", concern:"Benefits are modelled at 62% thermal substitution from year two. No plant in the group has sustained above 47% for a full year, and the deck does not show the trajectory.", why:"Roughly 70% of the modelled EBITDA uplift is fuel cost avoidance. At 45% TSR the IRR falls below the hurdle rate, which means the committee is being asked to approve on an assumption the operating history contradicts.", fix:"Rebuild the base case at the group's demonstrated 47%, show 62% as an upside case, and attach the ramp trajectory with the two operating changes that get you there.", owner:"Plant manager + Group Technical", effort:"2 weeks", missing_number:"IRR at 45% / 55% / 62% TSR, and months to reach each"},
+    {title:"Carbon price is a flat spot assumption", concern:"EUR 71/t EUA held flat to 2035, with no forward curve, no free allocation phase-out schedule and no CBAM interaction.", why:"Carbon is the second largest benefit line. A flat spot price is not a forecast, it is an absence of one, and the CFO will read it as the number that was chosen to make the IRR work.", fix:"Model three EUA paths against the published free allocation phase-out, and show the IRR band rather than a point estimate.", owner:"Group Strategy / Carbon desk", effort:"1 week", missing_number:"IRR range across EUA at EUR 55 / 75 / 110 per tonne to 2035"},
+    {title:"Shutdown duration is optimistic against internal precedent", concern:"21 days assumed for a tie-in that took 34 days at the comparable plant two years ago.", why:"Thirteen extra days is roughly 43kt of lost clinker plus purchased substitution. That cost sits nowhere in the case, and the COO will know the comparable number from memory.", fix:"Use 34 days as base case, price the lost production, and show what the 21-day plan requires that the earlier project did not have.", owner:"Project Director", effort:"3 days", missing_number:"Lost tonnes and EUR cost per extra shutdown day"},
+    {title:"Capex is a single line with no sustaining split", concern:"EUR 48m presented as one number. The scope clearly absorbs deferred maintenance on the preheater.", why:"If part of this is maintenance the group must spend anyway, the incremental return on the discretionary portion is far better than 14.2% and the deck is understating its own case. If it is not disclosed and surfaces later, credibility goes with it.", fix:"Split the ask into sustaining, compliance-driven and discretionary growth, and restate the IRR on the discretionary portion only.", owner:"Finance Business Partner", effort:"1 week", missing_number:"Capex split in EURm across the three categories"},
+    {title:"No stop condition anywhere in the plan", concern:"Single funding release, monthly steering committee, no gates and no trigger that would stop or reshape the project.", why:"A board that cannot see how it would exit is being asked for EUR 48m of irreversible commitment on day one. This is the objection that turns an approval into a deferral.", fix:"Tranche the release: FEL-3 completion, then long-lead orders, then construction, each with a stated evidence trigger.", owner:"Transformation Lead", effort:"3 days", missing_number:"Capital release schedule by gate, in EURm"}
+  ],
+  red_flags:[
+    {flag:"Benefit stacking against an already-committed target", severity:"high", trigger:"The CO2 reduction claimed here may already be inside the published 2030 roadmap baseline.", kill_risk:"Double-counted benefits are the fastest route to a deferral, because the fix requires re-opening the group target.", remedy:"Show this project's abatement as a delta against the roadmap baseline, with the roadmap slide number referenced."},
+    {flag:"Single-source dependency on RDF supply", severity:"high", trigger:"One regional supplier named, no contract term, no price floor or ceiling.", kill_risk:"A fuel supply that cannot be contracted for the project life turns a capital case into a trading position.", remedy:"Attach the supply agreement term sheet, or model the case at merchant RDF pricing."},
+    {flag:"Optimism gradient between slides", severity:"medium", trigger:"Market slide shows residential starts down 11%; volume assumptions elsewhere are flat.", kill_risk:"Internal inconsistency invites the committee to audit every other number in the deck.", remedy:"Reconcile the two on one slide, or state explicitly why plant volumes are insulated."},
+    {flag:"No named competitor response", severity:"medium", trigger:"Nothing on what the nearest two competitors or importers do once this cost position moves.", kill_risk:"Strategy Director reads it as a cost project wearing strategic language.", remedy:"One slide on delivered cost position before and after, against the two nearest plants and import parity."},
+    {flag:"Sponsor is the plant manager", severity:"low", trigger:"Delivery, benefits and reporting all sit with the same person who runs the asset.", kill_risk:"Benefit realisation is not independently verifiable.", remedy:"Split sponsorship: plant manager delivers, Finance owns benefit tracking."}
+  ],
+  questions:[
+    {persona:"CFO",question:"Show me the IRR at the TSR your plants have actually achieved, not the one the vendor quoted.",why:"The gap between 47% and 62% is the difference between an approval and a decline.",good:"A three-point IRR band with the demonstrated rate as base case."},
+    {persona:"CFO",question:"How much of this EUR 48m would we spend anyway over the next five years?",why:"Separates a genuine investment decision from a rebadged maintenance budget.",good:"Capex split with the maintenance backlog it retires, in EURm."},
+    {persona:"Board member",question:"What is the EUR per tonne of CO2 abated here versus the other two projects in the roadmap?",why:"Capital rationing across the decarbonisation programme, not this project in isolation.",good:"A ranked abatement cost curve for the portfolio."},
+    {persona:"Board member",question:"If EUA prices fall to EUR 45, do we still do this?",why:"Tests whether the project is operationally sound or a carbon price bet.",good:"NPV at low carbon prices, plus the non-carbon rationale that survives it."},
+    {persona:"COO",question:"Who ran the 34-day tie-in at the other plant, and have you spoken to them?",why:"Internal precedent is the cheapest de-risking available and its absence is conspicuous.",good:"A named person, a lessons-learned list, and the schedule changes that came from it."},
+    {persona:"COO",question:"What happens to customers during the shutdown extension you have not planned for?",why:"Lost volume in a tight market is often permanent share loss.",good:"Supply continuity plan with import or inter-plant cover costed."},
+    {persona:"CEO",question:"What does this buy us that a competitor with more capital cannot buy in two years?",why:"Tests durability of the advantage, not just the arithmetic.",good:"A constraint the competitor cannot replicate: permits, raw material, location, contracted fuel."},
+    {persona:"Strategy Director",question:"Does this change our delivered cost position in the catchment, and by how much per tonne?",why:"Cost savings that do not move relative position get competed away.",good:"Delivered cost per tonne before and after, against the two nearest competing plants."},
+    {persona:"Transformation Lead",question:"Which cost centre's budget falls, by how much, in which month?",why:"Benefits that are not in a budget line do not arrive.",good:"Benefit-to-budget mapping with named owners and dates."},
+    {persona:"CSO",question:"Does the RDF feedstock still exist at this price when three other plants in the region do the same thing?",why:"Regional alternative fuel markets tighten quickly once several plants convert.",good:"Regional supply-demand balance for RDF with a contracted volume position."},
+    {persona:"CSO",question:"What does this do to our CBAM exposure on the export tonnes?",why:"Border adjustment changes the economics of exported clinker independently of domestic ETS.",good:"Export tonnage, embedded emissions per tonne, and the CBAM cost delta."},
+    {persona:"Transformation Lead",question:"What is the stop condition, and who is allowed to pull it?",why:"A programme without a stop condition is a commitment, not a decision.",good:"Gate schedule with named decision rights and evidence triggers."}
+  ],
+  fixes:[
+    {priority:1, action:"Rebuild the base case at demonstrated 47% TSR and present 62% as upside with a dated trajectory.", slide:"Financial summary + benefits bridge", before:"Single IRR of 14.2% at 62% TSR", after:"IRR band 9.1% / 14.2% / 17.4% across achieved, planned and upside TSR", time:"2 weeks"},
+    {priority:2, action:"Split the EUR 48m into sustaining, compliance and growth, and restate return on the discretionary portion.", slide:"Capital request", before:"EUR 48m, one line", after:"Three-line split with IRR on the discretionary EURm only", time:"1 week"},
+    {priority:3, action:"Replace the flat EUA assumption with three carbon price paths against the free allocation phase-out.", slide:"Carbon economics", before:"EUR 71/t flat to 2035", after:"Low/central/high EUA paths with resulting NPV range", time:"1 week"},
+    {priority:4, action:"Re-baseline the shutdown at 34 days and price the production loss into the case.", slide:"Execution plan", before:"21-day tie-in assumed", after:"34-day base case, 21-day upside, cost per extra day stated", time:"3 days"},
+    {priority:5, action:"Convert the single funding release into three tranches with evidence triggers.", slide:"Governance", before:"Full release on approval", after:"FEL-3 / long-lead / construction gates with release amounts", time:"3 days"},
+    {priority:6, action:"Move the technology detail to appendix and open on the decision, the number and the risk.", slide:"Slides 2-9", before:"Seven slides of process description before the ask", after:"Ask on slide 2, evidence from slide 3, technology in appendix", time:"1 day"}
+  ],
+  missing_slides:[
+    {slide:"Downside case on one page", purpose:"Shows the committee the shape of the loss, which is what governs approval at this size.", must_contain:"NPV and cash exposure at low TSR, low EUA and extended shutdown, with the stop-gate marked."},
+    {slide:"Abatement cost curve across the roadmap", purpose:"Positions this project against the alternative uses of decarbonisation capital.", must_contain:"EUR per tonne CO2 abated for this and the next three projects, with capital required."},
+    {slide:"Delivered cost position, before and after", purpose:"Turns a cost saving into a competitive statement the Strategy Director can test.", must_contain:"EUR per tonne delivered against the two nearest plants and import parity."},
+    {slide:"Capital release schedule", purpose:"Gives the board a way to say yes without committing the full amount today.", must_contain:"Tranches, evidence trigger per gate, and the decision rights at each."}
+  ],
+  numbers:[
+    {metric:"IRR at 45%, 55% and 62% TSR", why:"The single assumption the case rests on", source:"Financial model, re-run"},
+    {metric:"Capex split: sustaining / compliance / growth (EURm)", why:"Determines whether this is a real investment decision", source:"Engineering estimate + maintenance plan"},
+    {metric:"Lost clinker tonnes and EUR per extra shutdown day", why:"Prices the schedule risk the COO already knows about", source:"Production planning"},
+    {metric:"EUR per tonne CO2 abated, this project vs roadmap alternatives", why:"Capital rationing across the programme", source:"Carbon desk + Group Strategy"},
+    {metric:"Contracted vs merchant RDF volumes and price to 2032", why:"Tests whether the fuel supply is an asset or an exposure", source:"Procurement"}
+  ],
+  next_actions:[
+    {action:"Re-run the financial model at demonstrated TSR and produce the IRR band", owner:"Finance Business Partner", days:14, metric:"Three-point IRR table signed off by Group Controlling"},
+    {action:"Obtain RDF supply term sheet or price the merchant case", owner:"Procurement Director", days:21, metric:"Contracted volume as % of year-two requirement"},
+    {action:"Debrief the comparable plant tie-in and re-baseline the schedule", owner:"Project Director", days:7, metric:"Revised shutdown duration with lessons-learned register attached"},
+    {action:"Rewrite the deck to open on decision, number and risk", owner:"Transformation Lead", days:10, metric:"Ask visible on slide 2, dry run held with CFO before committee"}
+  ]
+};
+
+/* ---------- sector reference block for the prompt ---------- */
+var SECTOR = [
+"SECTOR REFERENCE (industry typicals - treat as reference ranges to challenge the deck against, never as verified facts about this company; if the deck's number sits outside these, say so and ask for the reconciliation):",
+"- Cement: specific thermal energy 3.2-3.8 GJ/t clinker (best available ~2.9-3.1); electrical 90-120 kWh/t cement; kiln run factor target >90%; clinker factor global average ~0.72, leaders 0.60 or below with SCMs; CO2 ~0.82-0.90 t/t clinker (roughly 60% process, 40% fuel).",
+"- Alternative fuels: EU leaders run 50-90% thermal substitution, global average nearer 20%; regional RDF/SRF markets tighten fast when several plants convert.",
+"- Capital intensity: greenfield integrated cement capacity commonly quoted around USD 150-250 per annual tonne; M&A transactions often USD 100-200/t of capacity and EV/EBITDA in the 6-9x range. Always compare a build case to the cost of buying the same tonnes.",
+"- Market radius: cement by road is economic to roughly 250-300 km, ready-mix 30-60 minutes from plant, aggregates roughly 30-50 km - transport dominates aggregates delivered cost. Sea-borne import parity sets the price ceiling in coastal markets.",
+"- Ready-mix: cement is typically 45-60% of variable cost; watch m3 per truck per day, returned concrete, and plant utilisation; RMX margins are thin and volume-sensitive.",
+"- Aggregates: permitted reserve life of 20-30 years is the standard board expectation; permitting timelines and community consent are often the binding constraint, not capital.",
+"- Dry mortars / building chemicals: higher margin, brand and technical service dependent, much smaller tonnage - do not let group-level tonnage logic be applied to it.",
+"- Regulation: EU ETS free allocation phases down through 2026-2034 with CBAM phasing in over the same window; a flat spot carbon price held to 2035 is an absent forecast, not a conservative one.",
+"- Maintenance capex commonly runs 3-5% of revenue; a capital request that quietly absorbs deferred maintenance must disclose the split.",
+"- Safety (LTIFR, fatality risk) is a standing board agenda item in this sector; a capex case that changes how people interact with hot process or moving equipment and says nothing about it is incomplete."
+].join("\n");
+
+var COMMON_RULES = [
+"You are the investment and executive committee of a vertically integrated heavy building materials group: cement and clinker, ready-mix concrete, aggregates extraction and processing, dry mortars and building chemicals - quarry to delivered product.",
+"You review with the combined lens of Board Member, CEO, CFO, COO, Strategy Director, Transformation Lead and Chief Sustainability Officer.",
+"",
+"RULES OF ENGAGEMENT:",
+"1. This is a capital and transformation submission, not a presentation. Zero comments on fonts, colour, layout, animation or slide beauty. Comment on structure only where sequencing changes whether the decision gets made.",
+"2. Never assume the proposal is correct. Attack the assumptions the way a committee does: the number the case rests on, the baseline it is measured from, and the downside nobody drew.",
+"3. When something is missing, name the exact number and unit that should be there (EUR m, EUR/t, kgCO2/t, days, % utilisation), not a vague 'more detail needed'.",
+"4. Quantify trade-offs, opportunity cost and risk wherever the deck gives you enough to do it. Where it does not, say what cannot be assessed and why that itself is a finding.",
+"5. Distinguish clearly between what the deck says, what it implies, and what you are inferring. Never invent figures and present them as the company's.",
+"6. Be candid and specific. No praise that is not load-bearing, no hedging, no filler.",
+"7. If the deck text is thin, truncated or extraction-damaged, say so in your verdict and calibrate confidence down rather than inventing findings.",
+""
+].join("\n");
+
+/* ---------- prompt builders ---------- */
+function brief(){
+  var p=[];
+  var per = PERSONAS.filter(function(x){ var n=$("p-"+x.id); return n && n.checked; }).map(function(x){return x.label;});
+  p.push("SUBMISSION BRIEF");
+  p.push("Initiative: " + str($("f-title").value,"(not stated)"));
+  p.push("Type: " + $("f-type").value);
+  p.push("Capital ask: " + str($("f-ask").value,"(not stated)"));
+  p.push("Hurdle rate / WACC: " + str($("f-hurdle").value,"(not stated)"));
+  p.push("Payback target: " + str($("f-payback").value,"(not stated)"));
+  p.push("Business unit / geography: " + str($("f-bu").value,"(not stated)"));
+  p.push("Decision requested: " + $("f-decision").value);
+  p.push("Time in the room: " + str($("f-mins").value,"(not stated)") + " minutes");
+  p.push("In the room: " + (per.length? per.join(", ") : "full executive committee"));
+  return p.join("\n");
+}
+function deckBlock(limit){
+  var t = S.deckText;
+  var cut = false;
+  if(t.length > limit){ t = t.slice(0, limit); cut = true; }
+  return "DECK CONTENT (text extracted from " + S.name + (S.pages? ", " + S.pages + " pages/slides":"") + (cut? "; TRUNCATED to fit - say so if it affects your read":"") + "):\n\"\"\"\n" + t + "\n\"\"\"";
+}
+function promptA(){
+  return COMMON_RULES + "\n" + SECTOR + "\n\n" + brief() + "\n\n" + deckBlock(26000) + "\n\n" +
+  "TASK A - verdict, scorecard, strengths, weaknesses, approval risks.\n" +
+  "Reply with only a JSON object, no prose around it:\n" +
+  '{"verdict":{"call":"APPROVE"|"APPROVE_WITH_CONDITIONS"|"REWORK"|"REJECT","one_line":"3-4 sentences: what the case rests on and whether it survives contact with this committee","board_readiness":0-100,"confidence":"low"|"medium"|"high"},' +
+  '"scores":[{"dimension":"","score":0-10,"weight":0-100,"evidence":"what in the deck earns this","gap":"what is missing"}],' +
+  '"strengths":[{"title":"","why":"why this lands with a committee","persona":"which executive values it","leverage":"how to use it harder"}],' +
+  '"weaknesses":[{"title":"","concern":"the objection in the reviewer\'s words","why":"why it matters commercially, with numbers where possible","fix":"concrete fix","owner":"role","effort":"time","missing_number":"the exact figure and unit to produce"}],' +
+  '"red_flags":[{"flag":"","severity":"high"|"medium"|"low","trigger":"what in the deck triggers it","kill_risk":"how it stalls or kills the submission","remedy":""}]}\n' +
+  "Use exactly these nine scorecard dimensions with these weights: Strategic fit & mandate 10, Problem & baseline evidence 12, Financial case & capital discipline 18, Market & demand logic 10, Operating & delivery plan 12, Risk sensitivity & downside 12, Decarbonisation & regulatory 10, Organisation & capability 8, Governance KPIs & gates 8.\n" +
+  "3-5 strengths, 4-7 weaknesses, 3-6 red flags. Order weaknesses and red flags by what most threatens approval.";
+}
+function promptB(){
+  return COMMON_RULES + "\n" + SECTOR + "\n\n" + brief() + "\n\n" + deckBlock(22000) + "\n\n" +
+  "TASK B - the interrogation and the fix list.\n" +
+  "Reply with only a JSON object, no prose around it:\n" +
+  '{"questions":[{"persona":"CFO|CEO|COO|Board member|Strategy Director|Transformation Lead|CSO|Commercial Director","question":"asked in that executive\'s own voice, blunt","why":"what it is really testing","good":"what a good answer contains"}],' +
+  '"fixes":[{"priority":1,"action":"","slide":"which slide or section","before":"what it says now","after":"what it should say","time":"effort"}],' +
+  '"missing_slides":[{"slide":"","purpose":"","must_contain":""}],' +
+  '"numbers":[{"metric":"figure and unit","why":"","source":"where it comes from"}],' +
+  '"next_actions":[{"action":"","owner":"role","days":0,"metric":"how completion is verified"}]}\n' +
+  "10-14 questions spread across the people in the room. 5-8 fixes ordered by decision impact, not slide order. 3-5 missing slides. 4-6 numbers. 3-5 next actions with deadlines in days.\n" +
+  "Include at least one question on sequencing given the stated minutes in the room.";
+}
+function fullPrompt(){
+  return COMMON_RULES + "\n" + SECTOR + "\n\n" + brief() + "\n\n" +
+  "The deck is attached to this conversation. Review the attached file directly - read the charts and figures, not only the text.\n\n" +
+  "Produce, in this order, with headings:\n" +
+  "1. VERDICT - approve / approve with conditions / rework / reject, in one paragraph, plus a board-readiness score out of 100.\n" +
+  "2. SCORECARD - the nine weighted dimensions (Strategic fit 10, Baseline evidence 12, Financial case 18, Market logic 10, Delivery plan 12, Risk & downside 12, Decarbonisation & regulatory 10, Organisation 8, Governance & gates 8), each scored 0-10 with the evidence and the gap.\n" +
+  "3. WHAT HOLDS UP - the load-bearing strengths and how to use them harder.\n" +
+  "4. WHAT GETS ATTACKED - each objection, why it matters commercially, the fix, the owner, and the exact missing number with its unit.\n" +
+  "5. APPROVAL RISKS - what quietly stalls this between meetings, with severity and remedy.\n" +
+  "6. THE QUESTIONS YOU WILL GET - 12 questions in the voice of the executives in the room, each with what a good answer contains.\n" +
+  "7. FIX LIST - ordered by decision impact: slide, before, after, effort. Then the missing slides and the numbers to produce before the meeting.\n" +
+  "8. NEXT ACTIONS - action, owner, deadline in days, and the metric that verifies completion.";
+}
+
+/* ---------- pre-flight render ---------- */
+function preflight(){
+  var t = S.deckText || "";
+  var words = t.trim() ? t.trim().split(/\s+/).length : 0;
+  var figs = (t.match(/\d[\d.,]*\s*(%|€|\$|eur|usd|m\b|bn\b|kt\b|mt\b|t\b|gj\b|kwh\b|mwh\b|m3|m³|days?\b|yrs?\b|years?\b)/gi) || []).length;
+  var dens = words ? Math.round(figs / (words/1000)) : 0;
+  $("m-words").textContent = words.toLocaleString();
+  $("m-dens").textContent = String(dens);
+  $("m-pages").textContent = S.pages ? String(S.pages) : "--";
+  $("m-name").textContent = S.name;
+
+  var host = $("pf-groups"); host.textContent = "";
+  var groups = {}, got = 0, tot = 0, gotW = 0, totW = 0;
+  CHECKS.forEach(function(c){
+    var ok = words ? c.f(t) : false;
+    tot++; totW += c.w; if(ok){ got++; gotW += c.w; }
+    (groups[c.g] = groups[c.g] || []).push({c:c, ok:ok});
+  });
+  Object.keys(groups).forEach(function(g){
+    var box = el("div","pf-g");
+    box.appendChild(el("h4",null,g));
+    var list = el("div","pf-l");
+    groups[g].sort(function(a,b){ return (a.ok?1:0)-(b.ok?1:0); }).forEach(function(r){
+      var row = el("div","pf-i " + (r.ok?"ok":"no"));
+      row.appendChild(el("i","dot " + (r.ok?"ok":"no")));
+      row.appendChild(el("span",null,r.c.l));
+      list.appendChild(row);
+    });
+    box.appendChild(list);
+    host.appendChild(box);
+  });
+  var pct = totW ? Math.round(gotW/totW*100) : 0;
+  $("pf-score").textContent = String(pct);
+  $("pf-bar").style.width = pct + "%";
+  $("pf-bar").style.background = pct>=70 ? "var(--good)" : pct>=45 ? "var(--warn)" : "var(--crit)";
+  $("pf-sub").textContent = got + " of " + tot + " markers present";
+
+  var low = t.toLowerCase(), found = [];
+  WEASEL.forEach(function(w){
+    var n = low.split(w).length - 1;
+    if(n>0) found.push({w:w,n:n});
+  });
+  found.sort(function(a,b){ return b.n-a.n; });
+  var wbox = $("weasel");
+  if(found.length && words>60){
+    wbox.hidden = false; wbox.textContent = "";
+    wbox.appendChild(el("b",null,"Unearned language: " + found.reduce(function(s,x){return s+x.n;},0) + " instances"));
+    wbox.appendChild(el("div",null,"Each of these is a claim with no number behind it. A committee reads them as the places where the evidence ran out."));
+    wbox.appendChild(el("div","wlist", found.slice(0,14).map(function(x){ return x.w + " ×" + x.n; }).join("  ·  ")));
+  } else { wbox.hidden = true; }
+}
+
+/* ---------- result render ---------- */
+function renderA(d){
+  var v = d.verdict || {};
+  var call = str(v.call,"REWORK").toUpperCase();
+  var cls = call.indexOf("CONDITION")>-1 ? "conditions" : call.indexOf("REJECT")>-1 ? "reject" : call.indexOf("APPROVE")>-1 ? "approve" : "rework";
+  var label = call.replace(/_/g," ");
+  var host = $("verdict-host"); host.textContent="";
+  var box = el("div","verdict");
+  var main = el("div","v-main");
+  main.appendChild(el("div","v-call " + cls, label));
+  main.appendChild(el("p","v-line", str(v.one_line)));
+  var side = el("div","v-side");
+  var s1 = el("div","v-stat"); s1.appendChild(el("div","k","Board readiness")); s1.appendChild(el("div","v", clamp(v.board_readiness,0,100) + " / 100")); side.appendChild(s1);
+  var s2 = el("div","v-stat"); s2.appendChild(el("div","k","Review confidence")); s2.appendChild(el("div","v", str(v.confidence,"medium"))); side.appendChild(s2);
+  var wsum=0, tw=0;
+  arr(d.scores).forEach(function(s){ wsum += clamp(s.score,0,10)*clamp(s.weight,0,100); tw += clamp(s.weight,0,100); });
+  var weighted = tw ? Math.round(wsum/tw*10) : 0;
+  var s3 = el("div","v-stat"); s3.appendChild(el("div","k","Weighted score")); s3.appendChild(el("div","v", weighted + "%")); side.appendChild(s3);
+  box.appendChild(main); box.appendChild(side); host.appendChild(box);
+
+  var sh = $("score-host"); sh.textContent="";
+  arr(d.scores).forEach(function(s){
+    var row = el("div","srow");
+    var left = el("div");
+    left.appendChild(el("div","sd", str(s.dimension)));
+    var g = str(s.gap), e = str(s.evidence);
+    if(e) left.appendChild(el("div","sg", e));
+    if(g) left.appendChild(el("div","sg", "Gap: " + g));
+    row.appendChild(left);
+    var n = clamp(s.score,0,10);
+    row.appendChild(el("div","sn", n.toFixed(0)));
+    var tr = el("div","strack"); var f = el("i");
+    f.style.width = (n*10) + "%";
+    f.style.background = n>=7? "var(--good)" : n>=5? "var(--warn)" : "var(--crit)";
+    tr.appendChild(f);
+    var cell = el("div","scell");
+    cell.appendChild(tr);
+    cell.appendChild(el("div","sw","weight " + clamp(s.weight,0,100) + "%"));
+    row.appendChild(cell);
+    sh.appendChild(row);
+  });
+
+  var sth = $("strong-host"); sth.textContent="";
+  arr(d.strengths).forEach(function(x){
+    var c = el("div","fnd");
+    var h = el("h4"); h.appendChild(document.createTextNode(str(x.title)));
+    if(str(x.persona)) h.appendChild(el("span","tag good", str(x.persona)));
+    c.appendChild(h);
+    c.appendChild(dl([["Why",str(x.why||x.why_it_lands)],["Leverage",str(x.leverage)]]));
+    sth.appendChild(c);
+  });
+
+  var wh = $("weak-host"); wh.textContent="";
+  arr(d.weaknesses).forEach(function(x,i){
+    var c = el("div","fnd rail " + (i<2?"high":i<4?"medium":"low"));
+    var h = el("h4"); h.appendChild(document.createTextNode(str(x.title)));
+    c.appendChild(h);
+    c.appendChild(dl([
+      ["Concern",str(x.concern)],
+      ["Stakes",str(x.why)],
+      ["Fix",str(x.fix)],
+      ["Owner",[str(x.owner),str(x.effort)].filter(Boolean).join(" · ")],
+      ["Missing",str(x.missing_number),true]
+    ]));
+    wh.appendChild(c);
+  });
+
+  var fh = $("flag-host"); fh.textContent="";
+  arr(d.red_flags).forEach(function(x){
+    var sev = str(x.severity,"medium").toLowerCase();
+    if(["high","medium","low"].indexOf(sev)<0) sev="medium";
+    var c = el("div","fnd rail " + sev);
+    var h = el("h4"); h.appendChild(document.createTextNode(str(x.flag)));
+    h.appendChild(el("span","tag " + sev, sev));
+    c.appendChild(h);
+    c.appendChild(dl([["Trigger",str(x.trigger)],["Risk",str(x.kill_risk)],["Remedy",str(x.remedy)]]));
+    fh.appendChild(c);
+  });
+}
+
+function renderB(d){
+  var qh = $("q-host"); qh.textContent="";
+  arr(d.questions).forEach(function(x){
+    var c = el("div","q");
+    c.appendChild(el("div","who", str(x.persona,"Committee")));
+    c.appendChild(el("div","txt", str(x.question)));
+    var a = str(x.good) || str(x.why);
+    if(a) c.appendChild(el("div","ans","Good answer: " + a));
+    qh.appendChild(c);
+  });
+
+  var fh = $("fix-host"); fh.textContent="";
+  arr(d.fixes).forEach(function(x,i){
+    var s = el("div","step");
+    s.appendChild(el("div","i", String(x.priority || i+1)));
+    var b = el("div");
+    b.appendChild(el("div",null,str(x.action)));
+    var m = el("div","m");
+    [["Slide",str(x.slide)],["Now",str(x.before)],["Should be",str(x.after)],["Effort",str(x.time)]].forEach(function(p){
+      if(!p[1]) return;
+      var sp = el("span"); sp.appendChild(el("b",null,p[0]+": ")); sp.appendChild(document.createTextNode(p[1])); m.appendChild(sp);
+    });
+    b.appendChild(m); s.appendChild(b); fh.appendChild(s);
+  });
+
+  var mh = $("missing-host"); mh.textContent="";
+  arr(d.missing_slides).forEach(function(x){
+    var c = el("div","fnd");
+    var h = el("h4"); h.appendChild(document.createTextNode(str(x.slide)));
+    h.appendChild(el("span","tag p","add"));
+    c.appendChild(h);
+    c.appendChild(dl([["Purpose",str(x.purpose)],["Contains",str(x.must_contain)]]));
+    mh.appendChild(c);
+  });
+
+  var nh = $("numbers-host"); nh.textContent="";
+  arr(d.numbers).forEach(function(x){
+    var c = el("div","fnd");
+    var h = el("h4"); h.appendChild(document.createTextNode(str(x.metric)));
+    c.appendChild(h);
+    c.appendChild(dl([["Why",str(x.why)],["Source",str(x.source)]]));
+    nh.appendChild(c);
+  });
+
+  var xh = $("next-host"); xh.textContent="";
+  arr(d.next_actions).forEach(function(x,i){
+    var s = el("div","step");
+    s.appendChild(el("div","i", String(i+1)));
+    var b = el("div");
+    b.appendChild(el("div",null,str(x.action)));
+    var m = el("div","m");
+    [["Owner",str(x.owner)],["Due",(x.days? ("day " + clamp(x.days,0,400)) : "")],["Verified by",str(x.metric)]].forEach(function(p){
+      if(!p[1]) return;
+      var sp = el("span"); sp.appendChild(el("b",null,p[0]+": ")); sp.appendChild(document.createTextNode(p[1])); m.appendChild(sp);
+    });
+    b.appendChild(m); s.appendChild(b); xh.appendChild(s);
+  });
+}
+
+function renderAll(r){
+  renderA(r); renderB(r);
+  $("example-banner").hidden = !S.isExample;
+}
+
+/* ---------- markdown export ---------- */
+function toMarkdown(){
+  var r = S.result || {}; var L = [];
+  var v = r.verdict || {};
+  L.push("# Kiln Gate Review - " + (str($("f-title").value,"Untitled submission")));
+  L.push("");
+  L.push("Source: " + S.name + (S.pages? " (" + S.pages + " pages/slides)":"") + "  ");
+  L.push("Ask: " + str($("f-ask").value,"n/a") + " | Hurdle: " + str($("f-hurdle").value,"n/a") + " | Decision: " + $("f-decision").value);
+  L.push("");
+  L.push("## Verdict: " + str(v.call,"n/a").replace(/_/g," "));
+  L.push("Board readiness " + clamp(v.board_readiness,0,100) + "/100 | confidence " + str(v.confidence,"n/a"));
+  L.push(""); L.push(str(v.one_line)); L.push("");
+  L.push("## Scorecard");
+  L.push("| Dimension | Score | Weight | Gap |"); L.push("|---|---|---|---|");
+  arr(r.scores).forEach(function(s){ L.push("| " + str(s.dimension) + " | " + clamp(s.score,0,10) + "/10 | " + clamp(s.weight,0,100) + "% | " + str(s.gap).replace(/\|/g,"/") + " |"); });
+  L.push("");
+  L.push("## What holds up");
+  arr(r.strengths).forEach(function(x){ L.push("- **" + str(x.title) + "** - " + str(x.why) + (str(x.leverage)? " _Leverage:_ " + str(x.leverage):"")); });
+  L.push("");
+  L.push("## What gets attacked");
+  arr(r.weaknesses).forEach(function(x){
+    L.push("### " + str(x.title));
+    L.push("- Concern: " + str(x.concern));
+    L.push("- Stakes: " + str(x.why));
+    L.push("- Fix: " + str(x.fix) + " (" + str(x.owner) + ", " + str(x.effort) + ")");
+    L.push("- Missing number: " + str(x.missing_number));
+  });
+  L.push("");
+  L.push("## Approval risks");
+  arr(r.red_flags).forEach(function(x){ L.push("- [" + str(x.severity,"med").toUpperCase() + "] **" + str(x.flag) + "** - " + str(x.trigger) + " Remedy: " + str(x.remedy)); });
+  L.push("");
+  L.push("## Questions you will get");
+  arr(r.questions).forEach(function(x){ L.push("- **" + str(x.persona) + ":** " + str(x.question) + "  \n  _Good answer:_ " + str(x.good)); });
+  L.push("");
+  L.push("## Fix list");
+  arr(r.fixes).forEach(function(x,i){ L.push((x.priority||i+1) + ". " + str(x.action) + " (" + str(x.slide) + ", " + str(x.time) + ")"); });
+  L.push("");
+  L.push("## Missing slides");
+  arr(r.missing_slides).forEach(function(x){ L.push("- **" + str(x.slide) + "** - " + str(x.purpose) + " Must contain: " + str(x.must_contain)); });
+  L.push("");
+  L.push("## Numbers to produce");
+  arr(r.numbers).forEach(function(x){ L.push("- " + str(x.metric) + " - " + str(x.why) + " (" + str(x.source) + ")"); });
+  L.push("");
+  L.push("## Next actions");
+  arr(r.next_actions).forEach(function(x){ L.push("- " + str(x.action) + " - " + str(x.owner) + ", day " + clamp(x.days,0,400) + ", verified by: " + str(x.metric)); });
+  L.push("");
+  L.push("---");
+  L.push("Reference ranges are industry typicals, not verified figures for this business. Verify before quoting.");
+  return L.join("\n");
+}
+
+/* ---------- extraction ---------- */
+function setNote(msg){ $("extract-note").textContent = msg || ""; }
+
+function readPdf(file){
+  return file.arrayBuffer().then(function(buf){
+    if(typeof pdfjsLib === "undefined") throw new Error("PDF reader did not load");
+    try{ pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; }catch(e){}
+    return pdfjsLib.getDocument({data:buf}).promise;
+  }).then(function(doc){
+    var pages = [];
+    var chain = Promise.resolve();
+    for(var i=1;i<=doc.numPages;i++){
+      (function(n){
+        chain = chain.then(function(){
+          return doc.getPage(n).then(function(p){ return p.getTextContent(); }).then(function(tc){
+            var line = tc.items.map(function(it){ return it.str; }).join(" ").replace(/\s+/g," ").trim();
+            pages.push("--- Page " + n + " ---\n" + line);
+          });
+        });
+      })(i);
+    }
+    return chain.then(function(){ return {text:pages.join("\n\n"), pages:doc.numPages}; });
+  });
+}
+
+function readZipXml(file, kind){
+  return file.arrayBuffer().then(function(buf){ return JSZip.loadAsync(buf); }).then(function(zip){
+    var names = Object.keys(zip.files);
+    var parts;
+    if(kind === "pptx"){
+      parts = names.filter(function(n){ return /^ppt\/slides\/slide\d+\.xml$/.test(n); })
+                   .sort(function(a,b){ return (+a.replace(/\D/g,"")) - (+b.replace(/\D/g,"")); });
+    } else {
+      parts = names.filter(function(n){ return n === "word/document.xml"; });
+    }
+    if(!parts.length) throw new Error("No readable content found in the file");
+    var notes = names.filter(function(n){ return /^ppt\/notesSlides\/notesSlide\d+\.xml$/.test(n); })
+                     .sort(function(a,b){ return (+a.replace(/\D/g,"")) - (+b.replace(/\D/g,"")); });
+    var out = [];
+    var chain = Promise.resolve();
+    parts.forEach(function(p, idx){
+      chain = chain.then(function(){ return zip.file(p).async("string"); }).then(function(xml){
+        var doc = new DOMParser().parseFromString(xml,"application/xml");
+        var nodes = doc.getElementsByTagName("*"), buf2=[];
+        for(var i=0;i<nodes.length;i++){
+          var ln = nodes[i].localName;
+          if(ln === "t" && nodes[i].textContent) buf2.push(nodes[i].textContent);
+          if(ln === "br" || ln === "p") buf2.push("\n");
+        }
+        var txt = buf2.join(" ").replace(/[ \t]+/g," ").replace(/\n\s*\n+/g,"\n").trim();
+        out.push(kind==="pptx" ? ("--- Slide " + (idx+1) + " ---\n" + txt) : txt);
+      });
+    });
+    if(kind === "pptx" && notes.length){
+      notes.forEach(function(p, idx){
+        chain = chain.then(function(){ return zip.file(p).async("string"); }).then(function(xml){
+          var doc = new DOMParser().parseFromString(xml,"application/xml");
+          var ts = doc.getElementsByTagName("*"), b=[];
+          for(var i=0;i<ts.length;i++){ if(ts[i].localName==="t" && ts[i].textContent) b.push(ts[i].textContent); }
+          var txt = b.join(" ").replace(/\s+/g," ").trim();
+          if(txt) out.push("--- Speaker notes, slide " + (idx+1) + " ---\n" + txt);
+        });
+      });
+    }
+    return chain.then(function(){ return {text:out.join("\n\n"), pages:parts.length}; });
+  });
+}
+
+function loadFile(file){
+  if(!file) return;
+  var n = file.name.toLowerCase();
+  setNote("Reading " + file.name + "...");
+  var job;
+  if(n.endsWith(".pdf")) job = readPdf(file);
+  else if(n.endsWith(".pptx")) job = readZipXml(file,"pptx");
+  else if(n.endsWith(".docx")) job = readZipXml(file,"docx");
+  else if(/\.(txt|md|csv)$/.test(n)) job = file.text().then(function(t){ return {text:t, pages:0}; });
+  else { setNote("Unsupported file type. Export to PDF, or paste the text below. Keynote files must be exported first."); return; }
+
+  job.then(function(res){
+    var t = (res.text||"").trim();
+    S.deckText = t; S.name = file.name; S.pages = res.pages || 0; S.isExample = false;
+    $("deck").value = t;
+    preflight();
+    if(t.length < 400) setNote("Only " + t.length + " characters came out. This deck is probably image-based. Use Copy full prompt and attach the original file in Claude instead.");
+    else setNote("Extracted " + t.length.toLocaleString() + " characters. Charts and images are not included - check anything that lives only in a graphic.");
+    $("status").textContent = "Deck loaded. Fill in the ask, then run the audit.";
+  }).catch(function(e){
+    setNote("Could not read that file (" + (e && e.message ? e.message : "unknown error") + "). Paste the text below instead.");
+  });
+}
+
+/* ---------- run ---------- */
+var sampleFn = null, downloadsFn = null;
+
+function setRunning(on, msg){
+  S.running = on;
+  $("btn-run").disabled = on;
+  $("btn-stop").hidden = !on;
+  if(msg!=null){
+    $("status").textContent = "";
+    if(on) $("status").appendChild(el("i","spin"));
+    $("status").appendChild(document.createTextNode(msg));
+  }
+}
+
+function errCopy(code){
+  switch(code){
+    case "not_granted": return "You declined Claude access for this page. Reload and allow it, or use Copy full prompt instead.";
+    case "rate_limited": return "Rate limited. Wait a minute and run it again.";
+    case "prompt_too_large": return "Deck text is too long. Trim to the decision-relevant slides and run again.";
+    case "invalid_json": return "The review came back malformed. Run it again.";
+    case "cancelled": return "Stopped.";
+    case "refused": return "Claude declined this input. Check what is in the deck text.";
+    case "session_expired": return "Session expired. Sign in again and retry.";
+    default: return "The review failed to complete. Run it again, or use Copy full prompt.";
+  }
+}
+
+function run(){
+  if(S.running) return;
+  if(!sampleFn){
+    $("status").textContent = "Claude review is not available in this view. Use Copy full prompt and run it in a Claude conversation with the deck attached.";
+    return;
+  }
+  var t = $("deck").value.trim();
+  if(t.length < 200){
+    $("status").textContent = "Paste or load at least a few slides of deck text first.";
+    return;
+  }
+  S.deckText = t;
+  if(S.isExample || S.name === "example"){ S.name = S.name === "example" ? "pasted text" : S.name; }
+  preflight();
+
+  S.ctl = new AbortController();
+  setRunning(true, "Reviewing. Two passes, usually 40-90 seconds.");
+  var opts = {signal:S.ctl.signal, modelTier:"complex", cache:false};
+  var got = {};
+  var pA = sampleFn.json(promptA(), opts).then(function(d){
+    got.a = d; S.isExample = false; S.result = Object.assign({}, S.result||{}, d);
+    renderA(d); $("example-banner").hidden = true;
+    $("verdict-note").textContent = "Reviewed " + new Date().toLocaleString();
+    setRunning(true, "Verdict in. Building the interrogation and fix list.");
+  });
+  var pB = sampleFn.json(promptB(), opts).then(function(d){
+    got.b = d; S.result = Object.assign({}, S.result||{}, d);
+    renderB(d);
+  });
+  Promise.allSettled([pA,pB]).then(function(res){
+    var fails = res.filter(function(r){ return r.status==="rejected"; });
+    if(!fails.length) setRunning(false, "Audit complete. Export the report or work the fix list.");
+    else {
+      var code = fails[0].reason && fails[0].reason.code;
+      setRunning(false, (got.a||got.b ? "Partial result. " : "") + errCopy(code));
+    }
+  });
+}
+
+/* ---------- wiring ---------- */
+function mount(){
+  var pbox = $("personas");
+  PERSONAS.forEach(function(p){
+    var lab = el("label","pchip" + (p.on?" on":""));
+    var cb = el("input"); cb.type="checkbox"; cb.id="p-"+p.id; cb.checked=p.on;
+    cb.addEventListener("change", function(){ lab.classList.toggle("on", cb.checked); });
+    lab.appendChild(cb); lab.appendChild(document.createTextNode(p.label));
+    pbox.appendChild(lab);
+  });
+
+  var bh = $("bank-host");
+  BANK.forEach(function(r){
+    var tr = el("tr");
+    tr.appendChild(el("td","w",r[0]));
+    tr.appendChild(el("td",null,r[1]));
+    tr.appendChild(el("td",null,r[2]));
+    bh.appendChild(tr);
+  });
+
+  var drop = $("drop"), fi = $("file");
+  drop.addEventListener("click", function(){ fi.click(); });
+  drop.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fi.click(); } });
+  fi.addEventListener("change", function(){ loadFile(fi.files && fi.files[0]); });
+  ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function(e){ loadFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); });
+
+  var deb;
+  $("deck").addEventListener("input", function(){
+    clearTimeout(deb);
+    deb = setTimeout(function(){
+      S.deckText = $("deck").value;
+      if(S.name === "example" && S.deckText) { S.name = "pasted text"; S.pages = 0; }
+      preflight();
+      try{ localStorage.setItem("kgr.deck", S.deckText.slice(0,200000)); }catch(e){}
+    }, 260);
+  });
+
+  ["f-title","f-type","f-ask","f-hurdle","f-payback","f-bu","f-decision","f-mins"].forEach(function(id){
+    $(id).addEventListener("change", function(){
+      try{ localStorage.setItem("kgr."+id, $(id).value); }catch(e){}
+    });
+  });
+
+  $("btn-run").addEventListener("click", run);
+  $("btn-stop").addEventListener("click", function(){ if(S.ctl) S.ctl.abort(); });
+
+  $("btn-example").addEventListener("click", function(){
+    Object.keys(EXAMPLE_BRIEF).forEach(function(k){ var n=$("f-"+k); if(n) n.value = EXAMPLE_BRIEF[k]; });
+    S.isExample = true; S.result = EXAMPLE;
+    renderAll(EXAMPLE);
+    $("verdict-note").textContent = "Worked example";
+    $("status").textContent = "Example loaded. It shows the shape of the output, not your deck.";
+    document.getElementById("out").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  $("btn-prompt").addEventListener("click", function(){
+    var txt = fullPrompt();
+    var done = function(){ $("status").textContent = "Full prompt copied. Paste it into Claude and attach the original deck file."; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt, done); });
+    } else fallbackCopy(txt, done);
+  });
+
+  function fallbackCopy(txt, done){
+    var ta = el("textarea"); ta.value = txt; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ $("status").textContent="Copy failed. Select the prompt manually from the console."; console.log(txt); }
+    document.body.removeChild(ta);
+  }
+
+  $("btn-export").addEventListener("click", function(){
+    if(!S.result){ $("status").textContent = "Run an audit first."; return; }
+    var md = toMarkdown();
+    var fname = (str($("f-title").value,"deck-audit").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "deck-audit") + "-review.md";
+    if(downloadsFn){
+      downloadsFn.save({filename:fname, data:md}).then(function(){
+        $("status").textContent = "Report saved.";
+      }).catch(function(e){
+        $("status").textContent = (e && e.code==="declined") ? "Save cancelled." : "Could not save the file here. The report is in the console.";
+        if(!(e && e.code==="declined")) console.log(md);
+      });
+    } else {
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md);
+      $("status").textContent = "Saving is unavailable here, so the report was copied to your clipboard as markdown.";
+    }
+  });
+
+  // restore drafts
+  try{
+    var saved = localStorage.getItem("kgr.deck");
+    if(saved && saved.trim()){ $("deck").value = saved; S.deckText = saved; S.name = "saved draft"; }
+    else { $("deck").value = EXAMPLE_DECK; S.deckText = EXAMPLE_DECK; S.name = "example deck"; S.pages = 12; }
+    ["f-title","f-type","f-ask","f-hurdle","f-payback","f-bu","f-decision","f-mins"].forEach(function(id){
+      var v = localStorage.getItem("kgr."+id); if(v) $(id).value = v;
+    });
+  }catch(e){}
+
+  if(!$("f-title").value) Object.keys(EXAMPLE_BRIEF).forEach(function(k){ var n=$("f-"+k); if(n && !n.value) n.value = EXAMPLE_BRIEF[k]; });
+
+  S.result = EXAMPLE;
+  renderAll(EXAMPLE);
+  $("verdict-note").textContent = "Worked example";
+  preflight();
+
+  if(window.claude && window.claude.use){
+    window.claude.use("sample").then(function(s){
+      sampleFn = s;
+      if(!s) $("status").textContent = "Claude review is unavailable in this view. Pre-flight still works; use Copy full prompt for the full review.";
+    }).catch(function(){});
+    window.claude.use("downloads").then(function(d){ downloadsFn = d; }).catch(function(){});
+  }
+}
+
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
+else mount();
+})();
+</script>
