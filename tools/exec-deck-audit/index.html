@@ -166,6 +166,18 @@ textarea#deck{width:100%;min-height:190px;margin-top:12px;background:var(--surfa
 .q .txt{font-size:14.5px;font-weight:500;line-height:1.45}
 .q .ans{font-size:12.5px;color:var(--muted);margin-top:7px;border-top:1px dotted var(--rule-2);padding-top:7px}
 
+.room{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:18px 20px}
+.room .open{font-size:16px;font-weight:600;line-height:1.45;max-width:66ch;border-left:3px solid var(--ember);padding-left:14px}
+.tl{display:grid;gap:0;margin-top:18px}
+.tl-r{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:9px 0;border-top:1px solid var(--rule)}
+.tl-r .t{font-family:var(--mono);font-size:12px;color:var(--ember-ink);padding-top:2px;font-variant-numeric:tabular-nums}
+.tl-r .s{font-family:var(--mono);font-size:11px;color:var(--muted);display:block;margin-top:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
+.two h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 7px}
+.two ul{margin:0;padding-left:17px;display:grid;gap:5px;font-size:13.5px;color:var(--ink-2)}
+.cut{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--ink-2)}
+.cut b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);display:block;margin-bottom:3px}
 .steps{display:grid;gap:8px;counter-reset:s}
 .step{display:grid;grid-template-columns:30px 1fr;gap:12px;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:12px 14px}
 .step .i{font-family:var(--display);font-weight:800;font-size:18px;color:var(--ember);font-variant-numeric:tabular-nums}
@@ -276,6 +288,15 @@ table.bank{min-width:600px}
             <input id="f-bu" type="text" placeholder="Cement, Southern Europe">
           </div>
           <div class="f">
+            <label for="f-juris">Regulatory jurisdiction</label>
+            <select id="f-juris">
+              <option value="eu">EU</option>
+              <option value="us">United States</option>
+              <option value="both" selected>EU + United States</option>
+              <option value="other">Neither / other</option>
+            </select>
+          </div>
+          <div class="f">
             <label for="f-decision">Decision requested</label>
             <select id="f-decision">
               <option>Approve funding (full release)</option>
@@ -353,13 +374,18 @@ table.bank{min-width:600px}
     <div class="findings" id="flag-host"></div>
   </section>
 
+  <section class="sec" id="sec-room">
+    <div class="sec-head"><span class="eyebrow">07</span><h2>Room plan</h2><span class="note">You are presenting this upward. Sequencing decides how much of it gets heard.</span></div>
+    <div id="room-host"></div>
+  </section>
+
   <section class="sec" id="sec-q">
-    <div class="sec-head"><span class="eyebrow">07</span><h2>The questions you will get</h2><span class="note">Rehearse answers with numbers attached.</span></div>
+    <div class="sec-head"><span class="eyebrow">08</span><h2>The questions you will get</h2><span class="note">Rehearse answers with numbers attached.</span></div>
     <div class="qgrid" id="q-host"></div>
   </section>
 
   <section class="sec" id="sec-fix">
-    <div class="sec-head"><span class="eyebrow">08</span><h2>Fix list</h2><span class="note">Ordered by what moves the decision, not by slide number.</span></div>
+    <div class="sec-head"><span class="eyebrow">09</span><h2>Fix list</h2><span class="note">Ordered by what moves the decision, not by slide number.</span></div>
     <div class="steps" id="fix-host"></div>
     <h3 style="font-size:15px;margin:20px 0 10px">Slides that are missing</h3>
     <div class="findings" id="missing-host"></div>
@@ -368,12 +394,12 @@ table.bank{min-width:600px}
   </section>
 
   <section class="sec" id="sec-next">
-    <div class="sec-head"><span class="eyebrow">09</span><h2>Next actions</h2><span class="note">Owner and date, or it does not exist.</span></div>
+    <div class="sec-head"><span class="eyebrow">10</span><h2>Next actions</h2><span class="note">Owner and date, or it does not exist.</span></div>
     <div class="steps" id="next-host"></div>
   </section>
 
   <section class="sec" id="sec-bank">
-    <div class="sec-head"><span class="eyebrow">10</span><h2>Standing question bank</h2><span class="note">Sector-fixed. Answer these before you present, every time.</span></div>
+    <div class="sec-head"><span class="eyebrow">11</span><h2>Standing question bank</h2><span class="note" id="bank-note">Sector-fixed. Answer these before you present, every time.</span></div>
     <div class="scroller">
       <table class="bank">
         <thead><tr><th style="width:130px">Asked by</th><th>Question</th><th style="width:210px">A good answer contains</th></tr></thead>
@@ -441,7 +467,15 @@ var BANK = [
   ["CSO","What does this do to specific CO2 per tonne of cementitious, and to our ETS/CBAM exposure?","kgCO2/t change, tonnes of allowances affected, EUR at the assumed carbon price"],
   ["CSO","Does the fuel, SCM or raw material this depends on still exist at that price in 2032?","Supply availability and price curve for slag, fly ash, RDF or clay"],
   ["Commercial Director","Does the plan assume price or volume, and is the price assumption ours to make?","Split of the benefit into price, mix and volume, with market evidence for each"],
-  ["Group HSE","What does this change about how people interact with moving equipment and hot process?","Risk assessment delta and the safety capex included in the ask"]
+  ["Group HSE","What does this change about how people interact with moving equipment and hot process?","Risk assessment delta and the safety capex included in the ask"],
+  ["CFO","What is the IRR once free allocation is gone, not the one with today's allowances?","IRR on the post-2034 allocation position, year by year","eu"],
+  ["CSO","What does CBAM do to the tonnes we export out of the EU?","Export volume, embedded emissions, and the margin change without free allocation","eu"],
+  ["COO","Is the IED permit on the critical path, and who has confirmed the timeline?","Permit milestone with the regulator contact and a date","eu"],
+  ["CFO","Is that IRR pre-tax or after-tax, and what depreciation schedule is in it?","After-tax IRR with MACRS stated, and the pre-tax number for comparison","us"],
+  ["COO","Does this trigger New Source Review, and what did you assume for permitting duration?","A written NSR applicability determination or the counsel opinion behind it","us"],
+  ["Strategy Director","What is landed import parity in this market, and does this move us against it?","Delivered cost vs landed imported clinker or cement at current freight","us"],
+  ["CSO","Without a federal carbon price, who actually pays us for this carbon reduction?","The named state programme, procurement rule or customer contract, with its legal durability","us"],
+  ["Board member","If the tax credit disappears in the next administration, is this still a yes?","NPV with and without 45Q/48C, and the decision that follows each","us"]
 ];
 
 /* ---------- pre-flight checks ---------- */
@@ -478,8 +512,31 @@ var CHECKS = [
   {g:"Execution", w:2, l:"Risk register with mitigations", f:has(/risk register|mitigat|top risks|risk matrix|residual risk/i)},
   {g:"Execution", w:2, l:"KPIs with targets", f:has(/\bkpi|target of|measured by|success criteria|tracked (monthly|weekly)/i)},
   {g:"Execution", w:2, l:"Dependencies / critical path", f:has(/dependenc|prerequisite|critical path|long[- ]lead/i)},
-  {g:"Execution", w:1, l:"Resource and capability plan", f:has(/\bfte\b|headcount|resourc|capabilit|recruit|training/i)}
+  {g:"Execution", w:1, l:"Resource and capability plan", f:has(/\bfte\b|headcount|resourc|capabilit|recruit|training/i)},
+
+  {g:"EU exposure", j:"eu", w:3, l:"Free allocation phase-out handled", f:has(/free allocation|phase[- ]?out|phase[- ]?down|allocation schedule/i)},
+  {g:"EU exposure", j:"eu", w:3, l:"CBAM addressed", f:has(/cbam|border adjustment|carbon border/i)},
+  {g:"EU exposure", j:"eu", w:2, l:"Carbon price path, not a spot number", f:has(/forward curve|price path|price scenario|carbon price (range|path|scenario)|eua (range|curve|path)/i)},
+  {g:"EU exposure", j:"eu", w:2, l:"IED permit / BAT conclusions", f:has(/\bied\b|bat conclusion|\bbref\b|industrial emissions|environmental permit/i)},
+  {g:"EU exposure", j:"eu", w:1, l:"Export tonnes considered", f:has(/export|third country|outside the eu/i)},
+
+  {g:"US exposure", j:"us", w:3, l:"After-tax return with depreciation", f:has(/after[- ]tax|\bmacrs\b|bonus depreciation|tax shield|depreciation schedule/i)},
+  {g:"US exposure", j:"us", w:3, l:"NSR / PSD trigger assessed", f:has(/\bnsr\b|\bpsd\b|new source review|major modification|title v|prevention of significant/i)},
+  {g:"US exposure", j:"us", w:2, l:"Import parity tested", f:has(/import parity|landed (cost|price)|imported (cement|clinker)|import terminal|waterborne/i)},
+  {g:"US exposure", j:"us", w:2, l:"PLC / Type IL position stated", f:has(/type il|portland[- ]limestone|\bplc\b|astm c595|c595/i)},
+  {g:"US exposure", j:"us", w:2, l:"Tax credits named and stress-tested", f:has(/\b45q\b|\b48c\b|tax credit|investment tax credit|\bitc\b|transferab/i)},
+  {g:"US exposure", j:"us", w:2, l:"State programme or procurement driver", f:has(/\bcarb\b|sb ?596|buy clean|\bepd\b|environmental product declaration|low[- ]embodied|state programme|state program/i)},
+  {g:"US exposure", j:"us", w:1, l:"NESHAP / stack compliance", f:has(/neshap|mercury|\bthc\b|so2|stack (test|limit)|air permit/i)}
 ];
+
+function activeChecks(){
+  var j = ($("f-juris") ? $("f-juris").value : "eu");
+  return CHECKS.filter(function(c){
+    if(!c.j) return true;
+    if(j === "both") return true;
+    return c.j === j;
+  });
+}
 
 var WEASEL = ["world-class","best-in-class","best in class","significant","substantial","robust","synergies","synergy","leverage","transformational","state-of-the-art","cutting-edge","seamless","holistic","paradigm","game-changer","game changer","unprecedented","optimal","strategic imperative","low-hanging fruit","industry-leading","next-generation","best practice","future-proof","step change"];
 
@@ -600,6 +657,26 @@ var EXAMPLE = {
     {metric:"EUR per tonne CO2 abated, this project vs roadmap alternatives", why:"Capital rationing across the programme", source:"Carbon desk + Group Strategy"},
     {metric:"Contracted vs merchant RDF volumes and price to 2032", why:"Tests whether the fuel supply is an asset or an exposure", source:"Procurement"}
   ],
+  room_plan:{
+    open:"We are asking for EUR 48m to cut Velos's fuel cost and carbon position. The case turns on one number - thermal substitution - and I am going to show you that number at what we have actually achieved, not what the vendor quoted.",
+    sequence:[
+      {minute:"0-2", slide:"Slide 2, rebuilt", point:"The ask, the return band, and the one assumption it depends on. Nothing else."},
+      {minute:"2-6", slide:"Baseline + benefits bridge", point:"Measured baseline, then the bridge from 28% to 47% TSR with the two operating changes that get you there."},
+      {minute:"6-10", slide:"New downside slide", point:"Downside case: low TSR, low EUA, extended shutdown. Name the stop-gate before anyone asks for one."},
+      {minute:"10-14", slide:"Capital release schedule", point:"Three tranches with evidence triggers. This is the slide that converts a deferral into a conditional yes."},
+      {minute:"14-20", slide:"Appendix on call", point:"Questions. Do not present the technology slides; hold them."}
+    ],
+    preempt:[
+      "The 21-day shutdown assumption. Say yourself that the comparable plant took 34 days and that you have re-baselined - the COO already knows, and being told is worse than telling.",
+      "The maintenance content inside the EUR 48m. Disclose the split before the CFO finds it."
+    ],
+    park:[
+      "Process and technology description - seven slides that currently sit before the ask.",
+      "Vendor references and equipment specification.",
+      "Detailed RDF logistics routing."
+    ],
+    if_cut_short:"Lead with the tranche structure, not the IRR. If you only get five minutes, ask for FEL-3 release against a proven TSR trajectory rather than the full EUR 48m - that is a decision they can make in five minutes and it keeps the project alive."
+  },
   next_actions:[
     {action:"Re-run the financial model at demonstrated TSR and produce the IRR band", owner:"Finance Business Partner", days:14, metric:"Three-point IRR table signed off by Group Controlling"},
     {action:"Obtain RDF supply term sheet or price the merchant case", owner:"Procurement Director", days:21, metric:"Contracted volume as % of year-two requirement"},
@@ -623,6 +700,40 @@ var SECTOR = [
 "- Safety (LTIFR, fatality risk) is a standing board agenda item in this sector; a capex case that changes how people interact with hot process or moving equipment and says nothing about it is incomplete."
 ].join("\n");
 
+var JURIS_EU = [
+"EU REGULATORY CONTEXT (verify current status - this file has moved repeatedly; challenge any deck that treats it as static):",
+"- EU ETS free allocation for cement phases down from 2026 towards zero by 2034, in step with CBAM's definitive regime. A business case that carries today's free allocation across the asset life is wrong by construction; ask for the allocation schedule it assumed.",
+"- A flat spot EUA price held to 2035 is an absent forecast, not a conservative one. Expect a forward curve or three price paths, and an NPV band rather than a point estimate.",
+"- CBAM covers cement and clinker. Two separate questions: what it does to imported clinker competing in the group's EU markets, and what it does to tonnes the group EXPORTS out of the EU, where free allocation falls away without an equivalent export adjustment.",
+"- Industrial Emissions Directive permitting and the cement BAT conclusions gate any significant plant modification. Permit timelines are frequently the critical path, not equipment delivery. A schedule that starts at order placement is incomplete.",
+"- CSRD/ESRS scope and timing have been amended; do not accept a compliance-driven benefit without the current scope and date stated.",
+"- ETS2 for buildings and road transport from 2027 affects construction demand indirectly. A demand forecast that ignores it should say why."
+].join("\n");
+
+var JURIS_US = [
+"US REGULATORY AND MARKET CONTEXT (verify current status - federal policy here has reversed direction more than once; challenge any deck that treats it as settled):",
+"- There is no federal carbon price. A US case built on carbon cost avoidance is really built on state programmes, procurement rules or tax credits, and must name which one and its legal durability.",
+"- Portland-limestone cement (ASTM C595 Type IL) is the baseline, not an innovation: the large majority of US shipments have already converted, for roughly 10% CO2 reduction. A deck claiming credit for PLC conversion now is claiming credit for catching up.",
+"- Clean Air Act New Source Review / PSD is the schedule risk. A debottlenecking or throughput increase can trigger major modification review and add years. Ask explicitly whether the project triggers NSR and what permitting duration was assumed.",
+"- The Portland cement NESHAP limits apply. A fuel or raw material change moves mercury, THC and SO2 against permit limits; a case that changes the fuel mix and says nothing about stack compliance is incomplete.",
+"- 45Q and 48C credit rates, eligibility and transferability have all changed. A case leaning on them must state the version assumed and show the return without them.",
+"- Federal Buy Clean and low-embodied-carbon procurement (GSA, FHWA) have been expanded and then curtailed. Treat EPD-driven demand as a state and private-sector question before a federal one.",
+"- California SB 596 requires a CARB strategy for net-zero GHG cement by 2045 with interim targets. For most US assets it is state programmes, not federal ones, that set the binding constraint.",
+"- Roughly a fifth of US consumption is imported. Import terminals and the landed price of foreign clinker set the ceiling in coastal markets, so a domestic cost-out case must be tested against landed import parity, not against last year's domestic price.",
+"- US project economics are after-tax: MACRS and any bonus depreciation materially change IRR. A pre-tax IRR presented to a US committee is the wrong number, and an after-tax IRR that does not state the depreciation assumption is unverifiable.",
+"- EPC contractor availability and long-lead equipment have been the main schedule slippage driver. A schedule that does not name its long-lead items is not a schedule.",
+"- MSHA governs quarry and plant safety with its own inspection regime, and aggregates permitting plus community consent is routinely slower than the capital approval itself."
+].join("\n");
+
+function jurisBlock(){
+  var j = ($("f-juris") ? $("f-juris").value : "eu");
+  if(j === "eu") return "\n\n" + JURIS_EU;
+  if(j === "us") return "\n\n" + JURIS_US;
+  if(j === "both") return "\n\n" + JURIS_EU + "\n\n" + JURIS_US +
+    "\n- Where EU and US exposure are both present, do not let one jurisdiction's logic be applied to the other. Say explicitly which benefits are jurisdiction-specific and which travel.";
+  return "";
+}
+
 var COMMON_RULES = [
 "You are the investment and executive committee of a vertically integrated heavy building materials group: cement and clinker, ready-mix concrete, aggregates extraction and processing, dry mortars and building chemicals - quarry to delivered product.",
 "You review with the combined lens of Board Member, CEO, CFO, COO, Strategy Director, Transformation Lead and Chief Sustainability Officer.",
@@ -635,6 +746,7 @@ var COMMON_RULES = [
 "5. Distinguish clearly between what the deck says, what it implies, and what you are inferring. Never invent figures and present them as the company's.",
 "6. Be candid and specific. No praise that is not load-bearing, no hedging, no filler.",
 "7. If the deck text is thin, truncated or extraction-damaged, say so in your verdict and calibrate confidence down rather than inventing findings.",
+"8. The person reading your review is the one PRESENTING this deck upward to that committee. Write to them: what will be done to them in the room, what to fix before they walk in, what to pre-empt and what to let the committee ask. Never soften a finding to spare them; the committee will not.",
 ""
 ].join("\n");
 
@@ -649,6 +761,7 @@ function brief(){
   p.push("Hurdle rate / WACC: " + str($("f-hurdle").value,"(not stated)"));
   p.push("Payback target: " + str($("f-payback").value,"(not stated)"));
   p.push("Business unit / geography: " + str($("f-bu").value,"(not stated)"));
+  p.push("Regulatory jurisdiction: " + ({eu:"European Union",us:"United States",both:"European Union and United States",other:"Neither EU nor US"}[$("f-juris").value] || "European Union"));
   p.push("Decision requested: " + $("f-decision").value);
   p.push("Time in the room: " + str($("f-mins").value,"(not stated)") + " minutes");
   p.push("In the room: " + (per.length? per.join(", ") : "full executive committee"));
@@ -661,7 +774,7 @@ function deckBlock(limit){
   return "DECK CONTENT (text extracted from " + S.name + (S.pages? ", " + S.pages + " pages/slides":"") + (cut? "; TRUNCATED to fit - say so if it affects your read":"") + "):\n\"\"\"\n" + t + "\n\"\"\"";
 }
 function promptA(){
-  return COMMON_RULES + "\n" + SECTOR + "\n\n" + brief() + "\n\n" + deckBlock(26000) + "\n\n" +
+  return COMMON_RULES + "\n" + SECTOR + jurisBlock() + "\n\n" + brief() + "\n\n" + deckBlock(26000) + "\n\n" +
   "TASK A - verdict, scorecard, strengths, weaknesses, approval risks.\n" +
   "Reply with only a JSON object, no prose around it:\n" +
   '{"verdict":{"call":"APPROVE"|"APPROVE_WITH_CONDITIONS"|"REWORK"|"REJECT","one_line":"3-4 sentences: what the case rests on and whether it survives contact with this committee","board_readiness":0-100,"confidence":"low"|"medium"|"high"},' +
@@ -673,19 +786,21 @@ function promptA(){
   "3-5 strengths, 4-7 weaknesses, 3-6 red flags. Order weaknesses and red flags by what most threatens approval.";
 }
 function promptB(){
-  return COMMON_RULES + "\n" + SECTOR + "\n\n" + brief() + "\n\n" + deckBlock(22000) + "\n\n" +
+  return COMMON_RULES + "\n" + SECTOR + jurisBlock() + "\n\n" + brief() + "\n\n" + deckBlock(22000) + "\n\n" +
   "TASK B - the interrogation and the fix list.\n" +
   "Reply with only a JSON object, no prose around it:\n" +
   '{"questions":[{"persona":"CFO|CEO|COO|Board member|Strategy Director|Transformation Lead|CSO|Commercial Director","question":"asked in that executive\'s own voice, blunt","why":"what it is really testing","good":"what a good answer contains"}],' +
   '"fixes":[{"priority":1,"action":"","slide":"which slide or section","before":"what it says now","after":"what it should say","time":"effort"}],' +
   '"missing_slides":[{"slide":"","purpose":"","must_contain":""}],' +
   '"numbers":[{"metric":"figure and unit","why":"","source":"where it comes from"}],' +
-  '"next_actions":[{"action":"","owner":"role","days":0,"metric":"how completion is verified"}]}\n' +
+  '"next_actions":[{"action":"","owner":"role","days":0,"metric":"how completion is verified"}],' +
+  '"room_plan":{"open":"the first 60 seconds, written as the presenter should say it","sequence":[{"minute":"0-2","slide":"","point":""}],"preempt":["objections to raise yourself before they are asked, and why"],"park":["things to keep in appendix and only produce if asked"],"if_cut_short":"what to say if the slot collapses to five minutes"}}\n' +
   "10-14 questions spread across the people in the room. 5-8 fixes ordered by decision impact, not slide order. 3-5 missing slides. 4-6 numbers. 3-5 next actions with deadlines in days.\n" +
-  "Include at least one question on sequencing given the stated minutes in the room.";
+  "Include at least one question on sequencing given the stated minutes in the room.\n" +
+  "The room_plan sequence must fit the stated minutes in the room and must put the decision and the number in the first two minutes. Pre-empt an objection only where raising it yourself buys credibility; otherwise park it.";
 }
 function fullPrompt(){
-  return COMMON_RULES + "\n" + SECTOR + "\n\n" + brief() + "\n\n" +
+  return COMMON_RULES + "\n" + SECTOR + jurisBlock() + "\n\n" + brief() + "\n\n" +
   "The deck is attached to this conversation. Review the attached file directly - read the charts and figures, not only the text.\n\n" +
   "Produce, in this order, with headings:\n" +
   "1. VERDICT - approve / approve with conditions / rework / reject, in one paragraph, plus a board-readiness score out of 100.\n" +
@@ -711,7 +826,7 @@ function preflight(){
 
   var host = $("pf-groups"); host.textContent = "";
   var groups = {}, got = 0, tot = 0, gotW = 0, totW = 0;
-  CHECKS.forEach(function(c){
+  activeChecks().forEach(function(c){
     var ok = words ? c.f(t) : false;
     tot++; totW += c.w; if(ok){ got++; gotW += c.w; }
     (groups[c.g] = groups[c.g] || []).push({c:c, ok:ok});
@@ -748,6 +863,27 @@ function preflight(){
     wbox.appendChild(el("div",null,"Each of these is a claim with no number behind it. A committee reads them as the places where the evidence ran out."));
     wbox.appendChild(el("div","wlist", found.slice(0,14).map(function(x){ return x.w + " ×" + x.n; }).join("  ·  ")));
   } else { wbox.hidden = true; }
+}
+
+function renderBank(){
+  var j = ($("f-juris") ? $("f-juris").value : "eu");
+  var bh = $("bank-host"); bh.textContent = "";
+  var n = 0;
+  BANK.forEach(function(r){
+    var tag = r[3] || "";
+    if(tag && j !== "both" && tag !== j) return;
+    n++;
+    var tr = el("tr");
+    var who = el("td","w");
+    who.appendChild(document.createTextNode(r[0]));
+    if(tag) who.appendChild(el("span","tag p", tag === "eu" ? "EU" : "US"));
+    tr.appendChild(who);
+    tr.appendChild(el("td",null,r[1]));
+    tr.appendChild(el("td",null,r[2]));
+    bh.appendChild(tr);
+  });
+  var note = $("bank-note");
+  if(note) note.textContent = n + " questions for this jurisdiction. Answer them before you present, every time.";
 }
 
 /* ---------- result render ---------- */
@@ -830,7 +966,46 @@ function renderA(d){
   });
 }
 
+function renderRoom(rp){
+  var host = $("room-host"); host.textContent = "";
+  if(!rp) return;
+  var box = el("div","room");
+  if(str(rp.open)) box.appendChild(el("p","open", str(rp.open)));
+  var seq = arr(rp.sequence);
+  if(seq.length){
+    var tl = el("div","tl");
+    seq.forEach(function(x){
+      var r = el("div","tl-r");
+      r.appendChild(el("div","t", str(x.minute,"--")));
+      var b = el("div");
+      b.appendChild(document.createTextNode(str(x.point)));
+      if(str(x.slide)) b.appendChild(el("span","s", str(x.slide)));
+      r.appendChild(b);
+      tl.appendChild(r);
+    });
+    box.appendChild(tl);
+  }
+  var two = el("div","two");
+  [["Pre-empt - say it before they ask", arr(rp.preempt)], ["Park - appendix, produce only on request", arr(rp.park)]].forEach(function(pair){
+    if(!pair[1].length) return;
+    var col = el("div");
+    col.appendChild(el("h5",null,pair[0]));
+    var ul = el("ul");
+    pair[1].forEach(function(x){ ul.appendChild(el("li",null,String(x))); });
+    col.appendChild(ul); two.appendChild(col);
+  });
+  if(two.children.length) box.appendChild(two);
+  if(str(rp.if_cut_short)){
+    var c = el("div","cut");
+    c.appendChild(el("b",null,"If the slot collapses"));
+    c.appendChild(document.createTextNode(str(rp.if_cut_short)));
+    box.appendChild(c);
+  }
+  host.appendChild(box);
+}
+
 function renderB(d){
+  renderRoom(d.room_plan);
   var qh = $("q-host"); qh.textContent="";
   arr(d.questions).forEach(function(x){
     var c = el("div","q");
@@ -901,7 +1076,7 @@ function toMarkdown(){
   L.push("# Kiln Gate Review - " + (str($("f-title").value,"Untitled submission")));
   L.push("");
   L.push("Source: " + S.name + (S.pages? " (" + S.pages + " pages/slides)":"") + "  ");
-  L.push("Ask: " + str($("f-ask").value,"n/a") + " | Hurdle: " + str($("f-hurdle").value,"n/a") + " | Decision: " + $("f-decision").value);
+  L.push("Ask: " + str($("f-ask").value,"n/a") + " | Hurdle: " + str($("f-hurdle").value,"n/a") + " | Decision: " + $("f-decision").value + " | Jurisdiction: " + $("f-juris").value.toUpperCase());
   L.push("");
   L.push("## Verdict: " + str(v.call,"n/a").replace(/_/g," "));
   L.push("Board readiness " + clamp(v.board_readiness,0,100) + "/100 | confidence " + str(v.confidence,"n/a"));
@@ -925,6 +1100,16 @@ function toMarkdown(){
   L.push("## Approval risks");
   arr(r.red_flags).forEach(function(x){ L.push("- [" + str(x.severity,"med").toUpperCase() + "] **" + str(x.flag) + "** - " + str(x.trigger) + " Remedy: " + str(x.remedy)); });
   L.push("");
+  var rp = r.room_plan;
+  if(rp){
+    L.push("## Room plan");
+    if(str(rp.open)) { L.push("**Open:** " + str(rp.open)); L.push(""); }
+    arr(rp.sequence).forEach(function(x){ L.push("- " + str(x.minute,"--") + " - " + str(x.point) + (str(x.slide)? " (" + str(x.slide) + ")":"")); });
+    if(arr(rp.preempt).length){ L.push(""); L.push("**Pre-empt:**"); arr(rp.preempt).forEach(function(x){ L.push("- " + String(x)); }); }
+    if(arr(rp.park).length){ L.push(""); L.push("**Park in appendix:**"); arr(rp.park).forEach(function(x){ L.push("- " + String(x)); }); }
+    if(str(rp.if_cut_short)){ L.push(""); L.push("**If the slot collapses:** " + str(rp.if_cut_short)); }
+    L.push("");
+  }
   L.push("## Questions you will get");
   arr(r.questions).forEach(function(x){ L.push("- **" + str(x.persona) + ":** " + str(x.question) + "  \n  _Good answer:_ " + str(x.good)); });
   L.push("");
@@ -1114,14 +1299,7 @@ function mount(){
     pbox.appendChild(lab);
   });
 
-  var bh = $("bank-host");
-  BANK.forEach(function(r){
-    var tr = el("tr");
-    tr.appendChild(el("td","w",r[0]));
-    tr.appendChild(el("td",null,r[1]));
-    tr.appendChild(el("td",null,r[2]));
-    bh.appendChild(tr);
-  });
+  renderBank();
 
   var drop = $("drop"), fi = $("file");
   drop.addEventListener("click", function(){ fi.click(); });
@@ -1142,11 +1320,12 @@ function mount(){
     }, 260);
   });
 
-  ["f-title","f-type","f-ask","f-hurdle","f-payback","f-bu","f-decision","f-mins"].forEach(function(id){
+  ["f-title","f-type","f-ask","f-hurdle","f-payback","f-bu","f-decision","f-mins","f-juris"].forEach(function(id){
     $(id).addEventListener("change", function(){
       try{ localStorage.setItem("kgr."+id, $(id).value); }catch(e){}
     });
   });
+  $("f-juris").addEventListener("change", function(){ preflight(); renderBank(); });
 
   $("btn-run").addEventListener("click", run);
   $("btn-stop").addEventListener("click", function(){ if(S.ctl) S.ctl.abort(); });
@@ -1197,7 +1376,7 @@ function mount(){
     var saved = localStorage.getItem("kgr.deck");
     if(saved && saved.trim()){ $("deck").value = saved; S.deckText = saved; S.name = "saved draft"; }
     else { $("deck").value = EXAMPLE_DECK; S.deckText = EXAMPLE_DECK; S.name = "example deck"; S.pages = 12; }
-    ["f-title","f-type","f-ask","f-hurdle","f-payback","f-bu","f-decision","f-mins"].forEach(function(id){
+    ["f-title","f-type","f-ask","f-hurdle","f-payback","f-bu","f-decision","f-mins","f-juris"].forEach(function(id){
       var v = localStorage.getItem("kgr."+id); if(v) $(id).value = v;
     });
   }catch(e){}
