@@ -5,274 +5,377 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strategize Your Life</title>
 <meta name="description" content="A seven-step life strategy workbench based on the HBR Big Idea framework by Strack, Dyrchs and Bailey.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..500&family=DM+Sans:opsz,wght@9..40,300..700&display=swap">
 <style>
 /* ============================ TOKENS ============================ */
 :root{
   color-scheme: light;
-  --surface-0:#f4f2ed;
-  --surface-1:#fcfcfb;
-  --surface-2:#eeece6;
-  --surface-3:#e4e1d9;
-  --text-primary:#14181b;
-  --text-secondary:#4c5256;
-  --text-muted:#787f84;
-  --line:#dedad1;
-  --line-strong:#c4bfb4;
-  --accent:#b3121f;
-  --accent-soft:#f6e6e6;
-  --focus:#2a78d6;
+  --canvas:#fdfbf2;
+  --surface-1:#ffffff;
+  --surface-2:#f4f2e7;
+  --surface-3:#eae7d8;
+  --tint-sage:#eef1e9;
+  --tint-rose:#f9eee9;
+  --tint-teal:#e9f1f0;
+  --text-primary:#1b1b16;
+  --text-secondary:#4e4e44;
+  --text-muted:#85857a;
+  --line:#e7e3d4;
+  --line-strong:#d2cdb9;
+
+  --forest:#0f2d1e;
+  --forest-2:#17402c;
+  --forest-3:#1f5138;
+  --forest-ink:#d6e2d8;
+  --forest-muted:#8ba394;
+  --terra:#c4643f;
+  --terra-soft:#f6e7df;
+
+  --focus:#1f5138;
 
   /* categorical: strategic life areas (validated adjacent-pair set) */
   --sla-1:#2a78d6; --sla-2:#eb6834; --sla-3:#1baf7a;
   --sla-4:#eda100; --sla-5:#e87ba4; --sla-6:#008300;
 
   /* diverging: importance - satisfaction */
-  --div-neg:#e34948;   /* deficit: importance exceeds satisfaction */
-  --div-mid:#b9b5aa;
-  --div-pos:#2a78d6;   /* surplus */
+  --div-neg:#e34948; --div-mid:#b9b5aa; --div-pos:#2a78d6;
 
   --good:#1a7f4b; --warn:#b07400; --crit:#b3121f;
 
-  --radius:10px;
-  --shadow:0 1px 2px rgba(20,24,27,.06), 0 6px 20px rgba(20,24,27,.05);
+  --radius:12px;
+  --shadow:0 1px 2px rgba(27,27,22,.05), 0 8px 24px rgba(27,27,22,.05);
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Lora","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --side:268px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --surface-0:#121211; --surface-1:#1a1a19; --surface-2:#232321; --surface-3:#2e2e2b;
-    --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#8e8d84;
-    --line:#333330; --line-strong:#4a4a45;
-    --accent:#f06a6a; --accent-soft:#2c1c1c; --focus:#3987e5;
+    --canvas:#14150f; --surface-1:#1c1d16; --surface-2:#24251d; --surface-3:#2e2f25;
+    --tint-sage:#1e2a20; --tint-rose:#2c201b; --tint-teal:#1a2726;
+    --text-primary:#f6f4ea; --text-secondary:#c6c4b6; --text-muted:#8f8e80;
+    --line:#32332a; --line-strong:#46473c;
+    --forest:#0b1f14; --forest-2:#132b1e; --forest-3:#1d4632;
+    --forest-ink:#d6e2d8; --forest-muted:#8ba394;
+    --terra:#e08a63; --terra-soft:#33231b;
+    --focus:#3fae77;
     --sla-1:#3987e5; --sla-2:#d95926; --sla-3:#199e70;
     --sla-4:#c98500; --sla-5:#d55181; --sla-6:#008300;
     --div-neg:#e66767; --div-mid:#5c5b55; --div-pos:#3987e5;
     --good:#3fae77; --warn:#d6a01f; --crit:#f06a6a;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35);
+    --shadow:0 1px 2px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.35);
   }
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --surface-0:#121211; --surface-1:#1a1a19; --surface-2:#232321; --surface-3:#2e2e2b;
-  --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#8e8d84;
-  --line:#333330; --line-strong:#4a4a45;
-  --accent:#f06a6a; --accent-soft:#2c1c1c; --focus:#3987e5;
+  --canvas:#14150f; --surface-1:#1c1d16; --surface-2:#24251d; --surface-3:#2e2f25;
+  --tint-sage:#1e2a20; --tint-rose:#2c201b; --tint-teal:#1a2726;
+  --text-primary:#f6f4ea; --text-secondary:#c6c4b6; --text-muted:#8f8e80;
+  --line:#32332a; --line-strong:#46473c;
+  --forest:#0b1f14; --forest-2:#132b1e; --forest-3:#1d4632;
+  --forest-ink:#d6e2d8; --forest-muted:#8ba394;
+  --terra:#e08a63; --terra-soft:#33231b;
+  --focus:#3fae77;
   --sla-1:#3987e5; --sla-2:#d95926; --sla-3:#199e70;
   --sla-4:#c98500; --sla-5:#d55181; --sla-6:#008300;
   --div-neg:#e66767; --div-mid:#5c5b55; --div-pos:#3987e5;
   --good:#3fae77; --warn:#d6a01f; --crit:#f06a6a;
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35);
+  --shadow:0 1px 2px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.35);
 }
 
 /* ============================ BASE ============================ */
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{
-  background:var(--surface-0); color:var(--text-primary);
-  font-family:var(--sans); font-size:15px; line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-}
-h1,h2,h3,h4{font-family:var(--serif); font-weight:600; line-height:1.2; margin:0}
+body{background:var(--canvas); color:var(--text-primary); font-family:var(--sans); font-size:15.5px; line-height:1.6; -webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif); font-weight:500; line-height:1.22; margin:0; letter-spacing:-.005em}
 a{color:var(--focus)}
 button{font:inherit}
-:focus-visible{outline:2px solid var(--focus); outline-offset:2px; border-radius:4px}
+:focus-visible{outline:2px solid var(--terra); outline-offset:2px; border-radius:5px}
 
-/* ============================ LAYOUT ============================ */
-.shell{display:grid; grid-template-columns:270px minmax(0,1fr); min-height:100vh}
+/* ============================ SHELL ============================ */
+.shell{display:grid; grid-template-columns:var(--side) minmax(0,1fr); min-height:100vh}
 .sidebar{
-  background:var(--surface-1); border-right:1px solid var(--line);
-  position:sticky; top:0; height:100vh; overflow-y:auto; padding:22px 16px 28px;
+  background:var(--forest); color:var(--forest-ink);
+  position:sticky; top:0; height:100vh; overflow-y:auto;
+  display:flex; flex-direction:column; padding:26px 0 18px;
 }
-.brand{display:block; margin-bottom:18px; padding:0 6px}
-.brand .kicker{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
-.brand h1{font-size:23px; margin-top:4px; letter-spacing:-.01em}
-.brand p{margin:6px 0 0; font-size:11.5px; color:var(--text-muted); line-height:1.4}
+.sidebar::-webkit-scrollbar{width:8px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14); border-radius:4px}
 
-.nav{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
+.brand{padding:0 22px 20px; border-bottom:1px solid rgba(255,255,255,.09)}
+.brand .row{display:flex; align-items:center; gap:10px}
+.brand .mark{width:30px;height:30px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:15px;flex:none}
+.brand .name{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--forest-ink); font-weight:500}
+.brand h1{font-size:23px; margin-top:8px; color:#fff; font-weight:400}
+.brand p{margin:3px 0 0; font-size:11.5px; color:var(--forest-muted)}
+
+.nav{list-style:none; margin:0; padding:14px 12px; display:flex; flex-direction:column; gap:1px; flex:1}
 .nav a{
-  display:grid; grid-template-columns:26px 1fr auto; align-items:center; gap:9px;
-  padding:8px 9px; border-radius:8px; text-decoration:none; color:var(--text-secondary);
-  font-size:13.5px; border:1px solid transparent;
+  display:grid; grid-template-columns:26px 1fr; align-items:center; gap:11px;
+  padding:9px 11px; border-radius:9px; text-decoration:none; color:var(--forest-ink);
+  font-size:14px; position:relative;
 }
-.nav a:hover{background:var(--surface-2); color:var(--text-primary)}
-.nav a.active{background:var(--surface-2); color:var(--text-primary); border-color:var(--line-strong); font-weight:600}
+.nav a:hover{background:rgba(255,255,255,.055)}
+.nav a.active{background:var(--forest-3)}
+.nav a.active .lab{color:#fff; font-weight:600}
 .nav .num{
-  width:22px; height:22px; border-radius:5px; display:grid; place-items:center;
-  font-size:11px; font-weight:700; font-family:var(--mono);
-  background:var(--surface-3); color:var(--text-secondary);
+  width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;
+  font-size:11.5px; font-weight:600; background:rgba(255,255,255,.1); color:var(--forest-ink);
 }
-.nav a.active .num{background:var(--accent); color:#fff}
-.nav .tick{font-size:11px; color:var(--good); font-weight:700}
-.nav-sep{margin:14px 6px 7px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); font-weight:700}
+.nav a.active .num,.nav .num.star{background:var(--terra); color:#fff}
+.nav .lab{line-height:1.25}
+.nav .est{display:block; font-size:10.5px; color:var(--forest-muted); margin-top:1px}
+.nav a.active .est{color:#a9c3b1}
+.nav .tick{position:absolute; right:11px; top:50%; transform:translateY(-50%); font-size:11px; color:#7fd6a4}
+.nav-div{height:1px; background:rgba(255,255,255,.09); margin:9px 11px}
 
-.side-foot{margin-top:18px; padding:12px 8px 0; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:7px}
-.side-foot .btn{width:100%; justify-content:center}
-.savenote{font-size:11px; color:var(--text-muted); text-align:center; min-height:15px}
+.side-foot{padding:14px 20px 0; border-top:1px solid rgba(255,255,255,.09); display:flex; flex-direction:column; gap:8px}
+.side-foot .prog{display:flex; align-items:center; gap:9px; font-size:11px; color:var(--forest-muted)}
+.side-foot .meter{flex:1; height:4px; border-radius:2px; background:rgba(255,255,255,.13); overflow:hidden}
+.side-foot .meter > i{display:block; height:100%; background:var(--terra); transition:width .3s}
+.side-foot .tools{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px}
+.side-foot .tools button{
+  background:transparent; border:1px solid rgba(255,255,255,.17); color:var(--forest-ink);
+  border-radius:7px; padding:4px 9px; font-size:11.5px; cursor:pointer;
+}
+.side-foot .tools button:hover{background:rgba(255,255,255,.08); color:#fff}
+.savenote{font-size:10.5px; color:var(--forest-muted); min-height:14px}
 
-.main{padding:34px 40px 90px; max-width:1080px; min-width:0; overflow-x:hidden}
+/* ============================ CONTENT ============================ */
+.main{display:flex; flex-direction:column; min-width:0; min-height:100vh}
+.scroll{flex:1; min-width:0; overflow-x:hidden}
+.wrap{max-width:820px; margin:0 auto; padding:46px 40px 40px}
 .page{display:none}
-.page.active{display:block; animation:fade .18s ease}
-@keyframes fade{from{opacity:0; transform:translateY(4px)}to{opacity:1; transform:none}}
+.page.active{display:block; animation:fade .2s ease}
+@keyframes fade{from{opacity:0; transform:translateY(5px)}to{opacity:1; transform:none}}
 
-.page-head{border-bottom:2px solid var(--text-primary); padding-bottom:14px; margin-bottom:24px}
-.page-head .kicker{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
-.page-head h2{font-size:31px; margin:5px 0 0; letter-spacing:-.015em}
-.page-head .sub{margin:9px 0 0; color:var(--text-secondary); font-size:14.5px; max-width:70ch}
+.step-tag{display:flex; align-items:center; gap:11px; margin-bottom:16px}
+.step-tag .badge{width:30px;height:30px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
+.step-tag .of{font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--terra); font-weight:600}
+.page-head h2{font-size:41px; letter-spacing:-.02em}
+.page-head .lead{margin:14px 0 0; font-size:17px; line-height:1.55; color:var(--text-secondary); max-width:62ch}
+.page-head .rule{width:72px; height:2px; background:var(--terra); opacity:.55; margin:26px 0 30px; border:none}
+.page-head .corp{font-size:12.5px; color:var(--text-muted); margin:10px 0 0}
 
-/* ============================ PIECES ============================ */
-.card{min-width:0; background:var(--surface-1); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin-bottom:18px; box-shadow:var(--shadow)}
-.card > h3{font-size:18px; margin-bottom:3px}
-.card > .hint{color:var(--text-secondary); font-size:13.5px; margin:4px 0 16px; max-width:76ch}
-.hint code{background:var(--surface-2); padding:1px 5px; border-radius:4px; font-size:12px}
+.pull{
+  background:var(--tint-sage); border-left:4px solid var(--forest-3);
+  border-radius:0 10px 10px 0; padding:18px 22px; margin:0 0 26px;
+  font-family:var(--serif); font-style:italic; font-size:15.5px; line-height:1.65; color:var(--text-secondary);
+}
+.pull cite{display:block; font-style:normal; font-family:var(--sans); font-size:12px; color:var(--text-muted); margin-top:8px}
 
-.quote{border-left:3px solid var(--accent); padding:2px 0 2px 14px; margin:0 0 16px; font-family:var(--serif); font-size:15px; color:var(--text-secondary); font-style:italic}
-.quote cite{display:block; font-style:normal; font-size:12px; color:var(--text-muted); margin-top:5px; font-family:var(--sans)}
+/* cards */
+.card{background:var(--surface-1); border:1px solid var(--line); border-radius:var(--radius); margin-bottom:20px; box-shadow:var(--shadow); overflow:hidden; min-width:0}
+.card > .ch{background:var(--surface-2); padding:15px 22px; border-bottom:1px solid var(--line)}
+.card > .ch h3{font-size:19px}
+.card > .ch .sub{font-size:13px; color:var(--text-muted); margin-top:3px}
+.card > .ch.rose{background:var(--tint-rose)} .card > .ch.teal{background:var(--tint-teal)} .card > .ch.sage{background:var(--tint-sage)}
+.card > .cb{padding:20px 22px}
+.card.plain{padding:20px 22px}
+.card.accent{border:1.5px solid var(--terra); background:var(--terra-soft)}
+.card.deep{border:1.5px solid var(--forest-3)}
+.icoh{display:flex; align-items:center; gap:10px}
+.icoh .emo{font-size:18px; line-height:1}
+.icoh h3{font-size:18px}
 
-.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px}
+.hint{color:var(--text-secondary); font-size:13.5px; margin:0 0 16px; max-width:76ch}
+.note{font-size:12.5px; color:var(--text-muted); margin-top:9px}
+
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px}
+.grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:14px}
 .grid2>*,.grid3>*{min-width:0}
-.grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px}
 
-label.fl{display:block; font-size:12px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; color:var(--text-muted); margin-bottom:5px}
+label.fl{display:block; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px}
 textarea,input[type=text],input[type=date],input[type=number],select{
-  width:100%; background:var(--surface-0); color:var(--text-primary);
-  border:1px solid var(--line-strong); border-radius:7px; padding:9px 11px; font:inherit; font-size:14px;
+  width:100%; background:var(--canvas); color:var(--text-primary);
+  border:1px solid var(--line-strong); border-radius:9px; padding:11px 13px; font:inherit; font-size:14.5px;
 }
-textarea{resize:vertical; min-height:74px; line-height:1.5}
-textarea:focus,input:focus,select:focus{border-color:var(--focus); outline:none; box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 18%,transparent)}
-.field{margin-bottom:15px}
-.field .ask{font-family:var(--serif); font-size:16px; margin-bottom:3px; color:var(--text-primary)}
-.field .why{font-size:12.5px; color:var(--text-muted); margin-bottom:7px}
+textarea{resize:vertical; min-height:104px; line-height:1.6}
+textarea::placeholder,input::placeholder{color:var(--text-muted); opacity:.85}
+textarea:focus,input:focus,select:focus{border-color:var(--forest-3); outline:none; box-shadow:0 0 0 3px color-mix(in srgb,var(--forest-3) 15%,transparent)}
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+.field .ask{font-family:var(--serif); font-size:16.5px; margin-bottom:4px}
+.field .why{font-size:12.5px; color:var(--text-muted); margin-bottom:8px}
+.qlabel{font-size:14px; font-weight:500; color:var(--text-primary); margin-bottom:8px}
 
-.btn{
-  display:inline-flex; align-items:center; gap:7px; padding:7px 13px; border-radius:7px;
-  border:1px solid var(--line-strong); background:var(--surface-1); color:var(--text-primary);
-  cursor:pointer; font-size:13px; font-weight:600;
-}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:9px;
+  border:1px solid var(--line-strong); background:var(--surface-1); color:var(--text-primary); cursor:pointer; font-size:13.5px; font-weight:500}
 .btn:hover{background:var(--surface-2)}
-.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
-.btn.primary:hover{filter:brightness(1.08)}
-.btn.ghost{border-color:transparent; color:var(--text-muted); font-weight:500}
+.btn.primary{background:var(--forest); border-color:var(--forest); color:#fff}
+.btn.primary:hover{background:var(--forest-2)}
+.btn.terra{background:var(--terra); border-color:var(--terra); color:#fff}
+.btn.terra:hover{filter:brightness(1.07)}
+.btn.ghost{border-color:transparent; background:transparent; color:var(--text-muted)}
 .btn.ghost:hover{color:var(--crit); background:var(--surface-2)}
-.btn.sm{padding:4px 9px; font-size:12px}
-.btnrow{display:flex; gap:9px; flex-wrap:wrap; align-items:center; margin-top:14px}
+.btn.sm{padding:5px 11px; font-size:12.5px}
+.btnrow{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:16px}
 
-.chips{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0}
-.chip{
-  padding:4px 10px; border-radius:999px; border:1px solid var(--line-strong);
-  background:var(--surface-0); font-size:12.5px; cursor:pointer; color:var(--text-secondary);
-}
-.chip:hover{border-color:var(--focus); color:var(--text-primary)}
-.chip.on{background:var(--text-primary); border-color:var(--text-primary); color:var(--surface-1); font-weight:600}
+.chips{display:flex; flex-wrap:wrap; gap:7px; margin:10px 0 0}
+.chip{padding:5px 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--canvas); font-size:12.5px; cursor:pointer; color:var(--text-secondary)}
+.chip:hover{border-color:var(--forest-3); color:var(--text-primary)}
+.chip.on{background:var(--forest); border-color:var(--forest); color:#fff; font-weight:500}
+.chip.pill{cursor:default}
+.filterbar{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 18px}
 
-.tag{display:inline-flex; align-items:center; gap:6px; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:600}
+.tag{display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600}
 .tag.urgent{background:color-mix(in srgb,var(--div-neg) 16%,transparent); color:var(--div-neg)}
 .tag.sustain{background:color-mix(in srgb,var(--good) 16%,transparent); color:var(--good)}
-.tag.trim{background:color-mix(in srgb,var(--warn) 18%,transparent); color:var(--warn)}
+.tag.trim{background:color-mix(in srgb,var(--warn) 20%,transparent); color:var(--warn)}
 .tag.low{background:var(--surface-3); color:var(--text-muted)}
-
-.swatch{width:9px; height:9px; border-radius:2px; display:inline-block; flex:none}
+.swatch{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
 
 table.tbl{width:100%; border-collapse:collapse; font-size:13.5px}
-table.tbl th{
-  text-align:left; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
-  color:var(--text-muted); font-weight:700; padding:0 8px 8px; border-bottom:1px solid var(--line-strong); white-space:nowrap;
-}
-table.tbl td{padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:middle}
+table.tbl th{text-align:left; font-size:10.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--text-muted); font-weight:600; padding:11px 10px; background:var(--surface-2); white-space:nowrap}
+table.tbl td{padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:middle}
 table.tbl tr:last-child td{border-bottom:none}
 table.tbl td.num{text-align:right; font-family:var(--mono); font-size:12.5px; font-variant-numeric:tabular-nums}
+.tsub{font-size:11.5px; color:var(--text-muted)}
 
+/* sliders */
 input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:20px; background:transparent; cursor:pointer; padding:0; border:none}
-input[type=range]::-webkit-slider-runnable-track{height:4px; border-radius:2px; background:var(--surface-3)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:15px; height:15px; border-radius:50%; background:var(--text-primary); margin-top:-5.5px; border:2px solid var(--surface-1)}
-input[type=range]::-moz-range-track{height:4px; border-radius:2px; background:var(--surface-3)}
-input[type=range]::-moz-range-thumb{width:15px; height:15px; border-radius:50%; background:var(--text-primary); border:2px solid var(--surface-1)}
-input[type=range].imp::-webkit-slider-thumb{background:var(--text-primary)}
-input[type=range].sat::-webkit-slider-thumb{background:var(--surface-1); border:2px solid var(--text-primary)}
-input[type=range].sat::-moz-range-thumb{background:var(--surface-1); border:2px solid var(--text-primary)}
-.rangewrap{display:grid; grid-template-columns:1fr 26px; align-items:center; gap:6px; min-width:110px}
-.rangewrap output{font-family:var(--mono); font-size:12px; text-align:right; color:var(--text-secondary); font-variant-numeric:tabular-nums}
+input[type=range]::-webkit-slider-runnable-track{height:5px; border-radius:3px; background:var(--surface-3)}
+input[type=range]::-moz-range-track{height:5px; border-radius:3px; background:var(--surface-3)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:16px;height:16px;border-radius:50%; background:#fff; margin-top:-5.5px; border:2.5px solid var(--forest-3); box-shadow:0 1px 3px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%; background:#fff; border:2.5px solid var(--forest-3); box-shadow:0 1px 3px rgba(0,0,0,.2)}
+input[type=range].sat::-webkit-slider-thumb{border-color:var(--terra)}
+input[type=range].sat::-moz-range-thumb{border-color:var(--terra)}
+.srow{display:grid; grid-template-columns:1fr auto; align-items:center; gap:9px}
+.srow output{font-family:var(--serif); font-size:17px; color:var(--text-secondary); min-width:18px; text-align:right; font-variant-numeric:tabular-nums}
+.sends{display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); margin-top:2px}
+.slab{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--text-muted); font-weight:600; margin-bottom:5px}
 
-.meter{height:6px; border-radius:3px; background:var(--surface-3); overflow:hidden}
-.meter > i{display:block; height:100%; background:var(--good); border-radius:3px; transition:width .25s}
+/* dimension card (step 1) */
+.dim{border:1px solid var(--line); border-radius:var(--radius); background:var(--surface-1); padding:18px 20px; margin-bottom:12px; box-shadow:var(--shadow); min-width:0}
+.dim .dh{display:flex; align-items:center; gap:9px}
+.dim .dh h3{font-size:17px}
+.dim .dd{font-size:13px; color:var(--text-muted); margin:2px 0 16px 18px}
+.dim .duo{display:grid; grid-template-columns:1fr 1fr; gap:26px}
+.dim .rm{margin-left:auto}
 
-.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:18px}
-.kpi{background:var(--surface-1); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px}
-.kpi .lab{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--text-muted); font-weight:700}
-.kpi .val{font-family:var(--serif); font-size:28px; line-height:1.1; margin-top:5px; font-variant-numeric:tabular-nums}
-.kpi .foot{font-size:11.5px; color:var(--text-muted); margin-top:3px}
+/* hours meter (step 4) */
+.hbar{display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:18px; background:var(--surface-1); border:1px solid var(--line); border-radius:var(--radius); padding:16px 22px; margin-bottom:18px; box-shadow:var(--shadow)}
+.hbar .big{font-family:var(--serif); font-size:26px; line-height:1; font-variant-numeric:tabular-nums}
+.hbar .cap{font-size:11.5px; color:var(--text-muted); margin-top:3px}
+.hbar .track{height:7px; border-radius:4px; background:var(--surface-3); overflow:hidden}
+.hbar .track > i{display:block; height:100%; background:var(--forest-3); transition:width .25s}
+.hbar .track > i.over{background:var(--crit)}
+.hbar .r{text-align:right}
 
-.callout{border:1px solid var(--line-strong); border-left:3px solid var(--warn); background:var(--surface-2); border-radius:7px; padding:11px 14px; font-size:13.5px; color:var(--text-secondary); margin:14px 0}
-.callout.ok{border-left-color:var(--good)}
-.callout.bad{border-left-color:var(--crit)}
+.callout{border:1px solid var(--line-strong); border-left:3px solid var(--warn); background:var(--surface-2); border-radius:9px; padding:12px 16px; font-size:13.5px; color:var(--text-secondary); margin:16px 0}
+.callout.ok{border-left-color:var(--good)} .callout.bad{border-left-color:var(--crit)}
 .callout b{color:var(--text-primary)}
 
-.legend{display:flex; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--text-secondary); margin:10px 0 0}
+.legend{display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--text-secondary); margin:12px 0 0}
 .legend span{display:inline-flex; align-items:center; gap:6px}
-
 .chart-wrap{position:relative}
 svg.viz{display:block; width:100%; height:auto; overflow:visible}
 svg.viz text{font-family:var(--sans); fill:var(--text-secondary)}
-.tip{
-  position:absolute; pointer-events:none; opacity:0; transition:opacity .12s;
-  background:var(--text-primary); color:var(--surface-1); font-size:12px; line-height:1.45;
-  padding:7px 10px; border-radius:6px; white-space:nowrap; z-index:20; box-shadow:var(--shadow);
-}
-.tip b{display:block; font-size:12.5px; margin-bottom:2px}
+.tip{position:absolute; pointer-events:none; opacity:0; transition:opacity .12s; background:var(--forest); color:#fff; font-size:12px; line-height:1.45; padding:8px 11px; border-radius:7px; white-space:nowrap; z-index:20; box-shadow:var(--shadow)}
+.tip b{display:block; margin-bottom:2px}
 
-.seg{display:inline-flex; border:1px solid var(--line-strong); border-radius:7px; overflow:hidden}
-.seg button{border:none; background:var(--surface-1); color:var(--text-secondary); padding:5px 11px; cursor:pointer; font-size:12.5px}
+.seg{display:inline-flex; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden}
+.seg button{border:none; background:var(--surface-1); color:var(--text-secondary); padding:6px 12px; cursor:pointer; font-size:12.5px}
 .seg button + button{border-left:1px solid var(--line-strong)}
-.seg button.on{background:var(--text-primary); color:var(--surface-1); font-weight:600}
+.seg button.on{background:var(--forest); color:#fff; font-weight:500}
 
-.item{display:grid; grid-template-columns:auto 1fr auto; gap:11px; align-items:start; padding:10px 0; border-bottom:1px solid var(--line)}
+.item{display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:start; padding:11px 0; border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:none}
-.item input[type=checkbox]{width:16px; height:16px; margin-top:3px; accent-color:var(--accent)}
+.item input[type=checkbox]{width:16px;height:16px;margin-top:4px; accent-color:var(--forest-3)}
 .item .txt{font-size:14px}
 .item .meta{font-size:11.5px; color:var(--text-muted); margin-top:2px}
-.item.done .txt{color:var(--text-muted); text-decoration:line-through}
 
-.okr{border:1px solid var(--line-strong); border-radius:var(--radius); padding:15px 17px; margin-bottom:14px; background:var(--surface-0)}
-.okr-head{display:grid; grid-template-columns:1fr 150px auto; gap:10px; align-items:end}
-.kr{display:grid; grid-template-columns:22px 1fr 140px auto; gap:8px; align-items:center; padding:5px 0}
+/* evidence rows (step 5) */
+.ev{display:grid; grid-template-columns:auto 1fr; gap:14px; padding:15px 22px; border-bottom:1px solid var(--line); align-items:start}
+.ev:last-child{border-bottom:none}
+.ev .emo{font-size:19px; line-height:1.2}
+.ev .claim{font-size:14.5px; line-height:1.5}
+.ev .src{font-size:12px; color:var(--text-muted); margin-top:4px}
+
+.okr{border:1px solid var(--line-strong); border-radius:var(--radius); padding:17px 19px; margin-bottom:14px; background:var(--canvas)}
+.okr-head{display:grid; grid-template-columns:1fr 155px auto; gap:11px; align-items:end}
+.kr{display:grid; grid-template-columns:24px 1fr 145px auto; gap:9px; align-items:center; padding:6px 0}
 .kr .idx{font-family:var(--mono); font-size:11px; color:var(--text-muted)}
 
-.onepager{background:var(--surface-1); border:1px solid var(--line-strong); border-radius:var(--radius); padding:30px 34px}
-.op-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
-.op-block h4{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:7px; border-bottom:1px solid var(--line); padding-bottom:4px}
-.op-block .body{font-size:13.5px; color:var(--text-primary); white-space:pre-wrap}
+.intersect{display:flex; flex-wrap:wrap; align-items:center; gap:9px; font-size:13.5px; color:var(--text-muted)}
+.intersect .ip{padding:6px 14px; border-radius:999px; font-size:13px; font-weight:500}
+
+.empty-state{color:var(--text-muted); font-size:13.5px; font-style:italic; padding:6px 0}
+
+.nav .timeleft{margin:4px 11px 2px; padding:8px 11px; border-radius:9px; background:rgba(255,255,255,.06); font-size:12px; color:var(--forest-muted)}
+.nav .credit{margin:12px 12px 0; font-size:10.5px; line-height:1.5; color:var(--forest-muted); opacity:.85}
+
+/* one-pager sections */
+.op-title{display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; border-bottom:2px solid var(--text-primary); padding-bottom:13px; margin-bottom:22px}
+.op-kick{font-size:10.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--terra); font-weight:600}
+.ops{border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:14px; break-inside:avoid}
+.ops-h{padding:12px 18px; font-size:13px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; background:var(--surface-2); color:var(--text-primary)}
+.ops-h .no{font-family:var(--serif); font-size:15px; letter-spacing:0}
+.ops-h.sage{background:var(--tint-sage); color:var(--forest-3)}
+.ops-h.rose{background:var(--tint-rose); color:var(--terra)}
+.ops-h.teal{background:var(--tint-teal); color:#1c6b63}
+.ops-b{padding:15px 18px; background:var(--surface-1)}
+.ops-b .body{font-size:13.5px; white-space:pre-wrap}
+.ops-b ul{margin:0; padding-left:18px}
+.ops-b li{font-size:13.5px; margin-bottom:4px}
+.ops-sub{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--text-muted); font-weight:600; margin:12px 0 6px}
+.ops-sub:first-child{margin-top:0}
+.ops-empty{font-style:italic; color:var(--text-muted); font-size:13.5px}
+.opmeta{margin-top:12px; display:grid; gap:6px}
+.opmeta > div{font-size:12.5px; color:var(--text-secondary)}
+.opmeta .k{display:inline-block; min-width:132px; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--text-muted); font-weight:600}
+.op-foot{margin-top:22px; padding-top:13px; border-top:1px solid var(--line); font-size:11.5px; color:var(--text-muted); text-align:center}
+
+/* wizard footer */
+.wizbar{position:sticky; bottom:0; background:color-mix(in srgb,var(--canvas) 92%,transparent); backdrop-filter:blur(8px); border-top:1px solid var(--line); z-index:30}
+.wizbar .inner{max-width:820px; margin:0 auto; padding:14px 40px; display:flex; justify-content:space-between; align-items:center; gap:12px}
+.wizbar .btn{padding:11px 20px}
+
+/* one-pager */
+.onepager{background:var(--surface-1); border:1px solid var(--line-strong); border-radius:var(--radius); padding:34px 36px}
+.op-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px}
+.op-block h4{font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--terra); margin-bottom:8px; border-bottom:1px solid var(--line); padding-bottom:5px; font-family:var(--sans); font-weight:600}
+.op-block .body{font-size:13.5px; white-space:pre-wrap}
 .op-block .body.empty{color:var(--text-muted); font-style:italic}
-.op-block ul{margin:0; padding-left:17px}
+.op-block ul{margin:0; padding-left:18px}
 .op-block li{margin-bottom:4px; font-size:13.5px}
 .op-span{grid-column:1 / -1}
 
-.empty-state{color:var(--text-muted); font-size:13.5px; font-style:italic; padding:8px 0}
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:13px; margin-bottom:22px}
+.kpi{background:var(--surface-1); border:1px solid var(--line); border-radius:var(--radius); padding:15px 17px; min-width:0}
+.kpi .lab{font-size:10.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--text-muted); font-weight:600}
+.kpi .val{font-family:var(--serif); font-size:29px; line-height:1.1; margin-top:6px; font-variant-numeric:tabular-nums}
+.kpi .foot{font-size:11.5px; color:var(--text-muted); margin-top:3px}
 
-@media (max-width:900px){
+@media (max-width:980px){
   .shell{grid-template-columns:1fr}
-  .sidebar{position:static; height:auto; border-right:none; border-bottom:1px solid var(--line)}
-  .main{padding:24px 16px 70px}
-  .op-grid{grid-template-columns:1fr}
+  .sidebar{position:static; height:auto}
+  .nav{padding:10px}
+  .wrap{padding:28px 18px 30px}
+  .wizbar .inner{padding:12px 18px}
+  .page-head h2{font-size:30px}
   .grid2,.grid3{grid-template-columns:1fr}
-  .card{padding:16px 15px}
-  .card:has(table.tbl){overflow-x:auto}
-  @supports not selector(:has(*)){ .card{overflow-x:auto} }
+  .dim .duo{grid-template-columns:1fr; gap:16px}
+  .op-grid{grid-template-columns:1fr}
+  .card:has(table.tbl) .cb{overflow-x:auto}
+  @supports not selector(:has(*)){ .cb{overflow-x:auto} }
   table.tbl{min-width:560px}
-  .onepager{padding:20px 16px}
-  .onepager h2 input{min-width:0 !important; width:100% !important}
-  .okr-head{grid-template-columns:1fr auto; row-gap:9px}
+  .okr-head{grid-template-columns:1fr auto; row-gap:10px}
   .okr-head > div:nth-child(2){grid-column:1}
-  .kr{grid-template-columns:22px 1fr; row-gap:5px}
+  .kr{grid-template-columns:24px 1fr; row-gap:6px}
   .kr input[type=date],.kr label{grid-column:2}
-  .page-head h2{font-size:25px}
+  .hbar{grid-template-columns:1fr; gap:10px} .hbar .r{text-align:left}
+  .onepager{padding:22px 18px}
 }
 @media print{
   @page{size:A4 portrait; margin:11mm 12mm}
-  :root{--surface-1:#fff;--surface-0:#fff;--surface-2:#fff;--text-primary:#000;--text-secondary:#222;--text-muted:#555;--line:#ccc;--line-strong:#999}
-  .sidebar,.btnrow,.no-print{display:none !important}
+  :root{--surface-1:#fff;--canvas:#fff;--surface-2:#fff;--text-primary:#000;--text-secondary:#222;--text-muted:#555;--line:#ccc;--line-strong:#999}
+  .sidebar,.wizbar,.btnrow,.no-print{display:none !important}
   .shell{display:block}
-  .main{padding:0; max-width:none}
+  .wrap{padding:0; max-width:none}
   .page{display:none !important}
   .page#p-onepager{display:block !important}
   body{background:#fff; font-size:9.5px; line-height:1.4}
@@ -281,11 +384,20 @@ svg.viz text{font-family:var(--sans); fill:var(--text-secondary)}
   .onepager input{font-size:19px !important}
   .op-grid{gap:9px 20px}
   .op-block{break-inside:avoid}
-  .op-block h4{font-size:8px; margin-bottom:3px; padding-bottom:2px; letter-spacing:.1em}
-  .op-block .body{font-size:9.5px}
+  .op-block h4{font-size:8px; margin-bottom:3px; padding-bottom:2px}
+  .op-block .body,.op-block li{font-size:9.5px}
+  .op-body{column-count:2; column-gap:7mm}
+  .ops{margin-bottom:6px; border-color:#bbb; break-inside:avoid; -webkit-column-break-inside:avoid}
+  .ops-h{padding:5px 9px; font-size:8.5px; background:#f2f2f2 !important; color:#000 !important}
+  .ops-b{padding:8px 9px}
+  .ops-b .body,.ops-b li{font-size:9.5px}
+  .ops-b .body[style*="18px"]{font-size:12px !important}
+  .ops-sub{font-size:7.5px; margin:7px 0 3px}
+  .opmeta > div{font-size:9px} .opmeta .k{min-width:96px; font-size:7.5px}
+  .op-title{padding-bottom:7px; margin-bottom:12px}
+  .op-foot{margin-top:12px; font-size:8.5px}
   .op-block .body[style*="18px"]{font-size:13px !important}
   .op-block ul{padding-left:13px}
-  .op-block li{font-size:9.5px; margin-bottom:1px}
 }
 </style>
 </head>
@@ -293,23 +405,31 @@ svg.viz text{font-family:var(--sans); fill:var(--text-secondary)}
 <div class="shell">
 <aside class="sidebar no-print">
   <div class="brand">
-    <div class="kicker">The Big Idea</div>
-    <h1>Strategize Your Life</h1>
-    <p>Seven steps, after Strack, Dyrchs &amp; Bailey — <i>Harvard Business Review</i>, Dec 2023.</p>
+    <div class="row"><span class="mark">S</span><span class="name">Strategize</span></div>
+    <h1>Your Life</h1>
+    <p>7-Step Strategic Framework</p>
   </div>
   <ul class="nav" id="nav"></ul>
   <div class="side-foot">
-    <div class="meter" title="Completion"><i id="progbar" style="width:0%"></i></div>
+    <div class="prog"><span id="progtxt">0 of 7</span><span class="meter"><i id="progbar" style="width:0%"></i></span></div>
     <div class="savenote" id="savenote"></div>
-    <button class="btn sm" id="btn-export">Export JSON</button>
-    <button class="btn sm" id="btn-import">Import JSON</button>
-    <button class="btn sm" id="btn-print">Print one-pager</button>
-    <button class="btn sm ghost" id="btn-theme">Toggle theme</button>
-    <button class="btn sm ghost" id="btn-reset">Erase all data</button>
+    <div class="tools">
+      <button id="btn-export">Export</button>
+      <button id="btn-import">Import</button>
+      <button id="btn-print">Print</button>
+      <button id="btn-theme">Theme</button>
+      <button id="btn-reset">Erase</button>
+    </div>
     <input type="file" id="file-import" accept="application/json" hidden>
   </div>
 </aside>
-<main class="main" id="main"></main>
+<div class="main">
+  <div class="scroll"><div class="wrap" id="wrap"></div></div>
+  <div class="wizbar no-print"><div class="inner">
+    <button class="btn ghost" id="wiz-back">&larr;&nbsp; Back</button>
+    <button class="btn primary" id="wiz-next">Continue &nbsp;&rarr;</button>
+  </div></div>
+</div>
 </div>
 <script>
 /* =================================================================
@@ -319,16 +439,32 @@ svg.viz text{font-family:var(--sans); fill:var(--text-secondary)}
    ================================================================= */
 
 const STEPS = [
-  {id:'dashboard', n:'■', title:'Dashboard',            kicker:'Overview'},
-  {id:'s1', n:'1', title:'Define a great life',              kicker:'Step 1', q:'How do I define a great life?',                 corp:'How does the organization define success?'},
-  {id:'s2', n:'2', title:'Life purpose',                     kicker:'Step 2', q:'What is my life purpose?',                      corp:'What is our purpose?'},
-  {id:'s3', n:'3', title:'Life vision',                      kicker:'Step 3', q:'What is my life vision?',                       corp:'What is our vision?'},
-  {id:'s4', n:'4', title:'Life portfolio',                   kicker:'Step 4', q:'How do I assess my life portfolio?',            corp:'How do we assess our business portfolio?'},
-  {id:'s5', n:'5', title:'Benchmarks',                       kicker:'Step 5', q:'What can I learn from benchmarks?',             corp:'What can we learn from benchmarks?'},
-  {id:'s6', n:'6', title:'Portfolio choices',                kicker:'Step 6', q:'What portfolio choices can I make?',            corp:'What portfolio choices can we make?'},
-  {id:'s7', n:'7', title:'Make it stick',                    kicker:'Step 7', q:'How can I ensure a successful, sustained life change?', corp:'How can we ensure a successful, sustained change?'},
-  {id:'onepager', n:'■', title:'One-page strategy',     kicker:'Output'}
+  {id:'intro',    n:'✦', title:'Introduction',     kicker:'Start here'},
+  {id:'s1', num:1, est:'~15 min', title:'Great Life',   nav:'Great Life',  kicker:'Step 1 of 7', h:'Define a Great Life',
+   q:'How do I define a great life?', corp:'How does the organization define success?',
+   lead:'What does flourishing look like for you? Rate each dimension of well-being to reveal where you are thriving — and where you need to grow.'},
+  {id:'s2', num:2, est:'~20 min', title:'Purpose', nav:'Purpose', kicker:'Step 2 of 7', h:'Your Life Purpose',
+   q:'What is my life purpose?', corp:'What is our purpose?',
+   lead:'Purpose is the North Star of your life strategy — the intersection of what you are good at, what you value, what excites you, and what the world needs.'},
+  {id:'s3', num:3, est:'~20 min', title:'Vision', nav:'Vision', kicker:'Step 3 of 7', h:'Your Life Vision',
+   q:'What is my life vision?', corp:'What is our vision?',
+   lead:'A vision gives you focus and direction. It is not a rigid plan — it is a vivid picture of who you want to become and what you want to experience.'},
+  {id:'s4', num:4, est:'~25 min', title:'Portfolio', nav:'Portfolio', kicker:'Step 4 of 7', h:'Your Life Portfolio',
+   q:'How do I assess my life portfolio?', corp:'How do we assess our business portfolio?',
+   lead:'Assess how you invest your 168-hour week across the key areas of life — and discover where to reallocate time, energy, and focus.'},
+  {id:'s5', num:5, est:'~10 min', title:'Benchmarks', nav:'Benchmarks', kicker:'Step 5 of 7', h:'Learn from Benchmarks',
+   q:'What can I learn from benchmarks?', corp:'What can we learn from benchmarks?',
+   lead:'Great strategy is informed by what works. Examine the lives you admire and what science tells us about lasting life satisfaction.'},
+  {id:'s6', num:6, est:'~15 min', title:'Choices', nav:'Choices', kicker:'Step 6 of 7', h:'Make Portfolio Choices',
+   q:'What portfolio choices can I make?', corp:'What portfolio choices can we make?',
+   lead:'Equipped with your definition of a great life, your purpose, vision, portfolio, and benchmarks \u2014 now decide what you will actually change.'},
+  {id:'s7', num:7, est:'~20 min', title:'Sustain', nav:'Sustain', kicker:'Step 7 of 7', h:'Sustain the Change',
+   q:'How can I ensure a successful, sustained life change?', corp:'How can we ensure a successful, sustained change?',
+   lead:'Change is hard \u2014 more than 90% of New Year\u2019s resolutions fail. Use OKRs (Objectives and Key Results) to make your commitments stick.'},
+  {id:'onepager', n:'★', title:'Your Life Strategy', kicker:'Your Life Strategy'},
+  {id:'review',   n:'◷', title:'6-Month Review', kicker:'Strategy Review', aux:true}
 ];
+const STEP_IDS = STEPS.map(s=>s.id);
 
 const PERMAV = [
   {id:'P', label:'Positive emotions', desc:'Frequent feelings of pleasure and contentment.'},
@@ -418,12 +554,13 @@ const KEY = 'lifestrat.v1';
 const blank = () => ({
   meta:{name:'', started:new Date().toISOString(), updated:''},
   s1:{rows:PERMAV.map(d=>({id:d.id,label:d.label,desc:d.desc,imp:5,sat:5,custom:false})), recall:'', takeaway:''},
-  s2:{strengths:[], values:[], excites:[], needs:[], audit:'', drafts:[''], purpose:''},
+  s2:{strengths:[], values:[], excites:[], needs:[], strengthsTxt:'', valuesTxt:'', excitesTxt:'', needsTxt:'', audit:'', drafts:[''], purpose:''},
   s3:{headline:'', story:'', money:'', eighty:'', board:[], vision:''},
-  s4:{slu:Object.fromEntries(SLUS.map(s=>[s.id,{h:0,imp:5,sat:5}])), colorMode:'gap', labels:'key', notes:''},
-  s5:{models:[], enh:{}, benchNotes:'', jobA:['','','',''], jobStrategy:''},
-  s6:{ideas:[], freeing:'', reflect:''},
-  s7:{okrs:[], anchor:'', consequence:'', checkin:''}
+  s4:{slu:Object.fromEntries(SLUS.map(s=>[s.id,{h:0,imp:5,sat:5}])), colorMode:'gap', labels:'key', filter:0, notes:''},
+  s5:{models:[], enh:{}, admire:'', benchNotes:'', jobA:['','','',''], jobStrategy:''},
+  s6:{brainstorm:'', ideas:[], freeing:'', reflect:''},
+  s7:{okrs:[], anchor:'', consequence:'', checkin:'', schedule:''},
+  snapshots:[], reviewSel:null, reviewNotes:''
 });
 let S = load();
 function load(){
@@ -541,10 +678,10 @@ function slider(path, cls){
 function completion(){
   const c = {};
   c.s1 = S.s1.rows.some(r=>r.imp!==5||r.sat!==5) && nonEmpty(S.s1.takeaway);
-  c.s2 = nonEmpty(S.s2.purpose) && S.s2.strengths.length>0 && S.s2.values.length>0;
+  c.s2 = nonEmpty(S.s2.purpose) && (S.s2.strengths.length>0 || nonEmpty(S.s2.strengthsTxt)) && (S.s2.values.length>0 || nonEmpty(S.s2.valuesTxt));
   c.s3 = nonEmpty(S.s3.vision);
   c.s4 = totalHours()>=100 && SLUS.some(s=>S.s4.slu[s.id].imp!==5||S.s4.slu[s.id].sat!==5);
-  c.s5 = (S.s5.models.length>0 || nonEmpty(S.s5.benchNotes)) && Object.values(S.s5.enh).some(Boolean);
+  c.s5 = (S.s5.models.length>0 || nonEmpty(S.s5.admire)) && nonEmpty(S.s5.benchNotes);
   c.s6 = S.s6.ideas.filter(i=>i.commit).length>0;
   c.s7 = S.s7.okrs.length>0 && nonEmpty(S.s7.checkin);
   return c;
@@ -553,6 +690,9 @@ function paintProgress(){
   const c = completion();
   const done = Object.values(c).filter(Boolean).length;
   const bar = $('#progbar'); if(bar) bar.style.width = (done/7*100)+'%';
+  const txt = $('#progtxt'); if(txt) txt.textContent = done+' of 7 complete';
+  const tl = $('#timeleft');
+  if(tl){ const m = minsLeft(); tl.innerHTML = m ? `\u25F4 ${m} min remaining` : `\u2713 All seven steps done`; }
   $$('#nav a').forEach(a=>{
     const t = a.querySelector('.tick');
     if(t) t.textContent = c[a.dataset.id] ? '✓' : '';
@@ -560,379 +700,451 @@ function paintProgress(){
 }
 
 /* ============================ NAV ============================ */
-let current = location.hash.replace('#','') || 'dashboard';
-if(!STEPS.some(s=>s.id===current)) current='dashboard';
+let current = location.hash.replace('#','') || 'intro';
+if(!STEP_IDS.includes(current)) current='intro';
+
+function minsLeft(){
+  const c = completion();
+  return STEPS.filter(st=>st.est && !c[st.id]).reduce((a,st)=>a+parseInt(st.est.replace(/\D/g,''),10),0);
+}
 function buildNav(){
-  $('#nav').innerHTML = STEPS.map((s,i)=>{
-    const sep = s.id==='s1' ? '<li class="nav-sep">The seven steps</li>' :
-                s.id==='onepager' ? '<li class="nav-sep">Output</li>' : '';
-    return sep + `<li><a href="#${s.id}" data-id="${s.id}"><span class="num">${s.n}</span><span>${esc(s.title)}</span><span class="tick"></span></a></li>`;
+  $('#nav').innerHTML = STEPS.filter(st=>!st.aux).map(st=>{
+    const div = (st.id==='onepager') ? '<li class="nav-div"></li>' : '';
+    const badge = st.num ? `<span class="num">${st.num}</span>` : `<span class="num${st.id==='onepager'?' star':''}">${st.n}</span>`;
+    const label = st.nav || st.title;
+    return div + `<li><a href="#${st.id}" data-id="${st.id}">${badge}<span class="lab">${esc(label)}${st.est?`<span class="est">◴ ${st.est}</span>`:''}</span><span class="tick"></span></a></li>`;
   }).join('');
+  const first = $('#nav li'); if(first) first.insertAdjacentHTML('afterend','<li class="nav-div"></li>');
+  $('#nav').insertAdjacentHTML('beforeend',
+    `<li class="nav-div"></li>
+     <li class="timeleft" id="timeleft"></li>
+     <li><a href="#review" data-id="review"><span class="num">\u25F7</span><span class="lab">6-Month Review</span></a></li>
+     <li class="credit">Based on the framework by Rainer Strack, Susanne Dyrchs &amp; Allison Bailey \u2014 <i>Harvard Business Review</i>, 2023.</li>`);
 }
 window.addEventListener('hashchange', ()=>{
   const id = location.hash.replace('#','');
-  if(STEPS.some(s=>s.id===id)){ current=id; renderPage(id); window.scrollTo(0,0); }
+  if(STEP_IDS.includes(id)){ current=id; renderPage(id); document.querySelector('.scroll').scrollTop = 0; window.scrollTo(0,0); }
 });
 
-function head(step, extraSub){
+function head(st){
   return `<div class="page-head">
-    <div class="kicker">${esc(step.kicker)}</div>
-    <h2>${esc(step.q || step.title)}</h2>
-    ${extraSub?`<p class="sub">${extraSub}</p>`:''}
-    ${step.corp?`<p class="sub" style="font-size:12.5px;color:var(--text-muted);margin-top:8px"><b>Corporate equivalent:</b> ${esc(step.corp)}</p>`:''}
+    <div class="step-tag">${st.num?`<span class="badge">${st.num}</span>`:`<span class="badge">${st.n}</span>`}<span class="of">${esc(st.kicker)}</span></div>
+    <h2>${esc(st.h || st.title)}</h2>
+    ${st.lead?`<p class="lead">${st.lead}</p>`:''}
+    ${st.corp?`<p class="corp"><b>Corporate equivalent:</b> ${esc(st.corp)}</p>`:''}
+    <hr class="rule">
   </div>`;
+}
+function pull(text, cite){
+  return `<blockquote class="pull">${text}${cite?`<cite>${cite}</cite>`:''}</blockquote>`;
 }
 
 /* ============================ PAGES ============================ */
 const PAGES = {};
 
-/* ---------- DASHBOARD ---------- */
-PAGES.dashboard = () => {
+/* ---------- INTRODUCTION ---------- */
+PAGES.intro = () => {
   const c = completion(), done = Object.values(c).filter(Boolean).length;
   const hrs = totalHours();
-  const gaps = S.s1.rows.map(r=>({label:r.label, gap:r.imp-r.sat})).sort((a,b)=>b.gap-a.gap);
-  const urgent = SLUS.map(s=>({s, ...S.s4.slu[s.id]}))
-    .filter(x=>x.imp>=5 && x.sat<5)
-    .sort((a,b)=>(b.imp-b.sat)-(a.imp-a.sat));
+  const gaps = S.s1.rows.map(r=>({label:r.label, gap:r.imp-r.sat})).filter(g=>g.gap>0).sort((a,b)=>b.gap-a.gap);
+  const urgent = SLUS.map(x=>({x,...S.s4.slu[x.id]})).filter(u=>u.imp>=5&&u.sat<5);
   const committed = S.s6.ideas.filter(i=>i.commit);
-  const krs = S.s7.okrs.flatMap(o=>o.krs||[]);
-  const krDone = krs.filter(k=>k.done).length;
+  const started = done>0 || hrs>0;
 
   return `<div class="page-head">
-      <div class="kicker">Overview</div>
-      <h2>Your life strategy, at a glance</h2>
-      <p class="sub">An integrated set of choices that positions you to live a great life. Work the seven steps in order; the one-pager assembles itself as you go.</p>
+      <div class="step-tag"><span class="badge">✦</span><span class="of">The Big Idea · Strategize Your Life</span></div>
+      <h2>Your life is your top strategic priority</h2>
+      <p class="lead">Companies do not run without a strategy. Most lives do. This is the seven-step process Rainer Strack, Susanne Dyrchs and Allison Bailey built at BCG and tested with more than 500 people — adapted from corporate strategy, one question at a time.</p>
+      <hr class="rule">
     </div>
 
-    <div class="kpis">
+    ${pull('&ldquo;Life keeps taking shape… When all the Christmas parties and weddings and trips are suddenly over, you ask yourself, ‘Have I really lived or has life just happened to me?’&rdquo;','Martha, 26, graduate student')}
+
+    ${started?`<div class="kpis">
       <div class="kpi"><div class="lab">Steps complete</div><div class="val">${done}<span style="font-size:16px;color:var(--text-muted)">/7</span></div><div class="foot">${done===7?'Ready to review':'Keep going'}</div></div>
-      <div class="kpi"><div class="lab">Week allocated</div><div class="val" style="color:${hrs>168?'var(--crit)':hrs>=160?'var(--good)':'var(--text-primary)'}">${hrs}<span style="font-size:16px;color:var(--text-muted)">/168h</span></div><div class="foot">${hrs>168?(hrs-168)+'h over budget':(168-hrs)+'h unaccounted'}</div></div>
+      <div class="kpi"><div class="lab">Week allocated</div><div class="val" style="color:${hrs>168?'var(--crit)':hrs>=150?'var(--good)':'var(--text-primary)'}">${hrs}<span style="font-size:16px;color:var(--text-muted)">/168h</span></div><div class="foot">${hrs>168?(hrs-168)+'h over budget':(168-hrs)+'h unaccounted'}</div></div>
       <div class="kpi"><div class="lab">Urgent life units</div><div class="val">${urgent.length}</div><div class="foot">High importance, low satisfaction</div></div>
       <div class="kpi"><div class="lab">Changes committed</div><div class="val">${committed.length}</div><div class="foot">${S.s6.ideas.length} on the long list</div></div>
-      <div class="kpi"><div class="lab">Key results done</div><div class="val">${krDone}<span style="font-size:16px;color:var(--text-muted)">/${krs.length||0}</span></div><div class="foot">${S.s7.okrs.length} objective${S.s7.okrs.length===1?'':'s'}</div></div>
-    </div>
+    </div>`:''}
 
-    <div class="grid2">
-      <div class="card">
-        <h3>Where you are in the process</h3>
-        <p class="hint">Each step maps one-to-one onto a question strategy consultants ask of a company.</p>
+    <div class="card">
+      <div class="ch"><h3>A Surprising Symmetry</h3><div class="sub">The seven questions a leadership team answers about a business are the seven you can answer about a life.</div></div>
+      <div class="cb" style="padding:0">
         <table class="tbl">
-          <thead><tr><th style="width:26px"></th><th>Your question</th><th style="width:70px">State</th></tr></thead>
-          <tbody>${STEPS.filter(s=>s.n!=='■').map(s=>`
+          <thead><tr><th style="width:34px"></th><th>Corporate strategy</th><th>Your life strategy</th><th style="width:74px"></th></tr></thead>
+          <tbody>${STEPS.filter(st=>st.corp).map(st=>`
             <tr>
-              <td><span class="num" style="width:20px;height:20px;border-radius:4px;display:grid;place-items:center;font-size:10.5px;font-weight:700;font-family:var(--mono);background:var(--surface-3);color:var(--text-secondary)">${s.n}</span></td>
-              <td><a href="#${s.id}" style="text-decoration:none;color:var(--text-primary)">${esc(s.q)}</a></td>
-              <td>${c[s.id]?'<span class="tag sustain">Done</span>':'<span class="tag low">Open</span>'}</td>
+              <td><span class="num" style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;background:var(--surface-3);color:var(--text-secondary)">${st.num}</span></td>
+              <td class="tsub">${esc(st.corp)}</td>
+              <td><a href="#${st.id}" style="text-decoration:none;color:var(--text-primary);font-weight:500">${esc(st.q)}</a></td>
+              <td>${c[st.id]?'<span class="tag sustain">Done</span>':'<span class="tag low">Open</span>'}</td>
             </tr>`).join('')}
           </tbody>
         </table>
       </div>
+    </div>
 
-      <div class="card">
-        <h3>Biggest gaps right now</h3>
-        <p class="hint">Importance minus satisfaction, from step 1. Anything at +3 or more is where your life is quietly leaking value.</p>
-        ${gaps[0] && gaps[0].gap>0 ? `<table class="tbl"><tbody>${gaps.filter(g=>g.gap>0).slice(0,6).map(g=>`
-          <tr><td>${esc(g.label)}</td><td style="width:50%"><div class="meter"><i style="width:${g.gap/10*100}%;background:${gapColor(g.gap)}"></i></div></td><td class="num">+${g.gap}</td></tr>`).join('')||'<tr><td class="empty-state">No gaps yet.</td></tr>'}</tbody></table>`
-          : '<p class="empty-state">Rate the six PERMA-V dimensions in step 1 and your gaps appear here.</p>'}
-        ${urgent.length?`<h4 style="font-size:13px;margin-top:18px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)">Urgent quadrant (step 4)</h4>
-          <div class="chips">${urgent.slice(0,6).map(u=>`<span class="chip" style="cursor:default"><span class="swatch" style="background:var(--${slaOf(u.s.id).vari.slice(2)})"></span>&nbsp;${esc(u.s.name)}</span>`).join('')}</div>`:''}
+    ${gaps.length?`<div class="card"><div class="ch"><h3>Your biggest gaps right now</h3><div class="sub">Importance minus satisfaction, from step 1.</div></div>
+      <div class="cb" style="padding:0"><table class="tbl"><tbody>${gaps.slice(0,6).map(g=>`
+        <tr><td style="width:40%">${esc(g.label)}</td>
+            <td><div class="hbar-mini" style="height:6px;border-radius:3px;background:var(--surface-3);overflow:hidden"><i style="display:block;height:100%;width:${g.gap/10*100}%;background:${gapColor(g.gap)}"></i></div></td>
+            <td class="num" style="width:50px;color:${gapColor(g.gap)};font-weight:700">+${g.gap}</td></tr>`).join('')}</tbody></table></div></div>`:''}
+
+    <div class="card">
+      <div class="ch"><h3>Before you begin</h3></div>
+      <div class="cb">
+        <p class="hint">Three things worth knowing, from the authors:</p>
+        <div class="item" style="grid-template-columns:auto 1fr"><span style="font-size:18px">⏱</span><div><div class="txt"><b>It takes a few hours, not a few months.</b></div><div class="meta">Not easy, though — you will have to go beyond the obvious. The answers are worth it.</div></div></div>
+        <div class="item" style="grid-template-columns:auto 1fr"><span style="font-size:18px">✎</span><div><div class="txt"><b>Take notes as you go.</b></div><div class="meta">Everything you type here assembles itself into a one-page strategy at the end. Nothing leaves your browser.</div></div></div>
+        <div class="item" style="grid-template-columns:auto 1fr"><span style="font-size:18px">↻</span><div><div class="txt"><b>This is a minimum viable life strategy.</b></div><div class="meta">Review it 15 minutes a week and deeply every six to twelve months, and adjust. Half of companies review strategy annually; 20% more often.</div></div></div>
+        <div class="callout"><b>From the authors' survey of participants:</b> only 21% had outlined what a great life means to them, 9% had identified their purpose, 12% had set a vision, 17% had concrete goals — and 3% had anything resembling a life strategy.</div>
       </div>
     </div>
 
-    <div class="card">
-      <h3>The symmetry</h3>
-      <p class="hint">Why this works: the seven questions a leadership team answers about a business are the same seven a person can answer about a life.</p>
-      <table class="tbl">
-        <thead><tr><th style="width:26px"></th><th>Corporate strategy</th><th>Life strategy</th></tr></thead>
-        <tbody>${STEPS.filter(s=>s.corp).map(s=>`<tr><td class="num">${s.n}</td><td style="color:var(--text-muted)">${esc(s.corp)}</td><td><b>${esc(s.q)}</b></td></tr>`).join('')}</tbody>
-      </table>
-      <blockquote class="quote" style="margin-top:18px">Knowing the right questions is much harder than having the answers.<cite>Former head of strategy, U.S. Fortune 50 company</cite></blockquote>
-      <div class="callout"><b>Reality check from the authors' survey:</b> only 21% of participants had outlined what a great life means to them, 9% had identified their purpose, 12% had set a vision, 17% had concrete goals and milestones — and 3% had anything resembling a life strategy. The whole process takes a few hours.</div>
-      <div class="btnrow"><a class="btn primary" href="#s1">Start with step 1</a><a class="btn" href="#onepager">See the one-pager</a></div>
+    <div class="card plain">
+      <label class="fl">Your name (appears on the one-pager)</label>
+      <input type="text" data-b="meta.name" value="${esc(S.meta.name)}" placeholder="Optional">
     </div>`;
 };
 
 /* ---------- STEP 1: DEFINE A GREAT LIFE ---------- */
 PAGES.s1 = () => {
-  const step = STEPS[1];
-  return head(step, 'Money, fame and power are the defaults our social hierarchies hand us — and the evidence says they plateau. The ancient Greeks split a great life into <i>hedonia</i> (pleasure) and <i>eudaimonia</i> (virtue and meaning); modern research adds relationships. The PERMA-V model covers all three. Rate what matters, then rate where you actually are.') +
+  const st = STEPS[1];
+  const DOTS = ['var(--sla-4)','var(--sla-3)','var(--sla-5)','var(--sla-6)','var(--sla-2)','var(--sla-1)'];
+  return head(st) +
+  pull('&ldquo;The ancient Greeks saw two main dimensions of a great life: <i>hedonia</i> (pleasure) and <i>eudaimonia</i> (meaning and virtue). Modern research adds a third: social connection. The PERMA-V model integrates all three.&rdquo;') +
   `<div class="card">
-    <h3>PERMA-V: importance vs. current satisfaction</h3>
-    <p class="hint">Rate each dimension 0 (not important / not at all satisfied) to 10 (very important / very satisfied). Add your own categories — autonomy, spirituality, whatever is missing. Try to recall periods of deep satisfaction in your past and ask what triggered them.</p>
-    <table class="tbl">
-      <thead><tr><th>Dimension</th><th style="width:170px">Importance</th><th style="width:170px">Satisfaction</th><th style="width:60px">Gap</th><th style="width:30px"></th></tr></thead>
-      <tbody>${S.s1.rows.map((r,i)=>{
-        const gap=r.imp-r.sat;
-        return `<tr>
-          <td><b>${esc(r.label)}</b><div style="font-size:12px;color:var(--text-muted)">${esc(r.desc||'')}</div></td>
-          <td>${slider('s1.rows.'+i+'.imp','imp')}</td>
-          <td>${slider('s1.rows.'+i+'.sat','sat')}</td>
-          <td class="num" style="color:${gapColor(gap)};font-weight:700">${gap>0?'+':''}${gap}</td>
-          <td>${r.custom?`<button class="btn sm ghost" data-act="s1-del" data-i="${i}" title="Remove">×</button>`:''}</td>
-        </tr>`;}).join('')}
-      </tbody>
-    </table>
-    <div class="btnrow"><button class="btn sm" data-act="s1-add">+ Add a dimension</button></div>
+    <div class="ch sage"><div class="icoh"><span class="emo">⚙</span><h3>The PERMA-V Framework</h3></div>
+      <div class="sub">For each dimension, rate how <b>important</b> it is to you (0–10) and your current <b>satisfaction</b> (0–10). The gap between the two reveals your highest-priority areas. Money, fame and power are the defaults our social hierarchies hand us — the evidence says they plateau.</div>
+    </div>
   </div>
+
+  ${S.s1.rows.map((r,i)=>{
+    const gap = r.imp-r.sat;
+    return `<div class="dim">
+      <div class="dh"><span class="swatch" style="background:${DOTS[i%DOTS.length]}"></span><h3>${esc(r.label)}</h3>
+        ${gap!==0?`<span class="tag ${gap>0?'urgent':'sustain'}" style="margin-left:8px">${gap>0?'+':''}${gap} gap</span>`:''}
+        ${r.custom?`<button class="btn sm ghost rm" data-act="s1-del" data-i="${i}">Remove</button>`:''}
+      </div>
+      <div class="dd">${esc(r.desc||'Your own dimension')}</div>
+      <div class="duo">
+        <div><div class="slab">Importance</div>
+          <div class="srow"><input type="range" class="imp" min="0" max="10" step="1" value="${r.imp}" data-b="s1.rows.${i}.imp" data-rerender="1" aria-label="Importance of ${esc(r.label)}, 0 to 10"><output>${r.imp}</output></div>
+          <div class="sends"><span>Not important</span><span>Essential</span></div></div>
+        <div><div class="slab">Current satisfaction</div>
+          <div class="srow"><input type="range" class="sat" min="0" max="10" step="1" value="${r.sat}" data-b="s1.rows.${i}.sat" data-rerender="1" aria-label="Satisfaction with ${esc(r.label)}, 0 to 10"><output>${r.sat}</output></div>
+          <div class="sends"><span>Not satisfied</span><span>Very satisfied</span></div></div>
+      </div>
+    </div>`;}).join('')}
+
+  <div class="btnrow" style="margin:0 0 22px"><button class="btn sm" data-act="s1-add">+ Add a dimension (autonomy, creativity, spirituality…)</button></div>
 
   <div class="card">
-    <h3>Importance vs. satisfaction</h3>
-    <p class="hint">Each row is one dimension. The hollow dot is how much it matters to you; the solid dot is where you are. A long red bar is an unmet priority; blue means you are over-served relative to how much you care.</p>
-    <div class="chart-wrap" id="c-dumbbell"></div>
-    <div class="legend">
-      <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--surface-1)" stroke="var(--text-primary)" stroke-width="2"/></svg> Importance</span>
-      <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--text-primary)"/></svg> Satisfaction</span>
-      <span><i class="swatch" style="width:16px;height:4px;border-radius:2px;background:var(--div-neg)"></i> Deficit (importance &gt; satisfaction)</span>
-      <span><i class="swatch" style="width:16px;height:4px;border-radius:2px;background:var(--div-pos)"></i> Surplus</span>
+    <div class="ch"><h3>Importance vs. satisfaction</h3><div class="sub">The hollow dot is how much it matters; the solid dot is where you are. A long red bar is an unmet priority; blue means you are over-served relative to how much you care.</div></div>
+    <div class="cb">
+      <div class="chart-wrap" id="c-dumbbell"></div>
+      <div class="legend">
+        <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--surface-1)" stroke="var(--text-primary)" stroke-width="2"/></svg> Importance</span>
+        <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--text-primary)"/></svg> Satisfaction</span>
+        <span><i class="swatch" style="width:16px;height:4px;border-radius:2px;background:var(--div-neg)"></i> Deficit</span>
+        <span><i class="swatch" style="width:16px;height:4px;border-radius:2px;background:var(--div-pos)"></i> Surplus</span>
+      </div>
     </div>
   </div>
 
-  <div class="grid2">
-    <div class="card">
-      <h3>Recall</h3>
-      <div class="field">
-        <div class="ask">When in your past were you deeply satisfied — and what triggered it?</div>
-        <div class="why">Specific episodes beat abstractions. Name three.</div>
-        <textarea data-b="s1.recall" placeholder="Summer 2019, the month I...">${esc(S.s1.recall)}</textarea>
-      </div>
-    </div>
-    <div class="card">
-      <h3>Your definition of a great life</h3>
-      <div class="field">
-        <div class="ask">In your own words, what makes a life great — for you?</div>
-        <div class="why">This sentence goes at the top of your one-pager. Write it after you have moved the sliders.</div>
-        <textarea data-b="s1.takeaway" placeholder="A great life for me is one where...">${esc(S.s1.takeaway)}</textarea>
-      </div>
-      <div class="callout"><b>Watch for:</b> the hedonic treadmill. After a raise, a promotion or a purchase, most people return to their original level of happiness. And there is always someone richer, more famous or more powerful — social comparison never ends well.</div>
-    </div>
+  <div class="card plain">
+    <div class="field"><div class="qlabel">When in your past were you deeply satisfied — and what triggered it?</div>
+      <textarea data-b="s1.recall" placeholder="Specific episodes beat abstractions. Name three periods of deep satisfaction and what caused them.">${esc(S.s1.recall)}</textarea>
+      <div class="note">Optional — but it usually changes how you rate the sliders above.</div></div>
+    <div class="field"><div class="qlabel">Reflections on what makes a great life for you</div>
+      <textarea data-b="s1.takeaway" placeholder="What patterns do you notice? What surprised you? In one sentence: a great life for me is one where...">${esc(S.s1.takeaway)}</textarea>
+      <div class="note">This sentence opens your final one-page strategy.</div></div>
+    <div class="callout"><b>Watch for the hedonic treadmill.</b> After a raise, a promotion or a purchase, most people return to their original level of happiness. And there is always someone richer, more famous or more powerful — social comparison never ends well.</div>
   </div>`;
 };
 
 /* ---------- STEP 2: PURPOSE ---------- */
 PAGES.s2 = () => {
-  const step = STEPS[2];
-  const ready = S.s2.strengths.length && S.s2.values.length && S.s2.excites.length && S.s2.needs.length;
-  return head(step, 'A corporate purpose sits at the intersection of <i>what are we good at?</i> and <i>what does the world need?</i>, informed by <i>what are our values?</i> and <i>what excites us?</i> The same four questions find a life purpose. It is the guardrail for everything that follows.') +
-  `<div class="grid2">
+  const st = STEPS[2];
+  const Q = [
+    {k:'strengths', emo:'⚡', tint:'', title:'What am I good at?', ph:'Think about situations at work or in life where you demonstrated critical strengths — creativity, leadership, analytical thinking, empathy, communication…', note:'Ask friends or colleagues for their perspective too — we consistently underestimate our own strengths.', bank:STRENGTH_BANK},
+    {k:'values',    emo:'\u{1F9ED}', tint:'rose', title:'What are my core values?', ph:'Reflect on critical decisions you have made and principles you hold dear — honesty, fairness, integrity, family, freedom, growth, service…', note:'Think about moments when you felt most like yourself, or most proud. What values were you living?', bank:VALUE_BANK},
+    {k:'excites',   emo:'✨', tint:'teal', title:'Which activities light me up?', ph:'What makes you lose track of time? Mentoring, problem-solving, creating, building, connecting people, researching, teaching…', note:"These are the activities where you experience 'flow' — deep engagement and intrinsic motivation.", bank:EXCITE_BANK},
+    {k:'needs',     emo:'\u{1F30D}', tint:'sage', title:'What need can I help address in the world?', ph:'Health, education, climate, equality, justice, community, innovation, love, kindness, security… What problem or aspiration moves you?', note:"This could be one of the UN's 17 Sustainable Development Goals, or something much more personal.", bank:NEED_BANK}
+  ];
+  const filled = Q.filter(q=>S.s2[q.k].length || nonEmpty(S.s2[q.k+'Txt'])).length;
+
+  return head(st) +
+  pull('&ldquo;A corporate purpose lies at the intersection of ‘What are we good at?’ and ‘What does the world need?’ — taking into account values and what excites us. The same questions reveal your life purpose.&rdquo;') +
+  Q.map(q=>`
     <div class="card">
-      <h3>1. What am I good at?</h3>
-      <p class="hint">Situations at work or elsewhere where you showed a critical strength.</p>
-      ${chipBank('s2.strengths', STRENGTH_BANK, true)}
+      <div class="ch ${q.tint}"><div class="icoh"><span class="emo">${q.emo}</span><h3>${esc(q.title)}</h3></div></div>
+      <div class="cb">
+        <textarea data-b="s2.${q.k}Txt" placeholder="${esc(q.ph)}">${esc(S.s2[q.k+'Txt']||'')}</textarea>
+        <div class="note">${esc(q.note)}</div>
+        <div style="margin-top:14px"><label class="fl">Or pick from the bank — these carry into your one-pager</label>
+        ${chipBank('s2.'+q.k, q.bank, true)}</div>
+      </div>
+    </div>`).join('') +
+  `<div class="card plain">
+    <h3 style="font-size:18px;margin-bottom:14px">The Purpose Intersection</h3>
+    <div class="intersect">
+      <span class="ip" style="background:var(--surface-2)">Strengths</span><span>+</span>
+      <span class="ip" style="background:var(--tint-rose)">Values</span><span>+</span>
+      <span class="ip" style="background:var(--tint-teal)">Passions</span><span>+</span>
+      <span class="ip" style="background:var(--tint-sage)">World Needs</span><span>=</span>
+      <span class="ip" style="background:var(--forest);color:#fff">Purpose</span>
     </div>
-    <div class="card">
-      <h3>2. What are my core values?</h3>
-      <p class="hint">Principles that have actually directed hard decisions you have made.</p>
-      ${chipBank('s2.values', VALUE_BANK, true)}
-    </div>
-    <div class="card">
-      <h3>3. Which activities light me up?</h3>
-      <p class="hint">Mentoring, problem-solving, engaging with different kinds of people...</p>
-      ${chipBank('s2.excites', EXCITE_BANK, true)}
-    </div>
-    <div class="card">
-      <h3>4. What need can I help address in the world?</h3>
-      <p class="hint">One of the 17 UN Sustainable Development Goals, or something broader.</p>
-      ${chipBank('s2.needs', NEED_BANK, true)}
-    </div>
+    <div class="note">${filled}/4 answered.</div>
   </div>
 
   <div class="card">
-    <h3>Belief audit</h3>
-    <p class="hint">Strategy projects poll stakeholders. Do the same: ask friends and family what your strengths are, what values you live by, what excites you, and what need you might fill. Record what surprised you.</p>
-    <textarea data-b="s2.audit" placeholder="Asked Anna, Dad, my old manager. Three of them said the same thing about...">${esc(S.s2.audit)}</textarea>
+    <div class="ch teal"><div class="icoh"><span class="emo">\u{1F9F1}</span><h3>Scaffold a draft from my answers</h3></div>
+      <div class="sub">Assembles your four answers into a starter sentence you then rewrite in your own voice. No AI, no network — it is your words, rearranged.</div></div>
+    <div class="cb">
+      <button class="btn terra" data-act="s2-scaffold">Build a draft</button>
+      <div class="note">A belief audit helps more than any generator: ask friends and family what your strengths are, what values you live by, what excites you, and what need you might fill.</div>
+      <div class="field" style="margin-top:16px"><label class="fl">What others said about me</label>
+        <textarea data-b="s2.audit" placeholder="Asked Anna, Dad, my old manager. Three of them said the same thing about...">${esc(S.s2.audit)}</textarea></div>
+      <div id="s2-drafts">${S.s2.drafts.map((d,i)=>`
+        <div class="field"><label class="fl">Draft ${i+1}</label>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start">
+            <textarea data-b="s2.drafts.${i}" style="min-height:64px" placeholder="To …">${esc(d)}</textarea>
+            <button class="btn sm ghost" data-act="s2-del-draft" data-i="${i}" ${S.s2.drafts.length<2?'disabled':''}>×</button>
+          </div></div>`).join('')}</div>
+      <div class="btnrow" style="margin-top:4px"><button class="btn sm" data-act="s2-add-draft">+ Another draft</button></div>
+    </div>
   </div>
 
-  <div class="card">
-    <h3>Purpose statement</h3>
-    <p class="hint">Draft it from your four answers, then get feedback and sharpen. Most people need two or three attempts.</p>
-    ${ready?`<div class="callout ok"><b>Your raw material:</b> good at <b>${S.s2.strengths.slice(0,4).map(esc).join(', ')}</b>; values <b>${S.s2.values.slice(0,4).map(esc).join(', ')}</b>; lit up by <b>${S.s2.excites.slice(0,3).map(esc).join(', ')}</b>; drawn to <b>${S.s2.needs.slice(0,3).map(esc).join(', ')}</b>.</div>`:`<div class="callout"><b>Answer all four questions above first.</b> A purpose statement written without them is a slogan.</div>`}
-    <div id="s2-drafts">${S.s2.drafts.map((d,i)=>`
-      <div class="field">
-        <label class="fl">Draft ${i+1}</label>
-        <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start">
-          <textarea data-b="s2.drafts.${i}" style="min-height:58px" placeholder="To ...">${esc(d)}</textarea>
-          <button class="btn sm ghost" data-act="s2-del-draft" data-i="${i}" ${S.s2.drafts.length<2?'disabled':''}>×</button>
-        </div>
-      </div>`).join('')}</div>
-    <div class="btnrow"><button class="btn sm" data-act="s2-add-draft">+ Another draft</button></div>
-    <div class="field" style="margin-top:18px">
-      <label class="fl">Final purpose statement</label>
-      <textarea data-b="s2.purpose" style="font-family:var(--serif);font-size:17px;min-height:70px" placeholder="Remain medically passionate, willing to learn, entrepreneurial and strong-willed, to drive medical innovation and create equitable access to health care for people.">${esc(S.s2.purpose)}</textarea>
+  <div class="card deep">
+    <div class="ch sage"><h3>My Purpose Statement</h3><div class="sub">Synthesize your four answers into a single, resonant statement. Start with &ldquo;To…&rdquo; or &ldquo;I exist to…&rdquo;</div></div>
+    <div class="cb">
+      <textarea data-b="s2.purpose" style="font-family:var(--serif);font-size:18px;min-height:88px" placeholder="e.g., &quot;To lead with curiosity and empathy, building bridges between people and ideas that make the world more just and connected.&quot;">${esc(S.s2.purpose)}</textarea>
+      ${pull('&ldquo;Remain medically passionate, willing to learn, entrepreneurial, and strong-willed to drive medical innovation and create equitable access to health care for people.&rdquo;','Joudi, a Kurdish refugee from Syria, after working through the four questions')}
+      ${pull('&ldquo;To help and lead others to aspire.&rdquo;','A chief HR officer at a global industrial company — short enough to act on, and it told her she wanted another senior HR role, just at a different company')}
     </div>
-    <blockquote class="quote">To help and lead others to aspire.<cite>Chief HR officer at a global industrial company — a statement short enough to act on, which told her she wanted another senior HR role, just at a different company.</cite></blockquote>
   </div>`;
 };
 
 /* ---------- STEP 3: VISION ---------- */
 PAGES.s3 = () => {
-  const step = STEPS[3];
-  return head(step, 'Purpose says why. Vision says where — concretely, five to ten years out. Keep it descriptive enough that someone else could recognise it if they saw it.') +
+  const st = STEPS[3];
+  const Q = [
+    {k:'story',  emo:'\u{1F4D6}', tint:'', title:'What story would I like people to tell about me in 5–10 years?', ph:'Imagine a close friend or colleague describing you at a dinner party a decade from now. What would you want them to say about what you have built, who you have become, and how you have lived?'},
+    {k:'money',  emo:'\u{1F308}', tint:'rose', title:"What would I do if money wasn't an issue?", ph:'If financial constraints were removed entirely, how would you spend your time? What projects, relationships, or experiences would you prioritize?'},
+    {k:'eighty', emo:'⏳', tint:'teal', title:'What will the 80-year-old me not want to have missed?', ph:'Looking back from the end of a long life, what experiences, relationships, contributions, or adventures would you regret not having pursued?'}
+  ];
+  return head(st) +
+  pull('&ldquo;If you do not know which port you are sailing to, no wind is favorable.&rdquo; — Seneca. At the same time: &ldquo;Luck is what happens when preparation meets opportunity.&rdquo; Strategizing your life is the preparation.') +
+  Q.map(q=>`
+    <div class="card">
+      <div class="ch ${q.tint}"><div class="icoh"><span class="emo">${q.emo}</span><h3>${esc(q.title)}</h3></div></div>
+      <div class="cb"><textarea data-b="s3.${q.k}" placeholder="${esc(q.ph)}">${esc(S.s3[q.k])}</textarea></div>
+    </div>`).join('') +
   `<div class="card">
-    <blockquote class="quote">If you do not know which port you are sailing to, no wind is favorable.<cite>Seneca. Also: &ldquo;Luck is what happens when preparation meets opportunity.&rdquo; Strategising your life is the preparation.</cite></blockquote>
-    <div class="grid2">
-      <div class="field">
-        <div class="ask">What story would I like people to tell about me 5–10 years from now?</div>
-        <textarea data-b="s3.story" placeholder="...">${esc(S.s3.story)}</textarea>
-      </div>
-      <div class="field">
-        <div class="ask">What would I do if money weren't an issue?</div>
-        <textarea data-b="s3.money" placeholder="...">${esc(S.s3.money)}</textarea>
-      </div>
-      <div class="field">
-        <div class="ask">What will the 80-year-old me not want to have missed?</div>
-        <textarea data-b="s3.eighty" placeholder="...">${esc(S.s3.eighty)}</textarea>
-      </div>
-      <div class="field">
-        <div class="ask">The headline I want to read about myself a decade from now</div>
-        <div class="why">The newspaper-headline exercise, borrowed straight from corporate vision workshops.</div>
-        <textarea data-b="s3.headline" style="font-family:var(--serif);font-size:17px" placeholder="&ldquo;Local doctor's coffee-shop clinic has treated 4,000 rough sleepers&rdquo;">${esc(S.s3.headline)}</textarea>
+    <div class="ch"><div class="icoh"><span class="emo">\u{1F4F0}</span><h3>The headline exercise</h3></div>
+      <div class="sub">Straight out of corporate vision workshops: what newspaper headline about you would you like to read a decade from now?</div></div>
+    <div class="cb"><textarea data-b="s3.headline" style="font-family:var(--serif);font-size:18px;min-height:68px" placeholder="&ldquo;Local doctor's coffee-shop clinic has treated 4,000 rough sleepers&rdquo;">${esc(S.s3.headline)}</textarea></div>
+  </div>
+
+  <div class="card">
+    <div class="ch sage"><div class="icoh"><span class="emo">\u{1F5BC}</span><h3>Mood board</h3></div>
+      <div class="sub">Workshop participants pick two to four images out of 180 that best represent their personal and professional vision. Here: two to four words, places or scenes. Four maximum — the constraint is the exercise.</div></div>
+    <div class="cb">
+      <div class="chips">
+        ${S.s3.board.map((bd,i)=>`<span class="chip on pill">${esc(bd)} <button class="btn sm ghost" style="padding:0 3px;margin-left:5px;color:inherit" data-act="s3-del-board" data-i="${i}">×</button></span>`).join('') || '<span class="empty-state">Nothing on the board yet.</span>'}
+        ${S.s3.board.length<4?'<button class="chip" data-act="s3-add-board">+ add</button>':''}
       </div>
     </div>
   </div>
 
   <div class="card">
-    <h3>Mood board</h3>
-    <p class="hint">In the workshops, participants pick two to four images out of 180 that best represent their personal and professional vision. Here: two to four words or images — an emoji, a place, a scene. Keep it to four. Constraint is the point.</p>
-    <div class="chips" id="board">
-      ${S.s3.board.map((b,i)=>`<span class="chip on" style="cursor:default">${esc(b)} <button class="btn sm ghost" style="padding:0 2px;margin-left:4px" data-act="s3-del-board" data-i="${i}">×</button></span>`).join('') || '<span class="empty-state">Nothing on the board yet.</span>'}
-      ${S.s3.board.length<4?'<button class="chip" data-act="s3-add-board">+ add</button>':''}
+    <div class="ch"><div class="icoh"><span class="emo">\u{1F9F1}</span><h3>Scaffold a draft from my reflections</h3></div>
+      <div class="sub">Stitches your three answers, your purpose and your biggest PERMA-V gaps into a starting draft. Your words, rearranged — no AI, no network.</div></div>
+    <div class="cb"><button class="btn terra" data-act="s3-scaffold">Build a draft</button></div>
+  </div>
+
+  <div class="card plain">
+    <label class="fl">Example vision statement</label>
+    <div style="font-family:var(--serif);font-style:italic;font-size:15.5px;color:var(--text-secondary);margin-top:6px">&ldquo;To create spaces for more social encounters — a medical practice with a shared coffee shop, involvement in homeless medicine — while building a life where I am present for the people I love and continuously learning.&rdquo;</div>
+    <div class="note">Jim, a workshop participant. His purpose was general (&ldquo;bring people together and share passions&rdquo;); the vision is what made it actionable.</div>
+  </div>
+
+  <div class="card accent">
+    <div style="padding:20px 22px">
+      <h3 style="font-size:19px;color:var(--terra)">My Life Vision</h3>
+      <div class="sub" style="font-size:13px;color:var(--text-secondary);margin:4px 0 14px">Synthesize your reflections into a vivid, specific vision. Bullet points or a single paragraph — but concrete enough to guide real decisions.</div>
+      <textarea data-b="s3.vision" style="font-family:var(--serif);font-size:16.5px;min-height:140px;background:var(--surface-1)" placeholder="Describe the life you want to be living in 5–10 years. Be specific about what you want to have built, experienced, and become…">${esc(S.s3.vision)}</textarea>
+      <div class="note">Your purpose (step 2) and your strengths should inform and reinforce this vision.</div>
     </div>
   </div>
 
-  <div class="card">
-    <h3>Vision statement</h3>
-    <p class="hint">Bullet points or one sentence. Jim's purpose was general — &ldquo;bring people together and share passions&rdquo;. His vision was specific: &ldquo;to create spaces for more social encounters, such as a medical practice with a shared coffee shop, and to get involved in homeless medicine.&rdquo; Yours should be that concrete.</p>
-    <textarea data-b="s3.vision" style="font-family:var(--serif);font-size:16px;min-height:120px" placeholder="&bull; ...">${esc(S.s3.vision)}</textarea>
-    <blockquote class="quote" style="margin-top:16px">I will go to university and get a PhD and then go back to my math teacher — all in the next 10 years.<cite>Sebastian, age 14, after a teacher told him teaching him was a waste of time. He graduated summa cum laude with a PhD in economics, and ten years later was a managing director and partner at BCG.</cite></blockquote>
-  </div>`;
+  ${pull('&ldquo;I will go to university and get a PhD and then go back to my math teacher — all in the next 10 years.&rdquo;','Sebastian, age 14, after a teacher told him teaching him was a waste of time. He graduated summa cum laude with a PhD in economics; ten years later he was a managing director and partner at BCG.')}`;
 };
 
 /* ---------- STEP 4: LIFE PORTFOLIO ---------- */
 PAGES.s4 = () => {
-  const step = STEPS[4];
+  const st = STEPS[4];
   const hrs = totalHours(), left = 168-hrs;
-  const perSla = SLAS.map(a=>({a, h:SLUS.filter(s=>s.sla===a.id).reduce((t,s)=>t+(+S.s4.slu[s.id].h||0),0)}));
-  const budgetClass = hrs>168 ? 'bad' : (hrs>=150 ? 'ok' : '');
-  const budgetMsg = hrs>168
-    ? `You have allocated <b>${hrs}h</b> — that is <b>${hrs-168}h more than a week contains</b>. Something in this list is wishful thinking.`
-    : `You have allocated <b>${hrs}h</b> of 168. <b>${left}h</b> are still unaccounted for. Most people find them in sleep, commuting and screens.`;
+  const flt = S.s4.filter || 0;
+  const rows = flt ? SLUS.filter(x=>x.sla===flt) : SLUS;
+  const pct = Math.min(100, hrs/168*100);
 
-  return head(step, 'A business splits itself into business units and asks where the capital should go. A life splits into six <b>strategic life areas</b> and sixteen <b>strategic life units</b>, and the capital is time, energy and money. A week has 168 hours. Where do yours go?') +
-  `<div class="callout ${budgetClass}">${budgetMsg}</div>
+  return head(st) +
+  pull('&ldquo;A week has 168 hours. How do you spend them? With your significant other, with family, at work, playing sports, getting a good night’s rest? Just as companies analyze their business portfolio, you can analyze your life portfolio.&rdquo;') +
+  `<div class="hbar">
+    <div><div class="big" style="color:${hrs>168?'var(--crit)':'var(--text-primary)'}">${hrs.toFixed(1)}</div><div class="cap">hours allocated</div></div>
+    <div class="track"><i class="${hrs>168?'over':''}" style="width:${pct}%"></i></div>
+    <div class="r"><div class="big">168</div><div class="cap">hours/week</div></div>
+  </div>
+  <div class="callout ${hrs>168?'bad':hrs>=150?'ok':''}">${hrs>168
+    ? `You have allocated <b>${hrs}h</b> — <b>${(hrs-168).toFixed(1)}h more than a week contains</b>. Something in this list is wishful thinking.`
+    : `<b>${left.toFixed(1)}h</b> still unaccounted for. Most people find them in sleep, commuting and screens.`}</div>
+
+  <div class="filterbar">
+    <button class="chip${!flt?' on':''}" data-act="s4-filter" data-v="0">All Areas</button>
+    ${SLAS.map(A=>`<button class="chip${flt===A.id?' on':''}" data-act="s4-filter" data-v="${A.id}">${esc(A.name)}</button>`).join('')}
+  </div>
 
   <div class="card">
-    <h3>The 168-hour audit</h3>
-    <p class="hint">Look back over the past year, holidays included, and estimate an average week. When an activity crosses categories, split it — an hour jogging with your partner is half an hour to <i>significant other</i> and half an hour to <i>physical health/sports</i>. Then rate importance and satisfaction 0–10. This goes one level deeper than the PERMA-V exercise in step 1.</p>
-    <table class="tbl">
-      <thead><tr><th>Strategic life unit</th><th style="width:92px">Hours/week</th><th style="width:150px">Importance</th><th style="width:150px">Satisfaction</th><th style="width:100px">Quadrant</th></tr></thead>
-      <tbody>${SLAS.map(a=>{
-        const rows = SLUS.filter(s=>s.sla===a.id);
-        return `<tr><td colspan="5" style="padding-top:14px;border-bottom:none">
-            <span class="swatch" style="background:var(${a.vari});width:11px;height:11px"></span>
-            <b style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin-left:6px">${a.id}. ${esc(a.name)}</b>
-          </td></tr>` +
-        rows.map(s=>{
-          const d=S.s4.slu[s.id], q=quadrant(d.imp,d.sat);
+    <div class="ch"><h3>The 168-hour audit</h3>
+      <div class="sub">Look back over the past year, holidays included, and estimate an average week. When an activity crosses categories, split it — an hour jogging with your partner is half an hour to <i>significant other</i> and half an hour to <i>physical health/sports</i>. Then rate importance and satisfaction 0–10. This goes one level deeper than the PERMA-V exercise.</div></div>
+    <div class="cb" style="padding:0">
+      <table class="tbl">
+        <thead><tr><th>Life area</th><th style="width:88px">Hrs/week</th><th style="width:158px;color:var(--forest-3)">Importance (0–10)</th><th style="width:158px;color:var(--terra)">Satisfaction (0–10)</th><th style="width:96px">Quadrant</th></tr></thead>
+        <tbody>${rows.map(x=>{
+          const d=S.s4.slu[x.id], q=quadrant(d.imp,d.sat), A=SLAS[x.sla-1];
           return `<tr>
-            <td><b>${esc(s.name)}</b><div style="font-size:11.5px;color:var(--text-muted)">${esc(s.desc)}</div></td>
-            <td><input type="number" min="0" max="168" step="0.5" value="${d.h}" data-b="s4.slu.${s.id}.h" data-rerender="1" style="padding:5px 7px;font-family:var(--mono);font-size:13px"></td>
-            <td>${slider('s4.slu.'+s.id+'.imp','imp')}</td>
-            <td>${slider('s4.slu.'+s.id+'.sat','sat')}</td>
+            <td><b>${esc(x.name)}</b><div class="tsub"><span class="swatch" style="background:var(${A.vari})"></span> ${esc(A.name)} · ${esc(x.desc)}</div></td>
+            <td><input type="number" min="0" max="168" step="0.5" value="${d.h}" data-b="s4.slu.${x.id}.h" data-rerender="1" style="padding:6px 8px;font-family:var(--mono);font-size:13px"></td>
+            <td><div class="srow"><input type="range" class="imp" min="0" max="10" step="1" value="${d.imp}" data-b="s4.slu.${x.id}.imp" data-rerender="1" aria-label="Importance of ${esc(x.name)}"><output>${d.imp}</output></div></td>
+            <td><div class="srow"><input type="range" class="sat" min="0" max="10" step="1" value="${d.sat}" data-b="s4.slu.${x.id}.sat" data-rerender="1" aria-label="Satisfaction with ${esc(x.name)}"><output>${d.sat}</output></div></td>
             <td><span class="tag ${q.k}">${q.t}</span></td>
-          </tr>`;
-        }).join('');
-      }).join('')}
-      </tbody>
-      <tfoot><tr><td style="padding-top:12px"><b>Total</b></td><td class="num" style="padding-top:12px;font-weight:700;color:${hrs>168?'var(--crit)':'var(--text-primary)'}">${hrs}h</td><td colspan="3" style="padding-top:12px;color:var(--text-muted);font-size:12.5px">of 168 hours in a week</td></tr></tfoot>
-    </table>
+          </tr>`;}).join('')}
+        </tbody>
+      </table>
+    </div>
   </div>
 
   <div class="card">
-    <h3>How the week divides across the six life areas</h3>
-    <p class="hint">One bar, 168 hours. Segments under 4 hours are unlabelled — read them in the table above.</p>
-    <div class="chart-wrap" id="c-stack"></div>
-    <div class="legend">${SLAS.map(a=>`<span><i class="swatch" style="background:var(${a.vari})"></i>${esc(a.name)}</span>`).join('')}</div>
+    <div class="ch"><h3>How the week divides across the six life areas</h3><div class="sub">One bar, 168 hours. Segments under 8 hours are unlabelled — read them in the table above.</div></div>
+    <div class="cb">
+      <div class="chart-wrap" id="c-stack"></div>
+      <div class="legend">${SLAS.map(A=>`<span><i class="swatch" style="background:var(${A.vari})"></i>${esc(A.name)}</span>`).join('')}</div>
+    </div>
   </div>
 
   <div class="card">
-    <h3>Your Strategic Life Portfolio</h3>
-    <p class="hint">The BCG growth–share matrix, rebuilt for a life. Importance on the vertical, satisfaction on the horizontal, bubble size proportional to the hours you spend there. <b>Top left is the urgent quadrant</b>: things you care about deeply and are not getting enough from. Top right you protect. The bottom row you cap or cut.</p>
-    <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px" class="no-print">
-      <span style="font-size:12px;color:var(--text-muted);font-weight:600">Colour by</span>
-      <div class="seg">
-        <button data-act="s4-mode" data-v="gap" class="${S.s4.colorMode==='gap'?'on':''}">Importance − satisfaction</button>
-        <button data-act="s4-mode" data-v="sla" class="${S.s4.colorMode==='sla'?'on':''}">Life area</button>
+    <div class="ch"><h3>Strategic Life Portfolio</h3>
+      <div class="sub">The BCG growth–share matrix, rebuilt for a life. Bubble size = hours per week. Top-left is high urgency (important but unsatisfying); top-right is keep investing.</div></div>
+    <div class="cb">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px" class="no-print">
+        <span style="font-size:12px;color:var(--text-muted);font-weight:600">Colour by</span>
+        <div class="seg">
+          <button data-act="s4-mode" data-v="gap" class="${S.s4.colorMode==='gap'?'on':''}">Importance − satisfaction</button>
+          <button data-act="s4-mode" data-v="sla" class="${S.s4.colorMode==='sla'?'on':''}">Life area</button>
+        </div>
+        <span style="font-size:12px;color:var(--text-muted);font-weight:600;margin-left:6px">Labels</span>
+        <div class="seg">
+          <button data-act="s4-labels" data-v="key" class="${S.s4.labels!=='all'?'on':''}">Key units</button>
+          <button data-act="s4-labels" data-v="all" class="${S.s4.labels==='all'?'on':''}">All 16</button>
+        </div>
       </div>
-      <span style="font-size:12px;color:var(--text-muted);font-weight:600;margin-left:10px">Labels</span>
-      <div class="seg">
-        <button data-act="s4-labels" data-v="key" class="${S.s4.labels!=='all'?'on':''}">Key units</button>
-        <button data-act="s4-labels" data-v="all" class="${S.s4.labels==='all'?'on':''}">All 16</button>
-      </div>
+      <div class="chart-wrap" id="c-matrix"><div class="tip" id="tip-matrix"></div></div>
+      <div class="legend" id="matrix-legend"></div>
     </div>
-    <div class="chart-wrap" id="c-matrix"><div class="tip" id="tip-matrix"></div></div>
-    <div class="legend" id="matrix-legend"></div>
-    <div class="field" style="margin-top:22px">
-      <div class="ask">Does this portfolio support my purpose and get me to my vision?</div>
-      <div class="why">And: where can I save and reallocate time? Set high-level priorities, not a detailed plan.</div>
-      <textarea data-b="s4.notes" placeholder="Looking at the 2x2, the thing that jumps out is...">${esc(S.s4.notes)}</textarea>
-    </div>
-  </div>`;
+  </div>
+
+  <div class="card plain">
+    <div class="field"><div class="qlabel">Portfolio reflections</div>
+      <textarea data-b="s4.notes" placeholder="What patterns do you see? Does your current portfolio support your purpose and vision? Where can you reallocate time, energy, or money?">${esc(S.s4.notes)}</textarea>
+      <div class="note">Set high-level priorities, not a detailed plan — exactly as a corporate portfolio review does.</div></div>
+  </div>
+
+  ${pull('When Toni, an engineer, finished this exercise he found four areas in the urgent quadrant — significant other (he did not have one), mental health/mindfulness, societal engagement and education/learning — and far too much online entertainment. &ldquo;It became clear what he needed to change.&rdquo;')}`;
 };
 
 /* ---------- STEP 5: BENCHMARKS ---------- */
+const EVIDENCE = [
+  {emo:'\u{1F491}', claim:'Significant others, children and close friendships are among the strongest predictors of life satisfaction across cultures. The optima in the data: married (+3.1), four children (+1.9), nine close friends (+3.1).', src:'German Socio-Economic Panel (98,290 people, 1984–2019)'},
+  {emo:'\u{1F3C3}', claim:'Just 15 minutes of physical activity per day increases life expectancy by about three years — roughly a 3:1 return on time invested. Weekly sport scores +1.7 over never.', src:'Multiple longitudinal studies; SOEP'},
+  {emo:'\u{1F9D8}', claim:'Practising kindness, mindfulness, meditation and gratefulness are proven life-enhancers, as are humour and laughter.', src:'Positive psychology research'},
+  {emo:'\u{1F4DA}', claim:'Dedicating time to learning and developing a growth mindset — believing your abilities improve through effort — significantly improves long-term life satisfaction.', src:'BCG and academic research'},
+  {emo:'⏰', claim:'People are happiest with two to five hours of free time each day. Too little or too much leisure both reduce well-being; the SOEP leisure curve peaks at 3–4 spare hours a weekday. Sleep peaks near 9 hours.', src:'Wharton / UCLA Anderson; SOEP'},
+  {emo:'\u{1F4B6}', claim:'Salary raises satisfaction steeply up to around €7,000 net a month, then flattens hard (+8 at the plateau). Saving 40–50% of income adds +2.1. Money buys happiness only until basic needs are met.', src:'SOEP'},
+  {emo:'\u{1F91D}', claim:'Meaningful relationships are the single most powerful driver of long-term happiness — more than wealth, fame or achievement.', src:'Harvard Study of Adult Development (268 men since 1938, plus 456 inner-city Boston residents since the 1970s)'},
+  {emo:'⚕', claim:'Health problems have a very negative impact: rating your own health &ldquo;very bad&rdquo; costs roughly 27 points against a &ldquo;very good&rdquo; baseline — the largest single negative in the study.', src:'SOEP'}
+];
 PAGES.s5 = () => {
-  const step = STEPS[5];
-  return head(step, 'Every strategy project runs a best-practice analysis. Yours has two halves: the people you admire, and what large-population research actually shows. Learn from both — then remember you cannot copy-paste someone else’s life.') +
+  const st = STEPS[5];
+  return head(st) +
+  pull('&ldquo;In almost every strategy project, we do a best practice and benchmarking analysis to understand what we can learn from leading companies. We can do the same for individuals — looking at role models and, more importantly, at the research on life satisfaction.&rdquo;') +
   `<div class="card">
-    <h3>Role models</h3>
-    <p class="hint">Who conducts their personal and professional life in a way you admire? The coworker caring for a bedridden parent. The mother of three who also runs payroll for a Fortune 500. Your religious leader who actually lives his purpose. For each: what makes them admirable, and what would they do in your shoes?</p>
-    <div id="models">${S.s5.models.length?S.s5.models.map((m,i)=>`
-      <div class="okr">
-        <div class="grid3">
-          <div class="field" style="margin:0"><label class="fl">Who</label><input type="text" data-b="s5.models.${i}.who" value="${esc(m.who)}" placeholder="Name"></div>
-          <div class="field" style="margin:0"><label class="fl">What makes them admirable</label><input type="text" data-b="s5.models.${i}.what" value="${esc(m.what)}" placeholder="..."></div>
-          <div class="field" style="margin:0"><label class="fl">What would they do in my shoes?</label><input type="text" data-b="s5.models.${i}.advice" value="${esc(m.advice)}" placeholder="..."></div>
-        </div>
-        <div class="btnrow"><button class="btn sm ghost" data-act="s5-del-model" data-i="${i}">Remove</button></div>
-      </div>`).join(''):'<p class="empty-state">No role models added yet.</p>'}</div>
-    <div class="btnrow"><button class="btn sm" data-act="s5-add-model">+ Add a role model</button></div>
-  </div>
-
-  <div class="card">
-    <h3>Benchmarking life satisfaction</h3>
-    <p class="hint">German Socio-Economic Panel (SOEP): 98,290 people, 1984–2019, 705,619 completed surveys. Life satisfaction is scored 0–100; the figures below are points above or below each respondent’s own baseline. <b>Correlation is not causation</b>, and this is one country over one period — treat it as a reference point, not a prescription.</p>
-    <table class="tbl">
-      <thead><tr><th style="width:26px"></th><th>Metric</th><th>Optimum in the data</th><th style="width:80px">vs. baseline</th><th>What to notice</th></tr></thead>
-      <tbody>${SOEP.map(r=>`<tr>
-        <td><span class="swatch" style="background:var(${SLAS[r.sla-1].vari});width:11px;height:11px" title="${esc(SLAS[r.sla-1].name)}"></span></td>
-        <td><b>${esc(r.metric)}</b></td>
-        <td>${esc(r.best)}</td>
-        <td class="num" style="font-weight:700">${esc(r.delta)}</td>
-        <td style="color:var(--text-secondary);font-size:12.5px">${esc(r.note)}</td>
-      </tr>`).join('')}</tbody>
-    </table>
-    <div class="callout"><b>The shape that matters most:</b> two of these curves are inverted U's. Leisure peaks at 3–4 spare hours a weekday, sleep at about 9. More is not better. Separately, Wharton and UCLA researchers found people are happiest with two to five hours of free time a day.</div>
-  </div>
-
-  <div class="card">
-    <h3>Proven life-enhancers</h3>
-    <p class="hint">Research-backed, cheap, and mostly unglamorous. Tick what you already do; the unticked boxes are candidate changes for step 6.</p>
-    <div class="grid3">${ENHANCERS.map(e=>`
-      <label class="item" style="grid-template-columns:auto 1fr;border-bottom:none;cursor:pointer">
-        <input type="checkbox" data-b="s5.enh.${e.id}" ${S.s5.enh[e.id]?'checked':''}>
-        <span class="txt">${esc(e.t)}</span>
-      </label>`).join('')}</div>
-    <div class="field" style="margin-top:14px">
-      <label class="fl">What I take from the benchmarks</label>
-      <textarea data-b="s5.benchNotes" placeholder="The sleep curve is the one that indicts me...">${esc(S.s5.benchNotes)}</textarea>
+    <div class="ch"><h3>What Science Tells Us About Life Satisfaction</h3><div class="sub">Key findings from large-scale longitudinal studies — not anecdote, but evidence. Correlation is not causation, and one country over one period is not the world.</div></div>
+    <div class="cb" style="padding:0">
+      ${EVIDENCE.map(e=>`<div class="ev"><span class="emo">${e.emo}</span><div><div class="claim">${esc(e.claim)}</div><div class="src">Source: ${esc(e.src)}</div></div></div>`).join('')}
     </div>
   </div>
 
   <div class="card">
-    <h3>Substrategy: job and career</h3>
-    <p class="hint">If you know which life unit needs work but not what to change, go one level deeper and write a substrategy for it — exactly as a business unit does under a corporate strategy. Career is the most common. The same four-question pattern works for a family strategy, a health strategy, a mental-health strategy.</p>
-    ${JOB_Q.map((q,i)=>`<div class="field"><div class="ask">${esc(q)}</div><textarea data-b="s5.jobA.${i}" style="min-height:56px">${esc(S.s5.jobA[i]||'')}</textarea></div>`).join('')}
-    <div class="field"><label class="fl">So my career substrategy is</label><textarea data-b="s5.jobStrategy">${esc(S.s5.jobStrategy)}</textarea></div>
+    <div class="ch"><h3>The SOEP optima, metric by metric</h3><div class="sub">Life satisfaction scored 0–100; figures are points above or below each respondent’s own baseline (B).</div></div>
+    <div class="cb" style="padding:0">
+      <table class="tbl">
+        <thead><tr><th style="width:26px"></th><th>Metric</th><th>Optimum in the data</th><th style="width:78px">vs. baseline</th><th>What to notice</th></tr></thead>
+        <tbody>${SOEP.map(r=>`<tr>
+          <td><span class="swatch" style="background:var(${SLAS[r.sla-1].vari})" title="${esc(SLAS[r.sla-1].name)}"></span></td>
+          <td><b>${esc(r.metric)}</b></td><td>${esc(r.best)}</td>
+          <td class="num" style="font-weight:700">${esc(r.delta)}</td>
+          <td class="tsub">${esc(r.note)}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card plain">
+    <div class="field"><div class="qlabel">Who conducts their life in a way I admire — and why?</div>
+      <textarea data-b="s5.admire" placeholder="Think of 2–3 people (colleagues, family members, public figures, historical figures) whose personal and professional lives you admire. What specific choices, habits, or values make them admirable? What would they do if they were in your shoes?">${esc(S.s5.admire||'')}</textarea>
+      <div class="note">Your role models do not need to be famous. The parent who is fully present, the colleague who maintains deep friendships — these are equally powerful benchmarks.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><h3>Role models, structured</h3><div class="sub">Optional. The third column is the one that changes behaviour.</div></div>
+    <div class="cb">
+      <div id="models">${S.s5.models.length?S.s5.models.map((m,i)=>`
+        <div class="okr">
+          <div class="grid3">
+            <div class="field" style="margin:0"><label class="fl">Who</label><input type="text" data-b="s5.models.${i}.who" value="${esc(m.who)}" placeholder="Name"></div>
+            <div class="field" style="margin:0"><label class="fl">What makes them admirable</label><input type="text" data-b="s5.models.${i}.what" value="${esc(m.what)}" placeholder="…"></div>
+            <div class="field" style="margin:0"><label class="fl">What would they do in my shoes?</label><input type="text" data-b="s5.models.${i}.advice" value="${esc(m.advice)}" placeholder="…"></div>
+          </div>
+          <div class="btnrow"><button class="btn sm ghost" data-act="s5-del-model" data-i="${i}">Remove</button></div>
+        </div>`).join(''):'<p class="empty-state">No role models added yet.</p>'}</div>
+      <div class="btnrow"><button class="btn sm" data-act="s5-add-model">+ Add a role model</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch sage"><h3>Proven life-enhancers</h3><div class="sub">Research-backed, cheap, mostly unglamorous. Tick what you already do — the unticked boxes become candidate changes in step 6.</div></div>
+    <div class="cb">
+      <div class="grid3">${ENHANCERS.map(e=>`
+        <label class="item" style="grid-template-columns:auto 1fr;border-bottom:none;cursor:pointer;padding:6px 0">
+          <input type="checkbox" data-b="s5.enh.${e.id}" ${S.s5.enh[e.id]?'checked':''}>
+          <span class="txt">${esc(e.t)}</span></label>`).join('')}</div>
+    </div>
+  </div>
+
+  <div class="card plain">
+    <div class="field"><div class="qlabel">What can I apply from these benchmarks to my own life?</div>
+      <textarea data-b="s5.benchNotes" placeholder="Based on the research findings and your role models, what specific insights are most relevant to your situation? What practices or priorities do you want to adopt or strengthen?">${esc(S.s5.benchNotes)}</textarea>
+      <div class="note">Remember: you cannot copy and paste someone else&rsquo;s life strategy. Yours should be unique to you — but informed by what works.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><h3>Going deeper: a job and career substrategy</h3>
+      <div class="sub">If you know which life unit needs work but not what to change, write a substrategy for it — exactly as a business unit does under a corporate strategy. Career is the most common; the same pattern works for family, health or mindfulness.</div></div>
+    <div class="cb">
+      ${JOB_Q.map((q,i)=>`<div class="field"><div class="qlabel">${esc(q)}</div><textarea data-b="s5.jobA.${i}" style="min-height:70px">${esc(S.s5.jobA[i]||'')}</textarea></div>`).join('')}
+      <div class="field"><label class="fl">So my career substrategy is</label><textarea data-b="s5.jobStrategy">${esc(S.s5.jobStrategy)}</textarea></div>
+    </div>
   </div>`;
 };
 
@@ -940,197 +1152,392 @@ PAGES.s5 = () => {
 PAGES.s6 = () => {
   const step = STEPS[6];
   const gapRows = S.s1.rows.filter(r=>r.imp-r.sat>=2).sort((a,b)=>(b.imp-b.sat)-(a.imp-a.sat));
-  const urgent = SLUS.map(s=>({s,...S.s4.slu[s.id]})).filter(x=>x.imp>=5&&x.sat<5).sort((a,b)=>(b.imp-b.sat)-(a.imp-a.sat));
-  const overspend = SLUS.map(s=>({s,...S.s4.slu[s.id]})).filter(x=>x.imp<5&&x.h>=5).sort((a,b)=>b.h-a.h);
+  const urgent = SLUS.map(x=>({x,...S.s4.slu[x.id]})).filter(u=>u.imp>=5&&u.sat<5).sort((a,b)=>(b.imp-b.sat)-(a.imp-a.sat));
+  const overspend = SLUS.map(x=>({x,...S.s4.slu[x.id]})).filter(u=>u.imp<5&&u.h>=5).sort((a,b)=>b.h-a.h);
   const missedEnh = ENHANCERS.filter(e=>!S.s5.enh[e.id]);
   const committed = S.s6.ideas.filter(i=>i.commit);
 
-  return head(step, 'Corporate strategy is a choice between options: keep the portfolio, diversify, focus, acquire, enter a new market. Yours is: <i>what happens if I keep living the way I am now — and what if I change my priorities?</i> Everything from steps 1 to 5 feeds this page.') +
-  `<div class="card">
-    <h3>What the first five steps are telling you</h3>
-    <p class="hint">Generated from your own inputs. Click any line to drop it onto the long list below, then edit it into something specific.</p>
-    <div class="grid2">
-      <div>
-        <h4 style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px">Dissatisfaction from step 1</h4>
-        ${gapRows.length?gapRows.map(r=>`<div class="item" style="grid-template-columns:1fr auto"><div><div class="txt">${esc(r.label)}</div><div class="meta">gap +${r.imp-r.sat}</div></div><button class="btn sm" data-act="s6-seed" data-t="Raise my ${esc(r.label).toLowerCase()}: ">Use</button></div>`).join(''):'<p class="empty-state">No dimension is more than 1 point short. Either you are in good shape, or step 1 needs more honesty.</p>'}
-      </div>
-      <div>
-        <h4 style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px">Urgent quadrant from step 4</h4>
-        ${urgent.length?urgent.map(u=>`<div class="item" style="grid-template-columns:1fr auto"><div><div class="txt"><span class="swatch" style="background:var(${slaOf(u.s.id).vari})"></span> ${esc(u.s.name)}</div><div class="meta">importance ${u.imp}, satisfaction ${u.sat}, ${u.h}h/week</div></div><button class="btn sm" data-act="s6-seed" data-t="${esc(u.s.name)}: ">Use</button></div>`).join(''):'<p class="empty-state">Nothing in the top-left quadrant yet. Fill in step 4.</p>'}
-      </div>
-      <div>
-        <h4 style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px">Time going somewhere you do not value</h4>
-        ${overspend.length?overspend.map(u=>`<div class="item" style="grid-template-columns:1fr auto"><div><div class="txt">${esc(u.s.name)}</div><div class="meta">${u.h}h/week at importance ${u.imp}</div></div><button class="btn sm" data-act="s6-seed" data-t="Cut ${esc(u.s.name).toLowerCase()} from ${u.h}h to ">Use</button></div>`).join(''):'<p class="empty-state">Nothing low-importance is eating five or more hours a week.</p>'}
-      </div>
-      <div>
-        <h4 style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px">Life-enhancers you are not doing</h4>
-        ${missedEnh.length?missedEnh.map(e=>`<div class="item" style="grid-template-columns:1fr auto"><div class="txt">${esc(e.t)}</div><button class="btn sm" data-act="s6-seed" data-t="Start: ${esc(e.t.toLowerCase())} — ">Use</button></div>`).join(''):'<p class="empty-state">You already do all seven. Good.</p>'}
+  return head(step) +
+  pull('&ldquo;Corporate strategy is about making choices between options. In life, the equivalent questions are: What happens if I continue to live my life the way I am now? What if I change my priorities?&rdquo;') +
+  `<div class="card plain">
+    <div class="field" style="margin:0">
+      <div class="qlabel">Brainstorm: what could I change?</div>
+      <textarea data-b="s6.brainstorm" style="min-height:150px" placeholder="Generate a long list of potential changes — small and large. Examples: reconnect with 3 old friends, visit grandpa weekly, change jobs, start a meditation practice, spend more time with kids, exercise daily, start a gratitude journal, move abroad, switch careers, start a business, volunteer monthly…">${esc(S.s6.brainstorm)}</textarea>
+      <div class="note">Don&rsquo;t filter yet — just generate possibilities. You have 168 hours per week, so some changes will require reducing, outsourcing, or bundling existing activities.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><h3>What the first five steps are telling you</h3><div class="sub">Generated from your own inputs. Click <i>Use</i> to drop a line into your committed list below, then edit it into something specific.</div></div>
+    <div class="cb">
+      <div class="grid2">
+        <div>
+          <label class="fl">Dissatisfaction from step 1</label>
+          ${gapRows.length?gapRows.map(r=>`<div class="item" style="grid-template-columns:1fr auto"><div><div class="txt">${esc(r.label)}</div><div class="meta">gap +${r.imp-r.sat}</div></div><button class="btn sm" data-act="s6-seed" data-t="Raise my ${esc(r.label).toLowerCase()}: ">Use</button></div>`).join(''):'<p class="empty-state">No dimension is more than 1 point short. Either you are in good shape, or step 1 needs more honesty.</p>'}
+        </div>
+        <div>
+          <label class="fl">High-urgency quadrant from step 4</label>
+          ${urgent.length?urgent.map(u=>`<div class="item" style="grid-template-columns:1fr auto"><div><div class="txt"><span class="swatch" style="background:var(${slaOf(u.x.id).vari})"></span> ${esc(u.x.name)}</div><div class="meta">importance ${u.imp}, satisfaction ${u.sat}, ${u.h}h/week</div></div><button class="btn sm" data-act="s6-seed" data-t="${esc(u.x.name)}: ">Use</button></div>`).join(''):'<p class="empty-state">Nothing in the top-left quadrant yet. Fill in step 4.</p>'}
+        </div>
+        <div>
+          <label class="fl">Time going somewhere you do not value</label>
+          ${overspend.length?overspend.map(u=>`<div class="item" style="grid-template-columns:1fr auto"><div><div class="txt">${esc(u.x.name)}</div><div class="meta">${u.h}h/week at importance ${u.imp}</div></div><button class="btn sm" data-act="s6-seed" data-t="Cut ${esc(u.x.name).toLowerCase()} from ${u.h}h to ">Use</button></div>`).join(''):'<p class="empty-state">Nothing low-importance is eating five or more hours a week.</p>'}
+        </div>
+        <div>
+          <label class="fl">Life-enhancers you are not doing</label>
+          ${missedEnh.length?missedEnh.map(e=>`<div class="item" style="grid-template-columns:1fr auto"><div class="txt">${esc(e.t)}</div><button class="btn sm" data-act="s6-seed" data-t="Start: ${esc(e.t.toLowerCase())} — ">Use</button></div>`).join(''):'<p class="empty-state">You already do all seven. Good.</p>'}
+        </div>
       </div>
     </div>
   </div>
 
   <div class="card">
-    <h3>The long list</h3>
-    <p class="hint">Brainstorm wide, then commit narrow. Tick the ones you actually commit to — they become your OKRs in step 7. Be specific: &ldquo;reconnect with three friends from school&rdquo;, not &ldquo;see people more&rdquo;.</p>
-    <div id="ideas">${S.s6.ideas.length?S.s6.ideas.map((it,i)=>`
-      <div class="item ${it.commit?'':''}">
-        <input type="checkbox" data-b="s6.ideas.${i}.commit" ${it.commit?'checked':''} title="Commit to this">
-        <div><input type="text" data-b="s6.ideas.${i}.text" value="${esc(it.text)}" style="border:none;background:transparent;padding:2px 0;font-size:14px" placeholder="What exactly will change?">
-          <div class="meta">${it.commit?'<span class="tag sustain">Committed</span>':'On the long list'}</div></div>
-        <button class="btn sm ghost" data-act="s6-del" data-i="${i}">×</button>
-      </div>`).join(''):'<p class="empty-state">Nothing on the list yet.</p>'}</div>
-    <div class="btnrow">
-      <button class="btn sm primary" data-act="s6-add">+ Add a change</button>
-      <button class="btn sm" data-act="s6-examples">Show workshop examples</button>
-      <span style="font-size:12.5px;color:var(--text-muted)">${committed.length} committed of ${S.s6.ideas.length}</span>
+    <div class="ch"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+      <div><h3>My Committed Changes</h3><div class="sub">From your brainstorm, select the changes that will most move you toward a great life. Be specific.</div></div>
+      <button class="btn sm" data-act="s6-add">+ Add Change</button></div></div>
+    <div class="cb">
+      <div id="ideas">${S.s6.ideas.length?S.s6.ideas.map((it,i)=>`
+        <div style="display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:start;margin-bottom:12px">
+          <span style="width:28px;height:28px;border-radius:50%;background:${it.commit?'var(--forest)':'var(--surface-3)'};color:${it.commit?'#fff':'var(--text-muted)'};display:grid;place-items:center;font-size:12.5px;font-weight:600;margin-top:5px">${i+1}</span>
+          <div>
+            <textarea data-b="s6.ideas.${i}.text" style="min-height:62px" placeholder="Change #${i+1} — be specific: what exactly will you do, and how often?">${esc(it.text)}</textarea>
+            <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-muted);margin-top:7px;cursor:pointer">
+              <input type="checkbox" data-b="s6.ideas.${i}.commit" ${it.commit?'checked':''} style="accent-color:var(--forest-3)"> I commit to this ${it.commit?'<span class="tag sustain" style="margin-left:4px">Committed</span>':''}</label>
+          </div>
+          <button class="btn sm ghost" data-act="s6-del" data-i="${i}" title="Delete" style="margin-top:5px">\u{1F5D1}</button>
+        </div>`).join(''):'<p class="empty-state">No changes yet. Add one, or pull a suggestion from the panel above.</p>'}</div>
+      <div class="btnrow">
+        <button class="btn sm" data-act="s6-add">+ Add Change</button>
+        <button class="btn sm" data-act="s6-examples">Workshop examples</button>
+        <span style="font-size:12.5px;color:var(--text-muted)">${committed.length} committed of ${S.s6.ideas.length}</span>
+      </div>
+      <div id="examples" hidden style="margin-top:14px">
+        <div class="note" style="margin:0 0 6px">Real commitments from the authors&rsquo; workshops. Click to add.</div>
+        <div class="chips">${CHANGE_EXAMPLES.map(x=>`<button class="chip" data-act="s6-seed" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      </div>
+      ${committed.length>6?'<div class="callout bad"><b>'+committed.length+' commitments is a wish list, not a strategy.</b> The authors’ whole point is that strategy means choosing. Cut it to three or four.</div>':''}
     </div>
-    <div id="examples" hidden style="margin-top:14px">
-      <p class="hint">Real commitments from the authors’ workshops. Click to add.</p>
-      <div class="chips">${CHANGE_EXAMPLES.map(x=>`<button class="chip" data-act="s6-seed" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-    </div>
-    ${committed.length>6?'<div class="callout bad"><b>'+committed.length+' commitments is a wish list, not a strategy.</b> The authors’ point is that strategy is choosing. Cut it to three or four.</div>':''}
   </div>
 
   <div class="card">
-    <h3>Where the hours come from</h3>
-    <p class="hint">You still have only 168 hours. Every addition needs a subtraction. Four levers:</p>
-    <div class="grid2" style="margin-bottom:6px">${FREE_TIME_TACTICS.map(t=>`<div style="border:1px solid var(--line);border-radius:8px;padding:11px 13px"><b>${esc(t.t)}</b><div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px">${esc(t.d)}</div></div>`).join('')}</div>
-    <div class="field" style="margin-top:14px">
-      <label class="fl">My reallocation plan</label>
-      <textarea data-b="s6.freeing" placeholder="Cut online entertainment 6h &rarr; 2h. Bundle sport with my partner (covers two SLUs). Outsource...">${esc(S.s6.freeing)}</textarea>
+    <div class="ch sage"><h3>Where the hours come from</h3><div class="sub">You still have only 168 hours. Every addition needs a subtraction. Four levers:</div></div>
+    <div class="cb">
+      <div class="grid2" style="margin-bottom:8px">${FREE_TIME_TACTICS.map(t=>`<div style="border:1px solid var(--line);border-radius:9px;padding:12px 14px"><b>${esc(t.t)}</b><div class="tsub" style="margin-top:3px">${esc(t.d)}</div></div>`).join('')}</div>
+      <div class="field" style="margin-top:16px"><label class="fl">My reallocation plan</label>
+        <textarea data-b="s6.freeing" placeholder="Cut online entertainment 6h &rarr; 2h. Bundle sport with my partner (covers two life units at once). Outsource…">${esc(S.s6.freeing)}</textarea></div>
+      <div class="callout"><b>Leave slack.</b> Life strategy is about setting priorities, not filling every waking minute. Reserve downtime in the calendar — research puts peak happiness at two to five hours of free time a day.</div>
+      <div class="field"><label class="fl">Why these choices and not the others</label>
+        <textarea data-b="s6.reflect" placeholder="I am deliberately not doing X this year because…">${esc(S.s6.reflect)}</textarea></div>
+      <div class="callout ok"><b>Remember:</b> even a small change can have a big impact. Research shows that just 15 minutes of physical activity per day increases life expectancy by three years. Small, consistent actions compound over time — and ripple outward to everyone around you.</div>
     </div>
-    <div class="callout"><b>Leave slack.</b> Life strategy is about setting priorities, not filling every waking minute. Reserve downtime in the calendar — the research puts peak happiness at two to five hours of free time a day.</div>
-    <div class="field">
-      <label class="fl">Why these choices and not the others</label>
-      <textarea data-b="s6.reflect" placeholder="I am deliberately not doing X this year because...">${esc(S.s6.reflect)}</textarea>
-    </div>
-    <blockquote class="quote">If I change all this, I will be a different person in a few weeks.<cite>Judi, workshop attendee. Small changes compound, and you are a node in a network — your change ripples outward. 15 minutes of daily physical activity adds roughly three years of life expectancy for about half a year of time invested.</cite></blockquote>
-  </div>`;
+  </div>
+
+  ${pull('&ldquo;If I change all this, I will be a different person in a few weeks.&rdquo;','Judi, workshop attendee')}`;
 };
 
-/* ---------- STEP 7: MAKE IT STICK ---------- */
+/* ---------- STEP 7: SUSTAIN THE CHANGE ---------- */
 PAGES.s7 = () => {
   const step = STEPS[7];
-  const committed = S.s6.ideas.filter(i=>i.commit);
+  const committed = S.s6.ideas.filter(i=>i.commit && nonEmpty(i.text));
   const linked = new Set(S.s7.okrs.map(o=>o.from).filter(Boolean));
   const unlinked = committed.filter(c=>!linked.has(c.id));
   const krs = S.s7.okrs.flatMap(o=>(o.krs||[]));
   const overdue = krs.filter(k=>k.due && !k.done && new Date(k.due) < new Date());
 
-  return head(step, 'More than 40% of Americans set New Year’s resolutions; over 90% fail. Companies close that gap with OKRs — objectives and key results: focused, ambitious, output-oriented, flexible, measurable, transparent. Write one per change you committed to.') +
-  `${overdue.length?`<div class="callout bad"><b>${overdue.length} key result${overdue.length===1?' is':'s are'} past the deadline.</b> Either do it, re-date it honestly, or delete it. A stale OKR is worse than none.</div>`:''}
-  ${unlinked.length?`<div class="callout"><b>${unlinked.length} committed change${unlinked.length===1?' has':'s have'} no objective yet.</b> ${unlinked.slice(0,4).map(c=>'<span class="tag low">'+esc(c.text||'(untitled)')+'</span>').join(' ')} <button class="btn sm" data-act="s7-from-committed" style="margin-left:6px">Create objectives</button></div>`:''}
+  const MECH = [
+    {emo:'⚓', t:'Anchoring', d:'Share your plan with others — accountability multiplies commitment. Google publishes its OKRs.'},
+    {emo:'\u{1F3AF}', t:'Consequences', d:'Set rewards for success and meaningful penalties for failure.'},
+    {emo:'\u{1F4C5}', t:'Check-ins', d:'15 minutes weekly to review, refine, and celebrate progress.'}
+  ];
+
+  return head(step) +
+  pull('&ldquo;Many companies, such as Google, ensure successful implementation by using OKRs — focused, ambitious, output-oriented, flexible, measurable, and transparent. We recommend doing the same for each of the changes you committed to.&rdquo;') +
+  `<div class="card plain">
+    <div class="grid3" style="text-align:center">
+      ${MECH.map(m=>`<div style="padding:6px 10px"><div style="font-size:26px">${m.emo}</div>
+        <div style="font-family:var(--serif);font-size:17px;margin-top:8px">${esc(m.t)}</div>
+        <div class="tsub" style="margin-top:5px;line-height:1.5">${esc(m.d)}</div></div>`).join('')}
+    </div>
+  </div>
+
+  ${overdue.length?`<div class="callout bad"><b>${overdue.length} key result${overdue.length===1?' is':'s are'} past the deadline.</b> Either do it, re-date it honestly, or delete it. A stale OKR is worse than none.</div>`:''}
 
   <div class="card">
-    <h3>Objectives and key results</h3>
-    <p class="hint">Define the broad objective and the date you want it by. Break it into two or three key results with their own deadlines. Put them in your calendar. If you are unsure about a big move — experiment first.</p>
-    <div id="okrs">${S.s7.okrs.length?S.s7.okrs.map((o,i)=>`
-      <div class="okr">
-        <div class="okr-head">
-          <div><label class="fl">Objective ${i+1}</label><input type="text" data-b="s7.okrs.${i}.objective" value="${esc(o.objective)}" placeholder="Download an app and try meditation for 10–15 minutes a day"></div>
-          <div><label class="fl">By</label><input type="date" data-b="s7.okrs.${i}.due" value="${esc(o.due||'')}"></div>
-          <button class="btn sm ghost" data-act="s7-del-okr" data-i="${i}">×</button>
-        </div>
-        <div style="margin-top:12px">
-          <label class="fl">Key results</label>
-          ${(o.krs||[]).map((k,j)=>`<div class="kr">
-            <span class="idx">KR${j+1}</span>
-            <input type="text" data-b="s7.okrs.${i}.krs.${j}.text" value="${esc(k.text)}" placeholder="Review meditation apps and get started">
-            <input type="date" data-b="s7.okrs.${i}.krs.${j}.due" value="${esc(k.due||'')}">
-            <label style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-muted);white-space:nowrap"><input type="checkbox" data-b="s7.okrs.${i}.krs.${j}.done" ${k.done?'checked':''}> done</label>
-          </div>`).join('')}
-          <div class="btnrow" style="margin-top:6px"><button class="btn sm" data-act="s7-add-kr" data-i="${i}">+ Key result</button></div>
-        </div>
-      </div>`).join(''):'<p class="empty-state">No objectives yet.</p>'}</div>
-    <div class="btnrow"><button class="btn sm primary" data-act="s7-add-okr">+ Add an objective</button></div>
+    <div class="ch"><h3>Objectives and key results</h3><div class="sub">Define the broad objective and the date you want it by. Break it into two or three key results with their own deadlines. Put them in your calendar. If you are unsure about a big move — experiment first.</div></div>
+    <div class="cb">
+      ${S.s7.okrs.length ? `<div id="okrs">${S.s7.okrs.map((o,i)=>`
+        <div class="okr">
+          <div class="okr-head">
+            <div><label class="fl">Objective ${i+1}</label><input type="text" data-b="s7.okrs.${i}.objective" value="${esc(o.objective)}" placeholder="Download an app and try meditation for 10–15 minutes a day"></div>
+            <div><label class="fl">By</label><input type="date" data-b="s7.okrs.${i}.due" value="${esc(o.due||'')}"></div>
+            <button class="btn sm ghost" data-act="s7-del-okr" data-i="${i}">×</button>
+          </div>
+          <div style="margin-top:13px"><label class="fl">Key results</label>
+            ${(o.krs||[]).map((k,j)=>`<div class="kr">
+              <span class="idx">KR${j+1}</span>
+              <input type="text" data-b="s7.okrs.${i}.krs.${j}.text" value="${esc(k.text)}" placeholder="Review meditation apps and get started">
+              <input type="date" data-b="s7.okrs.${i}.krs.${j}.due" value="${esc(k.due||'')}">
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);white-space:nowrap"><input type="checkbox" data-b="s7.okrs.${i}.krs.${j}.done" ${k.done?'checked':''} style="accent-color:var(--forest-3)"> done</label>
+            </div>`).join('')}
+            <div class="btnrow" style="margin-top:7px"><button class="btn sm" data-act="s7-add-kr" data-i="${i}">+ Key result</button></div>
+          </div>
+        </div>`).join('')}</div>`
+      : `<div style="border:1.5px dashed var(--line-strong);border-radius:12px;padding:38px 20px;text-align:center">
+          <div style="font-size:17px;font-family:var(--serif);margin-bottom:14px">Create an OKR for each committed change from step 6</div>
+          ${committed.length?`<button class="btn terra" data-act="s7-from-committed">Generate ${committed.length} objective${committed.length===1?'':'s'} from my changes</button> `:''}
+          <button class="btn" data-act="s7-add-okr">+ Add OKR Manually</button>
+          ${!committed.length?'<div class="note" style="margin-top:12px">Commit to at least one change in step 6 and it will pre-fill here.</div>':''}
+        </div>`}
+      ${S.s7.okrs.length?`<div class="btnrow">
+        <button class="btn sm" data-act="s7-add-okr">+ Add OKR Manually</button>
+        ${unlinked.length?`<button class="btn sm terra" data-act="s7-from-committed">Add ${unlinked.length} missing from step 6</button>`:''}
+      </div>`:''}
+    </div>
   </div>
 
   <div class="card">
-    <h3>The three mechanisms that make it hold</h3>
-    <p class="hint">Companies do not rely on willpower and neither should you.</p>
-    <div class="field">
-      <div class="ask">Anchoring</div>
-      <div class="why">Google publishes its OKRs. Who will you tell about this plan, or invite to build their own life strategy alongside you and workshop the results together?</div>
-      <textarea data-b="s7.anchor" placeholder="Tell Marcus. Ask Anna and Tom to do their own and meet in six weeks.">${esc(S.s7.anchor)}</textarea>
+    <div class="ch teal"><h3>Anchoring, consequences and check-ins</h3><div class="sub">Companies do not rely on willpower and neither should you.</div></div>
+    <div class="cb">
+      <div class="field"><div class="ask">⚓ Anchoring</div>
+        <div class="why">Who will you tell about this plan, or invite to build their own life strategy alongside you and workshop the results together?</div>
+        <textarea data-b="s7.anchor" placeholder="Tell Marcus. Ask Anna and Tom to do their own and meet in six weeks.">${esc(S.s7.anchor)}</textarea></div>
+      <div class="field"><div class="ask">\u{1F3AF} Consequences</div>
+        <div class="why">How will you reward yourself for succeeding — and what is the penalty if you do not? Toni promised a significant donation to charity if he broke his commitments.</div>
+        <textarea data-b="s7.consequence" placeholder="Reward: … Penalty: …">${esc(S.s7.consequence)}</textarea></div>
+      <div class="field"><div class="ask">\u{1F4C5} Check-ins</div>
+        <div class="why">When each week will you spend 15 minutes reviewing and updating your life strategy?</div>
+        <textarea data-b="s7.checkin" placeholder="Sunday 18:00, 15 min, before the study session.">${esc(S.s7.checkin)}</textarea></div>
     </div>
-    <div class="field">
-      <div class="ask">Consequences</div>
-      <div class="why">How will you reward yourself for succeeding — and what is the penalty if you do not? Toni promised to donate a significant sum to charity if he broke his commitments.</div>
-      <textarea data-b="s7.consequence" placeholder="Reward: ... Penalty: ...">${esc(S.s7.consequence)}</textarea>
+  </div>
+
+  <div class="card" style="border:1.5px solid var(--sla-3)">
+    <div class="ch teal"><h3>Overall Strategy Review Schedule</h3>
+      <div class="sub">BCG recommends a 15-minute weekly check-in plus a one-to-two-hour deep review every 6–12 months. Half of companies review strategy annually; 20% do it more often.</div></div>
+    <div class="cb">
+      <textarea data-b="s7.schedule" placeholder="e.g., &quot;Every Sunday at 8pm — 15 min review. Every 6 months on my birthday — full strategy review with my accountability partner.&quot;">${esc(S.s7.schedule||'')}</textarea>
+      <div class="btnrow"><a class="btn sm" href="#review">Open the 6-Month Review tool &rarr;</a></div>
     </div>
-    <div class="field">
-      <div class="ask">Check-ins</div>
-      <div class="why">When each week will you spend 15 minutes reviewing and updating your life strategy? Plus a one-to-two-hour deep review every six to twelve months — alone or with your group.</div>
-      <textarea data-b="s7.checkin" placeholder="Sunday 18:00, 15 min, before the study session. Deep review: first weekend of January and July.">${esc(S.s7.checkin)}</textarea>
-    </div>
-    <div class="callout ok"><b>Review cadence, benchmarked:</b> 50% of companies review strategy once a year and another 20% more often than that — &ldquo;always-on&rdquo; strategy development. Your life deserves at least the same.</div>
   </div>`;
 };
 
 /* ---------- ONE-PAGE STRATEGY ---------- */
-function block(title, body, span){
-  const empty = !nonEmpty(body);
-  return `<div class="op-block${span?' op-span':''}"><h4>${esc(title)}</h4><div class="body${empty?' empty':''}">${empty?'— not yet written —':esc(body)}</div></div>`;
+function opSection(no, title, tint, bodyHtml, emptyMsg){
+  const empty = !bodyHtml;
+  return `<div class="ops">
+    <div class="ops-h ${tint}"><span class="no">${no}</span> &mdash; ${esc(title)}</div>
+    <div class="ops-b">${empty?`<span class="ops-empty">${esc(emptyMsg)}</span>`:bodyHtml}</div>
+  </div>`;
 }
 PAGES.onepager = () => {
   const gaps = S.s1.rows.filter(r=>r.imp-r.sat>=2).sort((a,b)=>(b.imp-b.sat)-(a.imp-a.sat));
-  const urgent = SLUS.map(s=>({s,...S.s4.slu[s.id]})).filter(x=>x.imp>=5&&x.sat<5).sort((a,b)=>(b.imp-b.sat)-(a.imp-a.sat));
-  const over = SLUS.map(s=>({s,...S.s4.slu[s.id]})).filter(x=>x.imp<5&&x.h>=5).sort((a,b)=>b.h-a.h);
+  const urgent = SLUS.map(x=>({x,...S.s4.slu[x.id]})).filter(u=>u.imp>=5&&u.sat<5).sort((a,b)=>(b.imp-b.sat)-(a.imp-a.sat));
+  const over = SLUS.map(x=>({x,...S.s4.slu[x.id]})).filter(u=>u.imp<5&&u.h>=5).sort((a,b)=>b.h-a.h);
   const committed = S.s6.ideas.filter(i=>i.commit && nonEmpty(i.text));
   const today = new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
+  const list = arr => arr.length ? `<ul>${arr.join('')}</ul>` : '';
+  const txt  = t => nonEmpty(t) ? `<div class="body">${esc(t)}</div>` : '';
+  const pick = (a,b) => a.length||b.length ? a.concat(b).map(esc).join(' · ') : '';
+
+  const s1body = [txt(S.s1.takeaway), gaps.length?`<div class="ops-sub">Where I fall short today</div>`+list(gaps.map(g=>`<li><b>${esc(g.label)}</b> — importance ${g.imp}, satisfaction ${g.sat} <span style="color:var(--div-neg);font-weight:600">(+${g.imp-g.sat})</span></li>`)):''].filter(Boolean).join('');
+  const s2fields = [
+    ['What I am good at', pick(S.s2.strengths, nonEmpty(S.s2.strengthsTxt)?[S.s2.strengthsTxt]:[])],
+    ['My core values',    pick(S.s2.values,    nonEmpty(S.s2.valuesTxt)?[S.s2.valuesTxt]:[])],
+    ['What lights me up', pick(S.s2.excites,   nonEmpty(S.s2.excitesTxt)?[S.s2.excitesTxt]:[])],
+    ['The need I address',pick(S.s2.needs,     nonEmpty(S.s2.needsTxt)?[S.s2.needsTxt]:[])]
+  ].filter(f=>f[1]);
+  const s2body = [
+    nonEmpty(S.s2.purpose)?`<div class="body" style="font-family:var(--serif);font-size:18px;line-height:1.45">${esc(S.s2.purpose)}</div>`:'',
+    s2fields.length?`<div class="opmeta">${s2fields.map(f=>`<div><span class="k">${esc(f[0])}</span>${esc(f[1])}</div>`).join('')}</div>`:''
+  ].filter(Boolean).join('');
+  const s3body = [txt(S.s3.vision),
+    nonEmpty(S.s3.headline)?`<div class="body" style="font-family:var(--serif);font-style:italic;color:var(--text-secondary);margin-top:8px">Headline: “${esc(S.s3.headline)}”</div>`:'',
+    S.s3.board.length?`<div class="opmeta"><div><span class="k">Mood board</span>${esc(S.s3.board.join(' · '))}</div></div>`:''
+  ].filter(Boolean).join('');
+  const s4body = [
+    urgent.length?`<div class="ops-sub">Act here — high urgency</div>`+list(urgent.map(u=>`<li>${esc(u.x.name)} <span style="color:var(--text-muted)">— ${u.h}h/wk, importance ${u.imp} / satisfaction ${u.sat}</span></li>`)):'',
+    over.length?`<div class="ops-sub">Where I overspend time</div>`+list(over.map(u=>`<li>${esc(u.x.name)} <span style="color:var(--text-muted)">— ${u.h}h/wk at importance ${u.imp}</span></li>`)):'',
+    nonEmpty(S.s4.notes)?`<div class="body" style="margin-top:8px">${esc(S.s4.notes)}</div>`:''
+  ].filter(Boolean).join('');
+  const s5body = [txt(S.s5.benchNotes), nonEmpty(S.s5.admire)?`<div class="ops-sub">Role models</div><div class="body">${esc(S.s5.admire)}</div>`:''].filter(Boolean).join('');
+  const s6body = [committed.length?list(committed.map(c=>`<li>${esc(c.text)}</li>`)):'',
+    nonEmpty(S.s6.freeing)?`<div class="ops-sub">Where the hours come from</div><div class="body">${esc(S.s6.freeing)}</div>`:''].filter(Boolean).join('');
+  const s7body = [
+    S.s7.okrs.length?S.s7.okrs.map((o,i)=>`
+      <div style="margin-bottom:11px">
+        <div style="font-weight:600;font-size:13.5px">O${i+1}. ${esc(o.objective||'(untitled)')}${o.due?` <span style="color:var(--text-muted);font-weight:400">by ${esc(fmtDate(o.due))}</span>`:''}</div>
+        ${(o.krs||[]).filter(k=>nonEmpty(k.text)).length?`<ul style="margin-top:3px">${o.krs.filter(k=>nonEmpty(k.text)).map(k=>`<li style="${k.done?'color:var(--text-muted);text-decoration:line-through':''}">${esc(k.text)}${k.due?` <span style="color:var(--text-muted)">— ${esc(fmtDate(k.due))}</span>`:''}</li>`).join('')}</ul>`:''}
+      </div>`).join(''):'',
+    [['Anchoring',S.s7.anchor],['Consequences',S.s7.consequence],['Check-ins',S.s7.checkin],['Review schedule',S.s7.schedule]].filter(x=>nonEmpty(x[1])).length
+      ? `<div class="opmeta">${[['Anchoring',S.s7.anchor],['Consequences',S.s7.consequence],['Check-ins',S.s7.checkin],['Review schedule',S.s7.schedule]].filter(x=>nonEmpty(x[1])).map(x=>`<div><span class="k">${x[0]}</span>${esc(x[1])}</div>`).join('')}</div>` : ''
+  ].filter(Boolean).join('');
 
   return `<div class="page-head no-print">
-      <div class="kicker">Output</div>
-      <h2>Your one-page life strategy</h2>
-      <p class="sub">Everything above, on one sheet. Print it and put it on top of the papers on your desk, or in a picture frame on the wall. Review it weekly for 15 minutes and deeply every six to twelve months. This is a minimum viable life strategy — it is meant to be revised.</p>
-      <div class="btnrow"><button class="btn primary" id="btn-print2">Print / save as PDF</button><button class="btn" id="btn-export2">Export JSON backup</button></div>
+      <div class="step-tag"><span class="badge">★</span><span class="of">Your Life Strategy</span></div>
+      <h2>One-Page Strategy</h2>
+      <p class="lead">Your integrated life strategy — review, refine, and revisit every 6–12 months.</p>
+      <div class="btnrow" style="margin-top:20px">
+        <a class="btn" href="#s7">&larr;&nbsp; Back to Step 7</a>
+        <button class="btn primary" id="btn-print2">Export as PDF</button>
+        <button class="btn" id="btn-export2">Export JSON backup</button>
+        <a class="btn" href="#review">6-Month Review</a>
+      </div>
+      <div class="callout ok" style="margin-top:18px"><b>Export as PDF generates a formatted A4 one-pager.</b> Includes your definition of a great life, purpose, vision, portfolio priorities, committed changes and OKRs — ready to print, share with a coach, or save for your annual review. Your browser&rsquo;s print dialog has a &ldquo;Save as PDF&rdquo; destination.</div>
+      <hr class="rule">
     </div>
 
     <div class="onepager">
-      <div style="border-bottom:2px solid var(--text-primary);padding-bottom:12px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+      <div class="op-title">
         <div>
-          <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700">Life strategy</div>
-          <h2 style="font-size:27px;margin-top:3px"><input type="text" data-b="meta.name" value="${esc(S.meta.name)}" placeholder="Your name" style="border:none;background:transparent;padding:0;font:inherit;width:auto;min-width:220px"></h2>
+          <div class="op-kick">Life Strategy</div>
+          <h2 style="font-size:27px;margin-top:3px"><input type="text" data-b="meta.name" value="${esc(S.meta.name)}" placeholder="Your name" style="border:none;background:transparent;padding:0;font:inherit;width:auto;min-width:200px"></h2>
         </div>
         <div style="font-size:12px;color:var(--text-muted);text-align:right">Version of ${today}</div>
       </div>
 
-      <div class="op-grid">
-        ${block('1 · What a great life means to me', S.s1.takeaway, true)}
-        ${gaps.length?`<div class="op-block op-span"><h4>Where I fall short today</h4><ul>${gaps.map(g=>`<li><b>${esc(g.label)}</b> — importance ${g.imp}, satisfaction ${g.sat} <span style="color:var(--div-neg);font-weight:700">(+${g.imp-g.sat})</span></li>`).join('')}</ul></div>`:''}
-
-        <div class="op-block"><h4>2 · What I am good at</h4><div class="body${S.s2.strengths.length?'':' empty'}">${S.s2.strengths.length?esc(S.s2.strengths.join(' · ')):'—'}</div></div>
-        <div class="op-block"><h4>2 · My core values</h4><div class="body${S.s2.values.length?'':' empty'}">${S.s2.values.length?esc(S.s2.values.join(' · ')):'—'}</div></div>
-        <div class="op-block"><h4>2 · What lights me up</h4><div class="body${S.s2.excites.length?'':' empty'}">${S.s2.excites.length?esc(S.s2.excites.join(' · ')):'—'}</div></div>
-        <div class="op-block"><h4>2 · The need I want to address</h4><div class="body${S.s2.needs.length?'':' empty'}">${S.s2.needs.length?esc(S.s2.needs.join(' · ')):'—'}</div></div>
-
-        <div class="op-block op-span"><h4>2 · My purpose</h4><div class="body${nonEmpty(S.s2.purpose)?'':' empty'}" style="font-family:var(--serif);font-size:18px;line-height:1.4">${nonEmpty(S.s2.purpose)?esc(S.s2.purpose):'— not yet written —'}</div></div>
-        <div class="op-block op-span"><h4>3 · My vision, 5–10 years out</h4><div class="body${nonEmpty(S.s3.vision)?'':' empty'}">${nonEmpty(S.s3.vision)?esc(S.s3.vision):'— not yet written —'}${nonEmpty(S.s3.headline)?`<div style="margin-top:8px;font-family:var(--serif);font-style:italic;color:var(--text-secondary)">Headline: “${esc(S.s3.headline)}”</div>`:''}${S.s3.board.length?`<div style="margin-top:6px;font-size:12.5px;color:var(--text-muted)">Mood board: ${esc(S.s3.board.join(' · '))}</div>`:''}</div></div>
-
-        <div class="op-block"><h4>4 · Priority life units (act here)</h4>${urgent.length?`<ul>${urgent.map(u=>`<li>${esc(u.s.name)} <span style="color:var(--text-muted)">— ${u.h}h/wk, imp ${u.imp} / sat ${u.sat}</span></li>`).join('')}</ul>`:'<div class="body empty">—</div>'}</div>
-        <div class="op-block"><h4>4 · Where I overspend time</h4>${over.length?`<ul>${over.map(u=>`<li>${esc(u.s.name)} <span style="color:var(--text-muted)">— ${u.h}h/wk at importance ${u.imp}</span></li>`).join('')}</ul>`:'<div class="body empty">—</div>'}</div>
-
-        ${block('5 · What I learned from benchmarks', S.s5.benchNotes, true)}
-        <div class="op-block op-span"><h4>6 · Changes I commit to</h4>${committed.length?`<ul>${committed.map(c=>`<li>${esc(c.text)}</li>`).join('')}</ul>`:'<div class="body empty">— nothing committed yet —</div>'}</div>
-        ${block('6 · Where the hours come from', S.s6.freeing, true)}
-
-        <div class="op-block op-span"><h4>7 · Objectives and key results</h4>
-          ${S.s7.okrs.length?S.s7.okrs.map((o,i)=>`
-            <div style="margin-bottom:11px">
-              <div style="font-weight:700;font-size:13.5px">O${i+1}. ${esc(o.objective||'(untitled)')}${o.due?` <span style="color:var(--text-muted);font-weight:400">by ${esc(fmtDate(o.due))}</span>`:''}</div>
-              ${(o.krs||[]).length?`<ul style="margin-top:3px">${o.krs.map(k=>`<li style="${k.done?'color:var(--text-muted);text-decoration:line-through':''}">${esc(k.text||'(untitled)')}${k.due?` <span style="color:var(--text-muted)">— ${esc(fmtDate(k.due))}</span>`:''}</li>`).join('')}</ul>`:''}
-            </div>`).join(''):'<div class="body empty">— no objectives yet —</div>'}
-        </div>
-
-        ${block('7 · Anchoring — who knows', S.s7.anchor)}
-        ${block('7 · Consequences — reward and penalty', S.s7.consequence)}
-        ${block('7 · Check-ins', S.s7.checkin, true)}
+      <div class="op-body">
+      ${opSection('01','What makes a great life for me','sage', s1body, 'Complete step 1 to see your great life definition here.')}
+      ${opSection('02','My life purpose','rose', s2body, 'Complete step 2 to see your purpose statement here.')}
+      ${opSection('03','My life vision','teal', s3body, 'Complete step 3 to see your vision here.')}
+      ${opSection('04','Life portfolio priorities','', s4body, 'Complete step 4 to see your portfolio priorities here.')}
+      ${opSection('05','What I learned from benchmarks','sage', s5body, 'Complete step 5 to see your benchmark takeaways here.')}
+      ${opSection('06','My committed changes','rose', s6body, 'Complete step 6 to see your committed changes here.')}
+      ${opSection('07','Objectives & key results','teal', s7body, 'Complete step 7 to see your OKRs here.')}
       </div>
 
-      <div style="margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--text-muted)">
-        Framework: &ldquo;Use Strategic Thinking to Create the Life You Want&rdquo;, Rainer Strack, Susanne Dyrchs and Allison Bailey, <i>Harvard Business Review</i>, 5 December 2023. This worksheet is a personal tool, not a reproduction of the article.
+      <div class="op-foot">
+        This is a living document. Return every 6–12 months to review and refine your strategy as your life evolves.
+        <div style="margin-top:6px">Based on the &ldquo;Strategize Your Life&rdquo; framework — Rainer Strack, Susanne Dyrchs and Allison Bailey, <i>Harvard Business Review</i>, 5 December 2023.</div>
       </div>
     </div>`;
+};
+
+/* ---------- 6-MONTH REVIEW ---------- */
+function snapMetrics(st){
+  const permaGap = st.s1.rows.reduce((a,r)=>a+Math.max(0,r.imp-r.sat),0);
+  const hrs = SLUS.reduce((a,x)=>a+(+(st.s4.slu[x.id]||{}).h||0),0);
+  const urgent = SLUS.filter(x=>{const d=st.s4.slu[x.id]||{}; return d.imp>=5 && d.sat<5;}).length;
+  const krs = (st.s7.okrs||[]).flatMap(o=>o.krs||[]);
+  return {
+    permaGap, hrs, urgent,
+    committed:(st.s6.ideas||[]).filter(i=>i.commit).length,
+    krDone:krs.filter(k=>k.done).length, krTotal:krs.length
+  };
+}
+PAGES.review = () => {
+  const snaps = S.snapshots || [];
+  const selId = S.reviewSel || (snaps.length ? snaps[snaps.length-1].id : null);
+  const sel = snaps.find(x=>x.id===selId);
+  const now = snapMetrics(S);
+  const head_ = `<div class="page-head">
+      <div class="step-tag"><span class="badge">◷</span><span class="of">Strategy Review</span></div>
+      <h2>6-Month Review</h2>
+      <p class="lead">Compare a saved snapshot of your strategy to where you are today.</p>
+      <div class="btnrow" style="margin-top:20px">
+        <a class="btn" href="#onepager">&larr;&nbsp; Back to Strategy</a>
+        <button class="btn terra" data-act="snap-save">Save Current Snapshot</button>
+      </div>
+      <hr class="rule">
+    </div>`;
+
+  if(!snaps.length){
+    return head_ + `<div style="border:1.5px dashed var(--line-strong);border-radius:14px;padding:56px 24px;text-align:center">
+      <div style="font-size:34px">\u{1F5D3}</div>
+      <h3 style="font-size:22px;margin-top:14px">No snapshots yet</h3>
+      <p style="max-width:44ch;margin:10px auto 20px;color:var(--text-secondary);font-size:14px">Save your current strategy as a snapshot today. Come back in six months, update your answers, and compare side by side to see how your life and priorities have evolved.</p>
+      <button class="btn terra" data-act="snap-save">Save My First Snapshot</button>
+    </div>`;
+  }
+
+  const delta = (a,b,lowerBetter) => {
+    const d = b-a; if(d===0) return '<span class="tag low">no change</span>';
+    const good = lowerBetter ? d<0 : d>0;
+    return `<span class="tag ${good?'sustain':'urgent'}">${d>0?'+':''}${Math.round(d*10)/10}</span>`;
+  };
+  const then = sel ? snapMetrics(sel.state) : null;
+  const rowsCmp = sel ? [
+    ['Total PERMA-V shortfall', then.permaGap, now.permaGap, true],
+    ['Hours allocated', then.hrs, now.hrs, false],
+    ['High-urgency life units', then.urgent, now.urgent, true],
+    ['Changes committed', then.committed, now.committed, false],
+    ['Key results done', then.krDone, now.krDone, false]
+  ] : [];
+
+  return head_ + `
+    <div class="card">
+      <div class="ch"><h3>Saved snapshots</h3><div class="sub">Pick one to compare against today. Snapshots are frozen copies — editing your strategy never changes them.</div></div>
+      <div class="cb" style="padding:0">
+        <table class="tbl"><thead><tr><th>Saved</th><th>Label</th><th style="width:110px">Shortfall</th><th style="width:96px">Urgent</th><th style="width:140px"></th></tr></thead>
+        <tbody>${snaps.slice().reverse().map(sn=>{
+          const m = snapMetrics(sn.state);
+          return `<tr style="${sn.id===selId?'background:var(--tint-sage)':''}">
+            <td><b>${esc(new Date(sn.ts).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}))}</b><div class="tsub">${esc(new Date(sn.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))}</div></td>
+            <td><input type="text" data-b="snapshots.${snaps.indexOf(sn)}.label" value="${esc(sn.label||'')}" placeholder="e.g. Baseline" style="border:none;background:transparent;padding:2px 0;font-size:13.5px"></td>
+            <td class="num">${m.permaGap}</td><td class="num">${m.urgent}</td>
+            <td><button class="btn sm" data-act="snap-sel" data-i="${sn.id}">${sn.id===selId?'Comparing':'Compare'}</button>
+                <button class="btn sm ghost" data-act="snap-del" data-i="${sn.id}">×</button></td>
+          </tr>`;}).join('')}</tbody></table>
+      </div>
+    </div>
+
+    ${sel?`
+    <div class="card">
+      <div class="ch"><h3>Then vs. now</h3><div class="sub">Snapshot of ${esc(new Date(sel.ts).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}))}${sel.label?' — '+esc(sel.label):''}, against your strategy as it stands today.</div></div>
+      <div class="cb" style="padding:0">
+        <table class="tbl"><thead><tr><th>Measure</th><th style="width:90px">Then</th><th style="width:90px">Now</th><th style="width:120px">Change</th></tr></thead>
+        <tbody>${rowsCmp.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td>${delta(r[1],r[2],r[3])}</td></tr>`).join('')}</tbody></table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><h3>Dimension by dimension</h3><div class="sub">PERMA-V satisfaction, then and now. Importance is shown where it also moved.</div></div>
+      <div class="cb" style="padding:0">
+        <table class="tbl"><thead><tr><th>Dimension</th><th style="width:150px">Satisfaction then → now</th><th style="width:110px">Change</th><th>Importance</th></tr></thead>
+        <tbody>${S.s1.rows.map((r,i)=>{
+          const o = (sel.state.s1.rows||[])[i];
+          if(!o) return '';
+          const impMoved = o.imp!==r.imp;
+          return `<tr><td><b>${esc(r.label)}</b></td>
+            <td class="num">${o.sat} → ${r.sat}</td>
+            <td>${delta(o.sat, r.sat, false)}</td>
+            <td class="tsub">${impMoved?`${o.imp} → ${r.imp}`:`${r.imp} (unchanged)`}</td></tr>`;}).join('')}</tbody></table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><h3>Life units that moved most</h3><div class="sub">Ranked by change in satisfaction since the snapshot.</div></div>
+      <div class="cb" style="padding:0">
+        <table class="tbl"><thead><tr><th>Life unit</th><th style="width:120px">Hours then → now</th><th style="width:150px">Satisfaction then → now</th><th style="width:100px">Change</th></tr></thead>
+        <tbody>${SLUS.map(x=>{
+            const o = (sel.state.s4.slu||{})[x.id]||{h:0,imp:5,sat:5}, n = S.s4.slu[x.id];
+            return {x,o,n,d:n.sat-o.sat};
+          }).filter(r=>r.d!==0 || r.n.h!==r.o.h).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,8)
+          .map(r=>`<tr><td><b>${esc(r.x.name)}</b></td><td class="num">${r.o.h} → ${r.n.h}</td><td class="num">${r.o.sat} → ${r.n.sat}</td><td>${delta(r.o.sat,r.n.sat,false)}</td></tr>`).join('')
+          || '<tr><td colspan="4" class="empty-state">Nothing has moved since that snapshot.</td></tr>'}</tbody></table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><h3>Statements, then and now</h3></div>
+      <div class="cb">
+        ${[['Purpose', sel.state.s2.purpose, S.s2.purpose],['Vision', sel.state.s3.vision, S.s3.vision],['Definition of a great life', sel.state.s1.takeaway, S.s1.takeaway]]
+          .map(([lab,o,n])=>`<div class="field">
+            <label class="fl">${esc(lab)}</label>
+            <div class="grid2">
+              <div style="border:1px solid var(--line);border-radius:9px;padding:11px 13px;background:var(--surface-2)">
+                <div class="tsub" style="margin-bottom:5px">Then</div><div style="font-size:13.5px;white-space:pre-wrap">${nonEmpty(o)?esc(o):'<span class="empty-state">empty</span>'}</div></div>
+              <div style="border:1px solid var(--line);border-radius:9px;padding:11px 13px">
+                <div class="tsub" style="margin-bottom:5px">Now</div><div style="font-size:13.5px;white-space:pre-wrap">${nonEmpty(n)?esc(n):'<span class="empty-state">empty</span>'}</div></div>
+            </div>
+            ${nonEmpty(o)&&nonEmpty(n)&&o.trim()===n.trim()?'<div class="note">Unchanged since the snapshot.</div>':''}
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card plain">
+      <div class="field" style="margin:0"><div class="qlabel">Review notes</div>
+        <textarea data-b="reviewNotes" placeholder="What actually changed? What setbacks or shifting circumstances do I need to account for? Which of the seven steps needs rewriting?">${esc(S.reviewNotes||'')}</textarea>
+        <div class="note">Review all seven steps, consider setbacks or shifting circumstances, and adjust. Then save a fresh snapshot.</div></div>
+    </div>`:''}`;
 };
 
 /* ============================ CHARTS ============================ */
@@ -1211,14 +1618,14 @@ function drawMatrix(){
   const r = h => h<=0 ? 3.5 : 6 + Math.sqrt(h/maxH)*27;
 
   let g = '';
-  g += `<rect x="${padL}" y="${padT}" width="${iw/2}" height="${ih/2}" fill="var(--div-neg)" opacity="0.07"/>`;
-  g += `<rect x="${padL+iw/2}" y="${padT}" width="${iw/2}" height="${ih/2}" fill="var(--good)" opacity="0.07"/>`;
+  g += `<rect x="${padL}" y="${padT}" width="${iw/2}" height="${ih/2}" fill="var(--div-neg)" opacity="0.08"/>`;
+  g += `<rect x="${padL+iw/2}" y="${padT}" width="${iw/2}" height="${ih/2}" fill="var(--good)" opacity="0.08"/>`;
   g += `<rect x="${padL}" y="${padT}" width="${iw}" height="${ih}" fill="none" stroke="var(--line-strong)"/>`;
   g += `<line x1="${padL+iw/2}" y1="${padT}" x2="${padL+iw/2}" y2="${padT+ih}" stroke="var(--line-strong)" stroke-dasharray="4 4"/>`;
   g += `<line x1="${padL}" y1="${padT+ih/2}" x2="${padL+iw}" y2="${padT+ih/2}" stroke="var(--line-strong)" stroke-dasharray="4 4"/>`;
   [['URGENT — care a lot, getting little', padL+10, padT+17,'start'],
    ['SUSTAIN — protect these', padL+iw-10, padT+17,'end'],
-   ['DEPRIORITISE', padL+10, padT+ih-10,'start'],
+   ['CONSIDER REDUCING', padL+10, padT+ih-10,'start'],
    ['CAP IT — pleasant, not important', padL+iw-10, padT+ih-10,'end']
   ].forEach(([t,lx,ly,an])=>{ g += `<text x="${lx}" y="${ly}" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="var(--text-muted)" text-anchor="${an}">${t}</text>`; });
 
@@ -1328,6 +1735,41 @@ const ACTS = {
   },
   's3-del-board'(el){ S.s3.board.splice(+el.dataset.i,1); },
   's4-mode'(el){ S.s4.colorMode = el.dataset.v; },
+  's4-filter'(el){ S.s4.filter = +el.dataset.v; },
+  'snap-save'(){
+    const copy = JSON.parse(JSON.stringify(S));
+    delete copy.snapshots; delete copy.reviewSel; delete copy.reviewNotes;
+    const id = uid();
+    S.snapshots = S.snapshots || [];
+    S.snapshots.push({id, ts:new Date().toISOString(), label:'', state:copy});
+    S.reviewSel = id;
+    if(S.snapshots.length>12) S.snapshots.shift();
+  },
+  'snap-sel'(el){ S.reviewSel = el.dataset.i; },
+  'snap-del'(el){
+    if(!confirm('Delete this snapshot? It cannot be recovered.')) return true;
+    S.snapshots = (S.snapshots||[]).filter(x=>x.id!==el.dataset.i);
+    if(S.reviewSel===el.dataset.i) S.reviewSel = S.snapshots.length ? S.snapshots[S.snapshots.length-1].id : null;
+  },
+  's2-scaffold'(){
+    const g = k => { const chips=S.s2[k]||[], txt=(S.s2[k+'Txt']||'').trim();
+      return chips.length ? chips.slice(0,4).join(', ') : (txt ? txt.split(/[.;\n]/)[0].trim().slice(0,90) : ''); };
+    const st=g('strengths'), va=g('values'), ex=g('excites'), nd=g('needs');
+    if(!(st||va||ex||nd)){ alert('Answer at least one of the four questions first.'); return true; }
+    const draft = `To use my ${st||'[strengths]'} \u2014 guided by ${va||'[values]'} \u2014 through ${ex||'[what lights me up]'}, so that ${nd||'[the need I care about]'} is better served.`;
+    S.s2.drafts.push(draft);
+  },
+  's3-scaffold'(){
+    const first = t => (t||'').trim().split(/[.\n]/).filter(Boolean)[0];
+    const parts = [first(S.s3.story), first(S.s3.money), first(S.s3.eighty)].filter(Boolean);
+    if(!parts.length){ alert('Answer at least one of the three vision questions first.'); return true; }
+    const gaps = S.s1.rows.filter(r=>r.imp-r.sat>=3).map(r=>r.label.toLowerCase());
+    const lines = ['In 5\u201310 years:'].concat(parts.map(t=>'\u2022 '+t.replace(/^\u2022\s*/,'')));
+    if(nonEmpty(S.s2.purpose)) lines.push('\u2022 Living my purpose: '+S.s2.purpose.trim().replace(/\.$/,''));
+    if(gaps.length) lines.push('\u2022 With '+gaps.slice(0,3).join(', ')+' no longer the weak point they are today');
+    if(nonEmpty(S.s3.headline)) lines.push('\u2022 Headline: \u201C'+S.s3.headline.trim()+'\u201D');
+    S.s3.vision = (nonEmpty(S.s3.vision) ? S.s3.vision.trim()+'\n\n' : '') + lines.join('\n');
+  },
   's4-labels'(el){ S.s4.labels = el.dataset.v; },
   's5-add-model'(){ S.s5.models.push({who:'',what:'',advice:''}); },
   's5-del-model'(el){ S.s5.models.splice(+el.dataset.i,1); },
@@ -1359,15 +1801,39 @@ document.addEventListener('click', e=>{
 /* ============================ RENDER ============================ */
 function renderPage(id){
   current = id;
-  const step = STEPS.find(s=>s.id===id) || STEPS[0];
-  document.title = (step.id==='dashboard'?'':step.title+' · ') + 'Strategize Your Life';
-  $('#main').innerHTML = `<section class="page active" id="p-${id}">${PAGES[id]()}</section>`;
+  const st = STEPS.find(x=>x.id===id) || STEPS[0];
+  document.title = (st.id==='intro'?'':st.title+' · ') + 'Strategize Your Life';
+  $('#wrap').innerHTML = `<section class="page active" id="p-${id}">${PAGES[id]()}</section>`;
   $$('#nav a').forEach(a=>a.classList.toggle('active', a.dataset.id===id));
+
+  const FLOW = STEPS.filter(x=>!x.aux).map(x=>x.id);
+  const i = FLOW.indexOf(id);
+  const back = $('#wiz-back'), next = $('#wiz-next');
+  if(i < 0){                                   /* aux page (6-month review) */
+    back.style.visibility='visible';
+    back.innerHTML = '&larr;&nbsp; Back to Strategy';
+    back.onclick = ()=>{ location.hash = '#onepager'; };
+    next.innerHTML = 'Save Current Snapshot';
+    next.onclick = ()=>{ ACTS['snap-save'](); save(); renderPage('review'); };
+  } else {
+    back.innerHTML = '&larr;&nbsp; Back';
+    back.style.visibility = i<=0 ? 'hidden' : 'visible';
+    back.onclick = ()=>{ location.hash = '#'+FLOW[i-1]; };
+    if(i >= FLOW.length-1){
+      next.innerHTML = 'Export as PDF';
+      next.onclick = ()=>window.print();
+    } else {
+      next.innerHTML = i===0 ? 'Begin step 1 &nbsp;&rarr;'
+                     : (FLOW[i+1]==='onepager' ? 'View My Life Strategy &nbsp;&rarr;' : 'Continue &nbsp;&rarr;');
+      next.onclick = ()=>{ location.hash = '#'+FLOW[i+1]; };
+    }
+  }
+
   if(id==='s1') drawDumbbell();
   if(id==='s4'){ drawStack(); drawMatrix(); }
   if(id==='onepager'){
-    const p=$('#btn-print2'); if(p) p.onclick=()=>window.print();
-    const x=$('#btn-export2'); if(x) x.onclick=exportJSON;
+    const pb=$('#btn-print2'); if(pb) pb.onclick=()=>window.print();
+    const xb=$('#btn-export2'); if(xb) xb.onclick=exportJSON;
   }
   paintProgress();
 }
@@ -1389,7 +1855,7 @@ function exportJSON(){
 }
 function wireChrome(){
   $('#btn-export').onclick = exportJSON;
-  $('#btn-print').onclick  = ()=>{ location.hash='#onepager'; setTimeout(()=>window.print(), 300); };
+  $('#btn-print').onclick  = ()=>{ location.hash='#onepager'; setTimeout(()=>window.print(), 350); };
   $('#btn-import').onclick = ()=>$('#file-import').click();
   $('#file-import').onchange = ev=>{
     const f = ev.target.files[0]; if(!f) return;
@@ -1415,7 +1881,7 @@ function wireChrome(){
     if(!confirm('Erase everything you have entered? Export a backup first if you want to keep it.')) return;
     if(!confirm('Last check — this cannot be undone.')) return;
     try{ localStorage.removeItem(KEY); }catch(e){}
-    S = blank(); renderPage('dashboard'); note('Erased');
+    S = blank(); location.hash='#intro'; renderPage('intro'); note('Erased');
   };
 }
 
