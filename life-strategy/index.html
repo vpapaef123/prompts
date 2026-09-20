@@ -329,6 +329,35 @@ svg.viz text{font-family:var(--sans); fill:var(--text-secondary)}
 .opmeta .k{display:inline-block; min-width:132px; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--text-muted); font-weight:600}
 .op-foot{margin-top:22px; padding-top:13px; border-top:1px solid var(--line); font-size:11.5px; color:var(--text-muted); text-align:center}
 
+/* picker */
+.pick{border:1px solid var(--line); border-radius:11px; padding:13px 15px; background:var(--canvas); margin-top:14px}
+.pick-head{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:9px}
+.pick-sel{margin:0; min-height:26px}
+.pick-sel .chip{padding-right:6px}
+.xbtn{border:none; background:transparent; color:inherit; cursor:pointer; font-size:14px; line-height:1; padding:0 2px 0 7px; opacity:.75}
+.xbtn:hover{opacity:1}
+.pick-panel{margin-top:13px; border-top:1px solid var(--line); padding-top:13px}
+.pick-q{width:100%; margin-bottom:12px}
+.pick-list{max-height:330px; overflow-y:auto; padding-right:6px}
+.pick-list::-webkit-scrollbar{width:8px}
+.pick-list::-webkit-scrollbar-thumb{background:var(--line-strong); border-radius:4px}
+.pgroup{margin-bottom:14px}
+.pgroup-h{font-size:10.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--terra); font-weight:600; margin-bottom:6px}
+
+.sdgnote{margin-top:12px; border:1px solid var(--line); border-radius:9px; padding:12px 14px; background:var(--surface-2); font-size:12.5px; line-height:1.65; color:var(--text-secondary); max-height:210px; overflow-y:auto}
+.sdgnote b{color:var(--text-primary)}
+
+/* examples */
+.ex{margin-top:11px}
+.ex-toggle{display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; text-align:left;
+  background:var(--tint-sage); border:1px solid var(--line); border-radius:9px; padding:9px 13px; cursor:pointer; font-size:13px; color:var(--text-secondary)}
+.ex-toggle:hover{border-color:var(--forest-3); color:var(--text-primary)}
+.ex-body{border:1px solid var(--line); border-top:none; border-radius:0 0 9px 9px; padding:13px 15px; background:var(--surface-1)}
+.ex-item{display:grid; grid-template-columns:1fr auto; gap:12px; align-items:start; padding:10px 0; border-bottom:1px solid var(--line)}
+.ex-item:first-child{padding-top:0}
+.ex-txt{font-size:13.5px; line-height:1.55; color:var(--text-secondary); font-style:italic; white-space:pre-wrap}
+.ex-body .note{border-bottom:none; padding-top:10px}
+
 /* wizard footer */
 .wizbar{position:sticky; bottom:0; background:color-mix(in srgb,var(--canvas) 92%,transparent); backdrop-filter:blur(8px); border-top:1px solid var(--line); z-index:30}
 .wizbar .inner{max-width:820px; margin:0 auto; padding:14px 40px; display:flex; justify-content:space-between; align-items:center; gap:12px}
@@ -363,6 +392,8 @@ svg.viz text{font-family:var(--sans); fill:var(--text-secondary)}
   .card:has(table.tbl) .cb{overflow-x:auto}
   @supports not selector(:has(*)){ .cb{overflow-x:auto} }
   table.tbl{min-width:560px}
+  .pick-head{flex-direction:column; align-items:flex-start}
+  .ex-item{grid-template-columns:1fr; gap:8px}
   .okr-head{grid-template-columns:1fr auto; row-gap:10px}
   .okr-head > div:nth-child(2){grid-column:1}
   .kr{grid-template-columns:24px 1fr; row-gap:6px}
@@ -503,11 +534,252 @@ const SLUS = [
   {id:'adl', sla:6, name:'Activities of daily living',desc:'Commuting, housework'}
 ];
 
-const VALUE_BANK = ['Honesty','Fairness','Integrity','Justice','Peace','Family','Charity','Freedom','Equality','Loyalty','Courage','Curiosity','Independence','Security','Compassion','Excellence','Humility','Responsibility','Adventure','Creativity','Discipline','Generosity','Gratitude','Respect','Trust','Ambition','Balance','Faith','Sustainability','Openness'];
-const STRENGTH_BANK = ['Creativity','Teamwork','Communication','Analytical thinking','Leadership','Empathy','Resilience','Persistence','Problem-solving','Strategic thinking','Teaching','Listening','Organising','Negotiating','Storytelling','Technical craft','Calm under pressure','Building networks','Attention to detail','Learning fast'];
-const EXCITE_BANK = ['Mentoring','Problem-solving','Meeting new kinds of people','Building things','Writing','Travelling','Competing','Performing','Researching','Designing','Teaching','Starting things','Fixing broken systems','Being outdoors','Deep conversation','Making people laugh'];
-/* UN Sustainable Development Goals — the article suggests these as world-need prompts */
-const NEED_BANK = ['No poverty','Zero hunger','Good health and well-being','Quality education','Gender equality','Clean water and sanitation','Affordable and clean energy','Decent work and economic growth','Industry, innovation and infrastructure','Reduced inequalities','Sustainable cities and communities','Responsible consumption and production','Climate action','Life below water','Life on land','Peace, justice and strong institutions','Partnerships for the goals','Love','Kindness','Trust','Security'];
+const VALUE_GROUPS = [
+  {g:"Love", v:["Love", "Feelings", "Intimacy", "Passion", "Relationships", "Romance", "Self-respect", "Spirituality"]},
+  {g:"Community", v:["Community", "Belonging", "Collaboration", "Communication", "Comradeship", "Connection", "Contribution", "Cooperation", "Friendship", "Helpfulness", "Inclusiveness", "Making a difference", "Participation", "Partnership", "Reciprocity", "Responsiveness", "Selflessness", "Service", "Sharing", "Teamwork"]},
+  {g:"Prosperity", v:["Prosperity", "Abundance", "Wealth", "Luxury"]},
+  {g:"Energy", v:["Energy", "Amusement", "Cheerfulness", "Enjoyment", "Enthusiasm", "Fun", "Hope", "Humour", "Joy", "Playfulness", "Pleasure", "Vigor", "Vitality", "Zeal", "Zest"]},
+  {g:"Accountability", v:["Accountability", "Commitment", "Conviction", "Dedication", "Dependability", "Devotion", "Discipline", "Duty", "Faith", "Fidelity", "Obedience", "Punctuality", "Reliability", "Responsibility"]},
+  {g:"Leadership", v:["Leadership", "Authority", "Influence", "Popularity", "Reputation", "Reverence", "Significance"]},
+  {g:"Confidence", v:["Confidence", "Stability", "Certainty", "Comfort", "Family", "Loyalty", "Protection", "Religion", "Safety", "Security", "Sustainability", "Tradition", "Unity", "Warmth", "Wholesomeness"]},
+  {g:"Care", v:["Care", "Advocacy", "Altruism", "Compassion", "Charity", "Benevolence", "Empathy", "Encouragement", "Support"]},
+  {g:"Grace", v:["Grace", "Balance", "Calmness", "Clarity", "Cleanliness", "Contentment", "Dignity", "Discretion", "Harmony", "Humility", "Mindfulness", "Moderation", "Patience", "Peace", "Poise", "Politeness", "Privacy", "Restraint", "Serenity", "Silence", "Simplicity", "Tranquility", "Wonder"]},
+  {g:"Adventure", v:["Adventure", "Curiosity", "Discovery", "Exploration", "Optimism", "Risk", "Spontaneity", "Surprise", "Travel"]},
+  {g:"Creation", v:["Creation", "Craft", "Creativity", "Design", "Expression", "Imagination", "Innovation", "Inspiration", "Originality"]},
+  {g:"Freedom", v:["Freedom", "Adaptability", "Autonomy", "Broad-mindedness", "Choice", "Diversity", "Flexibility", "Independence", "Individuality", "Liberty", "Self-expression", "Self-reliance", "Uniqueness", "Versatility"]},
+  {g:"Beauty", v:["Beauty", "Aesthetics", "Charm", "Elegance", "Quality", "Style"]},
+  {g:"Growth", v:["Growth", "Development", "Improvement", "Learning", "Meaning", "Potential", "Purpose", "Challenge"]},
+  {g:"Skill", v:["Skill", "Alertness", "Capability", "Cleverness", "Competence", "Decisiveness", "Effectiveness", "Efficiency", "Emotional intelligence", "Expertise", "Genius", "Intelligence", "Logic", "Mastery", "Professionalism", "Reason", "Resourcefulness", "Rigor", "Skillfulness", "Smart thinking", "Talent", "Technique", "Thoroughness", "Timeliness", "Usefulness"]},
+  {g:"Truth", v:["Truth", "Authenticity", "Candor", "Credibility", "Honesty", "Integrity", "Openness", "Sincerity", "Transparency", "Trust"]},
+  {g:"Kindness", v:["Kindness", "Acceptance", "Appreciation", "Courtesy", "Forgiveness", "Generosity", "Giving", "Goodness", "Gratitude", "Open-mindedness", "Respect", "Sensitivity", "Thankfulness", "Thoughtfulness", "Tolerance", "Understanding"]},
+  {g:"Ethics", v:["Ethics", "Equality", "Fairness", "Honor", "Justice"]},
+  {g:"Wisdom", v:["Wisdom", "Awareness", "Consciousness", "Education", "Experience", "Foresight", "Insight", "Intuition", "Knowledge", "Maturity", "Preparedness", "Vision", "Common sense"]},
+  {g:"Strength", v:["Strength", "Boldness", "Bravery", "Concentration", "Courage", "Daring", "Endurance", "Fearlessness", "Fortitude", "Hard work", "Persistence", "Power", "Resilience", "Self-control", "Toughness", "Valor", "Victory"]},
+  {g:"Productivity", v:["Productivity", "Motivation", "Performance", "Proactivity", "Work"]},
+  {g:"Success", v:["Success", "Accomplishment", "Achievement", "Advancement", "Ambition", "Assertiveness", "Being the best", "Brilliance", "Competition", "Determination", "Drive", "Empowerment", "Excellence", "Ferociousness", "Focus", "Greatness", "Recognition", "Status", "Winning"]},
+  {g:"Order", v:["Order", "Accuracy", "Consistency", "Control", "Organization", "Perfection", "Self-discipline", "Structure"]},
+  {g:"Health", v:["Health", "Movement", "Physical expression", "Well-being"]},
+  {g:"Also on the values worksheet", v:["Advancement / promotion", "Affection", "Arts", "Caring", "Change", "Close relationships", "Country", "Democracy", "Economic security", "Excitement", "Fame", "Fast living", "Friendliness", "Friends", "Fulfillment", "Happiness", "Helping", "Innovativeness", "Intellectual status", "Involvement", "Job security", "Job tranquility", "Location", "Marriage", "Meaningful work", "Merit", "Nature", "Orderliness", "Personal growth", "Physical challenge", "Public service", "Purity", "Quality relationships", "Respect of others", "Self-esteem", "Sophistication", "Spirit", "Stewardship", "Time freedom"]}
+];
+/* The 17 UN Sustainable Development Goals — the world's shared priority areas to 2030 */
+const SDG17 = [
+  {n:1,  t:'No Poverty',                              d:'End poverty in all its forms.'},
+  {n:2,  t:'Zero Hunger',                             d:'Food security, nutrition, sustainable agriculture.'},
+  {n:3,  t:'Good Health and Well-being',              d:'Healthy lives for all ages.'},
+  {n:4,  t:'Quality Education',                       d:'Inclusive, equitable education and lifelong learning.'},
+  {n:5,  t:'Gender Equality',                         d:'Empower women and girls.'},
+  {n:6,  t:'Clean Water and Sanitation',              d:'Water and sanitation for all.'},
+  {n:7,  t:'Affordable and Clean Energy',             d:'Reliable, sustainable, modern energy.'},
+  {n:8,  t:'Decent Work and Economic Growth',         d:'Inclusive growth, productive employment.'},
+  {n:9,  t:'Industry, Innovation and Infrastructure', d:'Resilient infrastructure, sustainable industrialization, innovation.'},
+  {n:10, t:'Reduced Inequalities',                    d:'Within and among countries.'},
+  {n:11, t:'Sustainable Cities and Communities',      d:'Safe, inclusive, resilient cities.'},
+  {n:12, t:'Responsible Consumption and Production',  d:'Sustainable patterns of use and waste.'},
+  {n:13, t:'Climate Action',                          d:'Urgent action on climate change and its impacts.'},
+  {n:14, t:'Life Below Water',                        d:'Oceans, seas, marine resources.'},
+  {n:15, t:'Life on Land',                            d:'Forests, land, biodiversity, desertification.'},
+  {n:16, t:'Peace, Justice and Strong Institutions',  d:'Just, peaceful, inclusive societies.'},
+  {n:17, t:'Partnerships for the Goals',              d:'Global cooperation and implementation.'}
+];
+const SDG_GROUPS = [{g:'The 17 UN Sustainable Development Goals', v:SDG17.map(s=>s.n+'. '+s.t)}];
+
+/* Universal human needs — Nonviolent Communication (Marshall B. Rosenberg) */
+const NVC_NEEDS = [
+  {g:'Connection', v:['Acceptance','Affection','Appreciation','Belonging','Closeness','Communication','Community','Companionship','Compassion','Consideration','Consistency','Empathy','Inclusion','Intimacy','Love','Mutuality','Nurturing','Respect','Self-respect','Stability','Support','To know and be known','To see and be seen','To understand and be understood','Trust','Warmth']},
+  {g:'Physical well-being', v:['Air','Food','Movement and exercise','Rest and sleep','Safety','Sexual expression','Shelter','Touch','Water']},
+  {g:'Honesty', v:['Authenticity','Integrity','Presence']},
+  {g:'Play', v:['Joy','Humour','Fun','Spontaneity']},
+  {g:'Peace', v:['Beauty','Communion','Ease','Equality','Harmony','Inspiration','Order']},
+  {g:'Autonomy', v:['Choice','Freedom','Independence','Space','Self-determination']},
+  {g:'Meaning', v:['Awareness','Celebration of life','Challenge','Clarity','Competence','Consciousness','Contribution','Creativity','Discovery','Effectiveness','Growth','Hope','Learning','Mourning','Participation','Purpose','Self-expression','Stimulation','To matter','Understanding']}
+];
+/* Feelings when needs ARE met */
+const NVC_FEEL_MET = [
+  {g:'Affectionate', v:['Compassionate','Friendly','Loving','Open-hearted','Sympathetic','Tender','Warm']},
+  {g:'Engaged',      v:['Absorbed','Alert','Curious','Engrossed','Enchanted','Entranced','Fascinated','Interested','Intrigued','Involved','Spellbound','Stimulated']},
+  {g:'Hopeful',      v:['Expectant','Encouraged','Optimistic']},
+  {g:'Confident',    v:['Empowered','Open','Proud','Safe','Secure']},
+  {g:'Excited',      v:['Amazed','Animated','Ardent','Aroused','Astonished','Dazzled','Eager','Energetic','Enthusiastic','Giddy','Invigorated','Lively','Passionate','Surprised','Vibrant']},
+  {g:'Grateful',     v:['Appreciative','Moved','Thankful','Touched']},
+  {g:'Inspired',     v:['Amazed','Awed','Wonder']},
+  {g:'Joyful',       v:['Amused','Delighted','Glad','Happy','Jubilant','Pleased','Tickled']},
+  {g:'Peaceful',     v:['Calm','Centred','Content','Equanimous','Fulfilled','Mellow','Quiet','Relaxed','Relieved','Satisfied','Serene','Still','Tranquil','Trusting']},
+  {g:'Refreshed',    v:['Enlivened','Rejuvenated','Renewed','Rested','Restored','Revived']}
+];
+/* Feelings when needs are NOT met */
+const NVC_FEEL_UNMET = [
+  {g:'Afraid',        v:['Apprehensive','Dread','Foreboding','Frightened','Mistrustful','Panicked','Petrified','Scared','Suspicious','Terrified','Wary','Worried']},
+  {g:'Annoyed',       v:['Aggravated','Dismayed','Disgruntled','Displeased','Exasperated','Frustrated','Impatient','Irritated','Irked']},
+  {g:'Angry',         v:['Enraged','Furious','Incensed','Indignant','Irate','Livid','Outraged','Resentful']},
+  {g:'Disconnected',  v:['Alienated','Aloof','Apathetic','Bored','Cold','Detached','Distant','Distracted','Indifferent','Numb','Removed','Uninterested','Withdrawn']},
+  {g:'Disquiet',      v:['Agitated','Alarmed','Discombobulated','Disconcerted','Disturbed','Perturbed','Rattled','Restless','Shocked','Startled','Troubled','Turbulent','Uncomfortable','Uneasy','Unsettled','Upset']},
+  {g:'Embarrassed',   v:['Ashamed','Chagrined','Flustered','Guilty','Mortified','Self-conscious']},
+  {g:'Fatigue',       v:['Beat','Burnt out','Depleted','Exhausted','Lethargic','Listless','Sleepy','Tired','Weary','Worn out']},
+  {g:'Pain',          v:['Agony','Anguished','Bereaved','Devastated','Grief','Heartbroken','Hurt','Lonely','Miserable','Regretful','Remorseful']},
+  {g:'Sad',           v:['Depressed','Dejected','Despair','Despondent','Disappointed','Discouraged','Disheartened','Forlorn','Gloomy','Heavy-hearted','Hopeless','Melancholy','Unhappy','Wretched']},
+  {g:'Tense',         v:['Anxious','Cranky','Distressed','Distraught','Edgy','Fidgety','Frazzled','Irritable','Jittery','Nervous','Overwhelmed','Restless','Stressed out']},
+  {g:'Vulnerable',    v:['Fragile','Guarded','Helpless','Insecure','Leery','Reserved','Sensitive','Shaky']},
+  {g:'Yearning',      v:['Envious','Jealous','Longing','Nostalgic','Pining','Wistful']},
+  {g:'Confused',      v:['Ambivalent','Baffled','Bewildered','Dazed','Hesitant','Lost','Mystified','Perplexed','Puzzled','Torn']}
+];
+
+/* Strengths — grouped */
+const STRENGTH_GROUPS = [
+  {g:'Thinking',      v:['Analytical thinking','Strategic thinking','Problem-solving','Systems thinking','Pattern recognition','Judgement','Learning fast','Research','Attention to detail','Numeracy','Critical thinking','Synthesis']},
+  {g:'With people',   v:['Communication','Listening','Empathy','Teaching','Mentoring','Negotiating','Facilitating','Persuasion','Storytelling','Building networks','Reading a room','Giving hard feedback','Conflict resolution']},
+  {g:'Leading',       v:['Leadership','Decisiveness','Delegating','Setting direction','Holding standards','Recruiting','Developing others','Calm under pressure','Taking responsibility']},
+  {g:'Doing',         v:['Execution','Organising','Prioritising','Project management','Following through','Improvising','Technical craft','Building things','Selling','Writing']},
+  {g:'Character',     v:['Resilience','Persistence','Curiosity','Discipline','Optimism','Honesty','Humility','Courage','Generosity','Patience','Self-awareness']}
+];
+const EXCITE_GROUPS = [
+  {g:'Making',        v:['Building things','Designing','Writing','Cooking','Making music','Crafting with my hands','Coding','Renovating']},
+  {g:'People',        v:['Mentoring','Teaching','Deep conversation','Hosting','Meeting new kinds of people','Making people laugh','Helping someone through something hard','Working in a tight team']},
+  {g:'Mind',          v:['Researching','Reading deeply','Learning a language','Solving puzzles','Debating ideas','Fixing broken systems','Understanding how something works']},
+  {g:'Body & place',  v:['Being outdoors','Endurance sport','Competing','Travelling','Sailing or diving','Walking long distances','Gardening']},
+  {g:'Ventures',      v:['Starting things','Selling something I believe in','Negotiating a deal','Running an experiment','Turning something around','Shipping to real users']},
+  {g:'Stillness',     v:['Silence','Prayer or meditation','Watching live performance','Time alone','Slow mornings']}
+];
+const BOARD_SUGGEST = ['The sea','A workshop','Morning light','A full dinner table','An open road','A quiet library','Mountains','A stage','A small studio','My kids grown up','A garden','A city I do not live in yet','A boat','A finished book with my name on it','A full calendar of nothing'];
+
+/* Model answers for every free-text question. Not prescriptions — calibration,
+   so you can see the altitude and specificity the exercise expects. */
+const EXAMPLES = {
+  's1.recall': [
+    "Summer 2019, the three weeks we rented the house by the sea. Trigger: nobody needed anything from me at a fixed hour, and I ate every meal with people I love.",
+    "The six months I led the platform rebuild. Trigger: hard problem, small team I trusted, visible progress every week.",
+    "Winter 2022, when I was swimming four mornings a week. Trigger: my body worked, and the day had a shape before work touched it."
+  ],
+  's1.takeaway': [
+    "A great life for me is one with three or four relationships I would drop anything for, work that compounds into something I can point at, and a body that still works at 80.",
+    "A great life is mostly meaning and vitality. Achievement matters far less to me than I have been behaving as if it does — that gap is the whole problem.",
+    "Positive emotion is not my constraint; engagement is. I am rarely unhappy and rarely absorbed. A great life would have more days I lose track of time."
+  ],
+  's2.strengthsTxt': [
+    "Taking a messy, political situation and producing a one-page structure everyone can argue with. I did this on the pricing review and the reorg.",
+    "Teaching — people keep coming back a year later saying a thing I said stuck. Also: staying calm when a launch is on fire.",
+    "Learning an unfamiliar domain fast enough to be useful in about three weeks. Lawyers, logistics, now clinical trials."
+  ],
+  's2.valuesTxt': [
+    "Integrity — I turned down the contractor role in 2021 because the numbers they wanted me to sign were not true.",
+    "Family and freedom, and they fight each other constantly. Every big decision I have made is one of them beating the other.",
+    "Curiosity and honesty. I would rather be corrected in public than be comfortable and wrong."
+  ],
+  's2.excitesTxt': [
+    "Mentoring — the specific moment when someone stops asking me what to do and starts telling me what they are going to do.",
+    "Starting things from nothing, and the first week where it could still go either way.",
+    "Deep conversation with one person over three hours. Not networking. The opposite of networking."
+  ],
+  's2.needsTxt': [
+    "Quality education (SDG 4) — specifically that capable people from places like where I grew up never learn what is actually available to them.",
+    "Decent work (SDG 8). Most people I meet are managed badly by people who were never taught how.",
+    "Good health and well-being (SDG 3), narrowed: men in their fifties who will not see a doctor until it is too late."
+  ],
+  's2.audit': [
+    "Asked Anna, Dad, and my old manager. All three independently said 'you make complicated things simple for other people' — I would not have listed that. Nobody mentioned the technical skill I am proudest of.",
+    "My sister said my defining value is loyalty, which surprised me; I would have said honesty. She pointed out three times I chose loyalty over honesty.",
+    "Two colleagues said the thing that lights me up is visibly teaching. One said I look bored in every meeting where I am not learning something."
+  ],
+  's2.purpose': [
+    "To build and teach systems that let other people do their best work.",
+    "To help and lead others to aspire.",
+    "Remain medically passionate, willing to learn, entrepreneurial and strong-willed, to drive medical innovation and create equitable access to health care for people."
+  ],
+  's3.story': [
+    "'He built a small firm that was genuinely good to work at, and he was around — his kids saw him on weekdays.' Not 'he was very successful'.",
+    "'She changed how our town thinks about its river.' Something local, concrete, and still standing without her.",
+    "'He was the person who told you the truth and then helped you.' I would rather be trusted than admired."
+  ],
+  's3.money': [
+    "Teach one course a year, take on three clients I actually rate, and spend the rest building the boat project with my brother.",
+    "The same job, honestly — but four days a week, and I would say no to the travel.",
+    "Go back to research. I left it for money at 29 and I have never stopped noticing."
+  ],
+  's3.eighty': [
+    "Living abroad for at least two years. Learning to sail properly. Being at my parents' last years instead of visiting.",
+    "Writing the book. Not selling it — writing it.",
+    "Long uninterrupted stretches with my children while they still want my company. That window closes in about six years."
+  ],
+  's3.headline': [
+    "'The studio that trained a generation of operators'",
+    "'Local doctor's coffee-shop clinic has treated 4,000 rough sleepers'",
+    "'How a 20-person firm out-taught the consultancies'"
+  ],
+  's3.vision': [
+    "In 5–10 years:\n• A studio of about ten people doing work I would sign my name to, profitable enough that I can turn down bad clients.\n• One course a year, taught in person.\n• Living within twenty minutes of open water.\n• Four weekday dinners at home out of five.\n• Fit enough to do a multi-day walk without training for it.",
+    "To create spaces for more social encounters — a medical practice with a shared coffee shop, involvement in homeless medicine — while being present for the people I love and continuously learning.",
+    "I will go to university and get a PhD and then go back to my maths teacher — all in the next ten years."
+  ],
+  's4.notes': [
+    "Job/career is 50 of my 168 hours at satisfaction 5. That single number is most of my problem. Physiological needs and work take 106 hours; everything I say matters fits in the other 62.",
+    "Three of my top-left units cost almost no time: mental health 1h, societal engagement 0h, education 3h. These are cheap to fix, which means I have no excuse.",
+    "The portfolio does not support the vision at all. The vision needs deep work and deep relationships; the week is shaped around responsiveness and screens."
+  ],
+  's5.admire': [
+    "My father — he never missed a family dinner in thirty years and still built the business. What makes it admirable is that it was a rule, not a preference. In my shoes he would put the boundary in the calendar first and build work around it.",
+    "A colleague caring for her bedridden mother while running payroll for a 40,000-person company. She is ruthless about what she will not do. In my shoes she would cut two of my four side commitments.",
+    "An old teacher who still cycles at 74 and reads two books a week. Admirable because his habits survived every life change. He would tell me to stop redesigning the system and just start."
+  ],
+  's5.benchNotes': [
+    "The two curves that indict me: close friends (I have two I would call at midnight, the data flattens at about nine) and sleep (I average 6, the peak is 9). Neither costs money.",
+    "The salary curve says my next raise buys almost nothing, and I have been organising my decade around it.",
+    "Leisure is an inverted U and I am on the wrong side in both directions — no free time on weekdays, six aimless hours on Sundays."
+  ],
+  's5.jobStrategy': [
+    "Stay in the company, move to the platform team within 12 months, negotiate a four-day week at the same total comp by accepting a slower title track. Revisit in 18 months.",
+    "Leave within a year. Same function, different company — the role is right, the culture is not. Start conversations now, no applications until the bonus lands.",
+    "Stop trying to fix the job. It funds the vision and nothing more. Cap it at 45 hours, take the energy back, and build the second thing on the side."
+  ],
+  's6.brainstorm': [
+    "Reconnect with three friends from school. Visit grandpa every week. Weekly micro-adventure with my partner. Change jobs. New sleep schedule. Try a meditation app. Gratitude journal. Exercise daily. Support refugees. 15 minutes learning every day. Convert a van and travel. Move abroad. Cancel two subscriptions that eat evenings.",
+    "Cut commuting by moving. Cook three nights a week instead of ordering. Say no to the board seat. Do the diving certification. Call mum on Sundays, not when I remember. Delete the apps off the phone, keep them on the laptop.",
+    "Ask for the four-day week. Take the whole of August. Join the rowing club. Start therapy. Pay someone to do the accounts. Write 300 words every morning before email."
+  ],
+  's6.freeing': [
+    "Online entertainment 12h → 4h (phone apps deleted, laptop only). Bundle: run with my partner on Saturdays, covers sport and significant other. Outsource: cleaner fortnightly, buys back 3h. Total freed: about 11h.",
+    "Cut one recurring meeting block (2h), stop the commute two days a week (3h), and stop pretending Sunday evening admin is work (2h).",
+    "I am not freeing hours; I am trading depth for breadth. Drop the two side projects entirely rather than shaving minutes everywhere."
+  ],
+  's6.reflect': [
+    "I am deliberately not changing jobs this year. It is the obvious answer and it is also the one that lets me avoid the actual problem, which is that I do not protect any time at all.",
+    "Three commitments, not eight. The other five are real but they compete, and last year I proved I cannot run five.",
+    "Moving abroad stays on the list but not as a commitment — it is a 2028 decision and treating it as a 2026 one would paralyse the rest."
+  ],
+  's7.anchor': [
+    "Told Marcus on Sunday and sent him this page. Anna is building her own strategy; we compare notes on 14 November and again in June.",
+    "Printed the one-pager and put it on the desk where my partner can see it. She has permission to ask about the sleep one.",
+    "Started a group of three with two former colleagues. First workshop in six weeks, each of us presents our own portfolio 2x2."
+  ],
+  's7.consequence': [
+    "Reward: if all three hold for a quarter, the sailing trip in September. Penalty: €500 to a political party I cannot stand, paid by Marcus on my behalf if I miss two check-ins.",
+    "Reward: the good camera. Penalty: no reward, and I tell the group exactly which one I dropped and why.",
+    "Reward: a weekend away, booked in advance so it is real. Penalty: I cover dinner for the group every time I miss a monthly target."
+  ],
+  's7.checkin': [
+    "Sunday 18:00, 15 minutes, before the week's planning. Recurring calendar event with an alarm, not a reminder.",
+    "Friday last thing at the desk — it is the only slot I have never failed to keep.",
+    "Monday 07:30 with coffee, phone in another room. Ten minutes on the OKRs, five on what I will say no to this week."
+  ],
+  's7.schedule': [
+    "Every Sunday at 20:00 — 15-minute review. Every six months on my birthday — full strategy review with my accountability partner, two hours, snapshot saved before and after.",
+    "Weekly: Friday 16:45. Deep review: first weekend of January and July, blocked out already.",
+    "Weekly check-in tied to an existing habit (after the Sunday long run). Deep review at the two points each year when work is quiet — mid-August and the week after New Year."
+  ],
+  'reviewNotes': [
+    "Six months on: sleep is the only one that moved, and it moved everything else. Friendships did not — I wrote 'reconnect with three friends' and never put a date on it. That is a step 7 failure, not a step 6 one.",
+    "The purpose statement has not changed, which I take as a good sign. The vision has: the studio idea is out, the teaching is in.",
+    "Two of the three commitments are done and no longer feel like commitments. Replacing them rather than adding to them."
+  ]
+};
+const JOB_EXAMPLES = [
+  ["It funds the vision and is neutral on the purpose. It does not actively work against either, which is the most I can currently say for it.",
+   "Directly — the mentoring part is the purpose. The other 80% of the job is rent."],
+  ["Achievement yes, engagement no. I hit the targets and I am bored, which is a worse combination than the reverse.",
+   "Engagement in bursts, twice a quarter, around launches. Flat the rest of the time."],
+  ["It uses two of my five strengths and none of the two I most want to use.",
+   "Strong alignment on analytical thinking and execution; zero use of teaching, which is the one I would not want to lose."],
+  ["Against the criteria that matter to me — good relationships with colleagues and work-life balance — it scores 8 and 3. The 3 is not fixable inside this role.",
+   "Pay and learning are top quartile; appreciation and autonomy are bottom quartile. I have been optimising the two that were already fine."]
+];
 
 /* Exhibit: "Benchmarking Life Satisfaction" — SOEP, 98,290 people in Germany,
    1984–2019, 705,619 surveys. Life satisfaction 0–100; values are points
@@ -553,12 +825,12 @@ const FREE_TIME_TACTICS = [
 const KEY = 'lifestrat.v1';
 const blank = () => ({
   meta:{name:'', started:new Date().toISOString(), updated:''},
-  s1:{rows:PERMAV.map(d=>({id:d.id,label:d.label,desc:d.desc,imp:5,sat:5,custom:false})), recall:'', takeaway:''},
-  s2:{strengths:[], values:[], excites:[], needs:[], strengthsTxt:'', valuesTxt:'', excitesTxt:'', needsTxt:'', audit:'', drafts:[''], purpose:''},
+  s1:{rows:PERMAV.map(d=>({id:d.id,label:d.label,desc:d.desc,imp:5,sat:5,custom:false})), recall:'', feelings:[], needsMet:[], takeaway:''},
+  s2:{strengths:[], values:[], valuesTop:[], excites:[], needs:[], strengthsTxt:'', valuesTxt:'', excitesTxt:'', needsTxt:'', audit:'', drafts:[''], purpose:''},
   s3:{headline:'', story:'', money:'', eighty:'', board:[], vision:''},
   s4:{slu:Object.fromEntries(SLUS.map(s=>[s.id,{h:0,imp:5,sat:5}])), colorMode:'gap', labels:'key', filter:0, notes:''},
   s5:{models:[], enh:{}, admire:'', benchNotes:'', jobA:['','','',''], jobStrategy:''},
-  s6:{brainstorm:'', ideas:[], freeing:'', reflect:''},
+  s6:{brainstorm:'', unmetFeel:[], unmetNeeds:[], ideas:[], freeing:'', reflect:''},
   s7:{okrs:[], anchor:'', consequence:'', checkin:'', schedule:''},
   snapshots:[], reviewSel:null, reviewNotes:''
 });
@@ -642,11 +914,108 @@ document.addEventListener('change', e=>{
   setPath(el.dataset.b, el.checked); save();
 });
 
-/* chip bank */
+/* ============ GROUPED, SEARCHABLE PICKER ============ */
+const BANKS = {
+  's2.values':  {groups:VALUE_GROUPS, noun:'values',   hint:'From The Coach Space core-values list and the personal values worksheet. Pick widely first — aim for about ten — then narrow to your top five below.'},
+  's2.strengths':{groups:STRENGTH_GROUPS, noun:'strengths', hint:'Pick the ones you can name a specific situation for.'},
+  's2.excites': {groups:EXCITE_GROUPS, noun:'activities', hint:'What makes you lose track of time.'},
+  's2.needs':   {groups:SDG_GROUPS,   noun:'goals',     hint:'The 17 UN Sustainable Development Goals — the world’s shared priority areas to 2030. Pick one or two, then narrow them in your own words.'},
+  's1.feelings':{groups:NVC_FEEL_MET, noun:'feelings',  hint:'Feelings when needs are met — the vocabulary from Nonviolent Communication (Marshall B. Rosenberg).'},
+  's1.needsMet':{groups:NVC_NEEDS,    noun:'needs',     hint:'Universal human needs (Rosenberg). Which of these were being met in those periods?'},
+  's6.unmetFeel':{groups:NVC_FEEL_UNMET, noun:'feelings', hint:'Feelings when needs are not met (Rosenberg). Name the feeling before you design the fix.'},
+  's6.unmetNeeds':{groups:NVC_NEEDS,  noun:'needs',     hint:'Which universal needs are going unmet right now? Every good change serves one of these.'}
+};
+const UI = {open:{}, q:{}};
+
+function bankCount(path){ return BANKS[path].groups.reduce((a,g)=>a+g.v.length,0); }
+function pickerListHTML(path){
+  const sel = getPath(path) || [], q = (UI.q[path]||'').trim().toLowerCase();
+  const gs = BANKS[path].groups.map(g=>{
+    const v = q ? g.v.filter(x=>x.toLowerCase().includes(q) || g.g.toLowerCase().includes(q)) : g.v;
+    return v.length ? {g:g.g, v} : null;
+  }).filter(Boolean);
+  if(!gs.length) return `<p class="empty-state" style="padding:10px 2px">Nothing matches &ldquo;${esc(q)}&rdquo;. Use <b>+ add your own</b> below.</p>`;
+  return gs.map(g=>`<div class="pgroup"><div class="pgroup-h">${esc(g.g)}</div><div class="chips" style="margin-top:0">
+      ${g.v.map(x=>`<button type="button" class="chip${sel.includes(x)?' on':''}" data-pick="${esc(x)}">${esc(x)}</button>`).join('')}
+    </div></div>`).join('');
+}
+function selectedHTML(path){
+  const sel = getPath(path) || [];
+  if(!sel.length) return '<span class="empty-state">Nothing selected yet.</span>';
+  return sel.map(x=>`<span class="chip on pill">${esc(x)}<button type="button" class="xbtn" data-unpick="${esc(x)}" aria-label="Remove ${esc(x)}">×</button></span>`).join('');
+}
+function picker(path, label){
+  const b = BANKS[path], open = !!UI.open[path], sel = getPath(path) || [];
+  return `<div class="pick" data-pick-root="${path}">
+    <div class="pick-head">
+      <label class="fl" style="margin:0">${esc(label)}${sel.length?` · ${sel.length} selected`:''}</label>
+      <div style="display:flex;gap:7px">
+        <button type="button" class="btn sm" data-act="pick-toggle" data-p="${path}">${open?'Close list':`Browse ${bankCount(path)} ${b.noun}`}</button>
+        <button type="button" class="btn sm" data-act="pick-add" data-p="${path}">+ add your own</button>
+      </div>
+    </div>
+    <div class="chips pick-sel">${selectedHTML(path)}</div>
+    ${open?`<div class="pick-panel">
+      <div class="note" style="margin:0 0 10px">${b.hint}</div>
+      <input type="search" class="pick-q" placeholder="Search ${bankCount(path)} ${esc(b.noun)}…" value="${esc(UI.q[path]||'')}" data-q="${path}">
+      <div class="pick-list">${pickerListHTML(path)}</div>
+    </div>`:''}
+  </div>`;
+}
+/* surgical updates so search keeps focus and the page does not jump */
+function refreshPicker(path, listToo){
+  const root = document.querySelector(`[data-pick-root="${path}"]`); if(!root) return;
+  root.querySelector('.pick-sel').innerHTML = selectedHTML(path);
+  const lab = root.querySelector('label.fl');
+  const sel = getPath(path)||[];
+  lab.textContent = lab.textContent.replace(/ · \d+ selected$/,'') + (sel.length?` · ${sel.length} selected`:'');
+  if(listToo){ const l = root.querySelector('.pick-list'); if(l) l.innerHTML = pickerListHTML(path); }
+}
+document.addEventListener('input', e=>{
+  const q = e.target.closest('.pick-q'); if(!q) return;
+  const path = q.dataset.q; UI.q[path] = q.value;
+  const l = document.querySelector(`[data-pick-root="${path}"] .pick-list`);
+  if(l) l.innerHTML = pickerListHTML(path);
+});
+document.addEventListener('click', e=>{
+  const root = e.target.closest('[data-pick-root]'); if(!root) return;
+  const path = root.dataset.pickRoot;
+  const on = e.target.closest('[data-pick]'), off = e.target.closest('[data-unpick]');
+  if(!on && !off) return;
+  e.preventDefault();
+  const arr = (getPath(path)||[]).slice();
+  const v = on ? on.dataset.pick : off.dataset.unpick;
+  const i = arr.indexOf(v);
+  if(i>=0) arr.splice(i,1); else arr.push(v);
+  setPath(path, arr); save();
+  if(on){ on.classList.toggle('on', arr.includes(v)); refreshPicker(path, false); }
+  else  { refreshPicker(path, true); }
+  const dep = root.closest('.card'); if(dep && dep.dataset.liveCount) dep.querySelector('[data-count]').textContent = arr.length;
+});
+
+/* ============ EXAMPLE ANSWERS ============ */
+function examples(path, extra){
+  const list = extra || EXAMPLES[path];
+  if(!list || !list.length) return '';
+  const open = !!UI.open['ex:'+path];
+  return `<div class="ex" data-ex-root="${path}">
+    <button type="button" class="ex-toggle" data-act="ex-toggle" data-p="${path}">
+      <span>\u{1F4A1} Not sure what to write? ${open?'Hide':'Show'} ${list.length} example answers</span><span>${open?'−':'+'}</span>
+    </button>
+    ${open?`<div class="ex-body">
+      ${list.map((t,i)=>`<div class="ex-item">
+        <div class="ex-txt">${esc(t)}</div>
+        <button type="button" class="btn sm" data-act="ex-use" data-p="${path}" data-i="${i}">Use this</button>
+      </div>`).join('')}
+      <div class="note">These are calibration, not prescriptions — they show the specificity the exercise expects. Replace every word with your own.</div>
+    </div>`:''}
+  </div>`;
+}
+
+/* chip bank (small, ungrouped) */
 function chipBank(path, bank, allowFree){
   const sel = getPath(path) || [];
-  const extra = sel.filter(v=>!bank.includes(v));
-  const all = bank.concat(extra);
+  const all = bank.concat(sel.filter(v=>!bank.includes(v)));
   return `<div class="chips" data-chips="${path}">
     ${all.map(v=>`<button type="button" class="chip${sel.includes(v)?' on':''}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}
     ${allowFree?`<button type="button" class="chip" data-add="1">+ add your own</button>`:''}
@@ -661,8 +1030,7 @@ document.addEventListener('click', e=>{
     const v = prompt('Add your own:');
     if(v && v.trim() && !arr.includes(v.trim())) arr.push(v.trim());
   } else {
-    const v = c.dataset.v;
-    const i = arr.indexOf(v);
+    const v = c.dataset.v, i = arr.indexOf(v);
     if(i>=0) arr.splice(i,1); else arr.push(v);
   }
   setPath(path, arr); save(); renderPage(current);
@@ -852,25 +1220,53 @@ PAGES.s1 = () => {
     </div>
   </div>
 
+  <div class="card">
+    <div class="ch"><h3>Recall — and name it precisely</h3>
+      <div class="sub">The article asks you to recall periods of deep satisfaction and work out what triggered them. Naming the <i>feeling</i> and the <i>need it met</i> makes the trigger obvious — the vocabulary below is from Marshall Rosenberg’s <i>Nonviolent Communication</i>.</div></div>
+    <div class="cb">
+      <div class="field" style="margin:0"><div class="qlabel">When in your past were you deeply satisfied — and what triggered it?</div>
+        <textarea data-b="s1.recall" placeholder="Specific episodes beat abstractions. Name three periods of deep satisfaction and what caused them.">${esc(S.s1.recall)}</textarea>
+        ${examples('s1.recall')}
+        ${picker('s1.feelings','What did you feel in those periods?')}
+        ${picker('s1.needsMet','Which universal needs were being met?')}
+      </div>
+    </div>
+  </div>
+
   <div class="card plain">
-    <div class="field"><div class="qlabel">When in your past were you deeply satisfied — and what triggered it?</div>
-      <textarea data-b="s1.recall" placeholder="Specific episodes beat abstractions. Name three periods of deep satisfaction and what caused them.">${esc(S.s1.recall)}</textarea>
-      <div class="note">Optional — but it usually changes how you rate the sliders above.</div></div>
     <div class="field"><div class="qlabel">Reflections on what makes a great life for you</div>
       <textarea data-b="s1.takeaway" placeholder="What patterns do you notice? What surprised you? In one sentence: a great life for me is one where...">${esc(S.s1.takeaway)}</textarea>
-      <div class="note">This sentence opens your final one-page strategy.</div></div>
+      <div class="note">This sentence opens your final one-page strategy.</div>
+      ${examples('s1.takeaway')}</div>
     <div class="callout"><b>Watch for the hedonic treadmill.</b> After a raise, a promotion or a purchase, most people return to their original level of happiness. And there is always someone richer, more famous or more powerful — social comparison never ends well.</div>
   </div>`;
 };
+
+/* Two-stage values narrowing: the worksheet asks you to circle ~10, then cut. */
+function valuesTop(){
+  const shortlist = S.s2.values || [], top = S.s2.valuesTop || [];
+  if(!shortlist.length) return '';
+  return `<div class="pick" style="border-color:var(--terra);background:var(--terra-soft)">
+    <div class="pick-head">
+      <label class="fl" style="margin:0;color:var(--terra)">Now cut to your top five · ${top.length}/5 chosen</label>
+      ${top.length?`<button type="button" class="btn sm" data-act="v-clear">Clear</button>`:''}
+    </div>
+    <div class="note" style="margin:0 0 10px">You shortlisted ${shortlist.length}. A value you would not sacrifice anything for is a preference, not a value. Click to promote — five maximum.</div>
+    <div class="chips" style="margin:0">
+      ${shortlist.map(v=>`<button type="button" class="chip${top.includes(v)?' on':''}" data-act="v-top" data-v="${esc(v)}"${(!top.includes(v)&&top.length>=5)?' style="opacity:.45"':''}>${top.includes(v)?'\u2605 ':''}${esc(v)}</button>`).join('')}
+    </div>
+    ${top.length===5?'<div class="note" style="margin-top:10px"><b>These five are your decision rule.</b> When two options conflict, the one that serves more of these wins.</div>':''}
+  </div>`;
+}
 
 /* ---------- STEP 2: PURPOSE ---------- */
 PAGES.s2 = () => {
   const st = STEPS[2];
   const Q = [
-    {k:'strengths', emo:'⚡', tint:'', title:'What am I good at?', ph:'Think about situations at work or in life where you demonstrated critical strengths — creativity, leadership, analytical thinking, empathy, communication…', note:'Ask friends or colleagues for their perspective too — we consistently underestimate our own strengths.', bank:STRENGTH_BANK},
-    {k:'values',    emo:'\u{1F9ED}', tint:'rose', title:'What are my core values?', ph:'Reflect on critical decisions you have made and principles you hold dear — honesty, fairness, integrity, family, freedom, growth, service…', note:'Think about moments when you felt most like yourself, or most proud. What values were you living?', bank:VALUE_BANK},
-    {k:'excites',   emo:'✨', tint:'teal', title:'Which activities light me up?', ph:'What makes you lose track of time? Mentoring, problem-solving, creating, building, connecting people, researching, teaching…', note:"These are the activities where you experience 'flow' — deep engagement and intrinsic motivation.", bank:EXCITE_BANK},
-    {k:'needs',     emo:'\u{1F30D}', tint:'sage', title:'What need can I help address in the world?', ph:'Health, education, climate, equality, justice, community, innovation, love, kindness, security… What problem or aspiration moves you?', note:"This could be one of the UN's 17 Sustainable Development Goals, or something much more personal.", bank:NEED_BANK}
+    {k:'strengths', emo:'⚡', tint:'', title:'What am I good at?', ph:'Think about situations at work or in life where you demonstrated critical strengths — creativity, leadership, analytical thinking, empathy, communication…', note:'Ask friends or colleagues for their perspective too — we consistently underestimate our own strengths.', pick:'Pick your strengths'},
+    {k:'values',    emo:'\u{1F9ED}', tint:'rose', title:'What are my core values?', ph:'Reflect on critical decisions you have made and principles you hold dear — honesty, fairness, integrity, family, freedom, growth, service…', note:'Think about moments when you felt most like yourself, or most proud. What values were you living?', pick:'Pick your values — aim for about ten'},
+    {k:'excites',   emo:'✨', tint:'teal', title:'Which activities light me up?', ph:'What makes you lose track of time? Mentoring, problem-solving, creating, building, connecting people, researching, teaching…', note:"These are the activities where you experience 'flow' — deep engagement and intrinsic motivation.", pick:'Pick the activities'},
+    {k:'needs',     emo:'\u{1F30D}', tint:'sage', title:'What need can I help address in the world?', ph:'Health, education, climate, equality, justice, community, innovation, love, kindness, security… What problem or aspiration moves you?', note:"A goal is a category, not an answer — pick from the 17 below, then narrow it in your own words.", pick:'Pick the goals that move you'}
   ];
   const filled = Q.filter(q=>S.s2[q.k].length || nonEmpty(S.s2[q.k+'Txt'])).length;
 
@@ -882,8 +1278,10 @@ PAGES.s2 = () => {
       <div class="cb">
         <textarea data-b="s2.${q.k}Txt" placeholder="${esc(q.ph)}">${esc(S.s2[q.k+'Txt']||'')}</textarea>
         <div class="note">${esc(q.note)}</div>
-        <div style="margin-top:14px"><label class="fl">Or pick from the bank — these carry into your one-pager</label>
-        ${chipBank('s2.'+q.k, q.bank, true)}</div>
+        ${examples('s2.'+q.k+'Txt')}
+        ${picker('s2.'+q.k, q.pick)}
+        ${q.k==='needs'?`<div class="sdgnote">${SDG17.map(g=>`<div><b>${g.n}. ${esc(g.t)}</b> — ${esc(g.d)}</div>`).join('')}</div>`:''}
+        ${q.k==='values'?valuesTop():''}
       </div>
     </div>`).join('') +
   `<div class="card plain">
@@ -905,7 +1303,8 @@ PAGES.s2 = () => {
       <button class="btn terra" data-act="s2-scaffold">Build a draft</button>
       <div class="note">A belief audit helps more than any generator: ask friends and family what your strengths are, what values you live by, what excites you, and what need you might fill.</div>
       <div class="field" style="margin-top:16px"><label class="fl">What others said about me</label>
-        <textarea data-b="s2.audit" placeholder="Asked Anna, Dad, my old manager. Three of them said the same thing about...">${esc(S.s2.audit)}</textarea></div>
+        <textarea data-b="s2.audit" placeholder="Asked Anna, Dad, my old manager. Three of them said the same thing about...">${esc(S.s2.audit)}</textarea>
+        ${examples('s2.audit')}</div>
       <div id="s2-drafts">${S.s2.drafts.map((d,i)=>`
         <div class="field"><label class="fl">Draft ${i+1}</label>
           <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start">
@@ -920,6 +1319,7 @@ PAGES.s2 = () => {
     <div class="ch sage"><h3>My Purpose Statement</h3><div class="sub">Synthesize your four answers into a single, resonant statement. Start with &ldquo;To…&rdquo; or &ldquo;I exist to…&rdquo;</div></div>
     <div class="cb">
       <textarea data-b="s2.purpose" style="font-family:var(--serif);font-size:18px;min-height:88px" placeholder="e.g., &quot;To lead with curiosity and empathy, building bridges between people and ideas that make the world more just and connected.&quot;">${esc(S.s2.purpose)}</textarea>
+      ${examples('s2.purpose')}
       ${pull('&ldquo;Remain medically passionate, willing to learn, entrepreneurial, and strong-willed to drive medical innovation and create equitable access to health care for people.&rdquo;','Joudi, a Kurdish refugee from Syria, after working through the four questions')}
       ${pull('&ldquo;To help and lead others to aspire.&rdquo;','A chief HR officer at a global industrial company — short enough to act on, and it told her she wanted another senior HR role, just at a different company')}
     </div>
@@ -939,12 +1339,12 @@ PAGES.s3 = () => {
   Q.map(q=>`
     <div class="card">
       <div class="ch ${q.tint}"><div class="icoh"><span class="emo">${q.emo}</span><h3>${esc(q.title)}</h3></div></div>
-      <div class="cb"><textarea data-b="s3.${q.k}" placeholder="${esc(q.ph)}">${esc(S.s3[q.k])}</textarea></div>
+      <div class="cb"><textarea data-b="s3.${q.k}" placeholder="${esc(q.ph)}">${esc(S.s3[q.k])}</textarea>${examples('s3.'+q.k)}</div>
     </div>`).join('') +
   `<div class="card">
     <div class="ch"><div class="icoh"><span class="emo">\u{1F4F0}</span><h3>The headline exercise</h3></div>
       <div class="sub">Straight out of corporate vision workshops: what newspaper headline about you would you like to read a decade from now?</div></div>
-    <div class="cb"><textarea data-b="s3.headline" style="font-family:var(--serif);font-size:18px;min-height:68px" placeholder="&ldquo;Local doctor's coffee-shop clinic has treated 4,000 rough sleepers&rdquo;">${esc(S.s3.headline)}</textarea></div>
+    <div class="cb"><textarea data-b="s3.headline" style="font-family:var(--serif);font-size:18px;min-height:68px" placeholder="&ldquo;Local doctor's coffee-shop clinic has treated 4,000 rough sleepers&rdquo;">${esc(S.s3.headline)}</textarea>${examples('s3.headline')}</div>
   </div>
 
   <div class="card">
@@ -955,6 +1355,8 @@ PAGES.s3 = () => {
         ${S.s3.board.map((bd,i)=>`<span class="chip on pill">${esc(bd)} <button class="btn sm ghost" style="padding:0 3px;margin-left:5px;color:inherit" data-act="s3-del-board" data-i="${i}">×</button></span>`).join('') || '<span class="empty-state">Nothing on the board yet.</span>'}
         ${S.s3.board.length<4?'<button class="chip" data-act="s3-add-board">+ add</button>':''}
       </div>
+      ${S.s3.board.length<4?`<div style="margin-top:14px"><label class="fl">Or start from one of these</label>
+        <div class="chips" style="margin:0">${BOARD_SUGGEST.filter(x=>!S.s3.board.includes(x)).map(x=>`<button type="button" class="chip" data-act="s3-board-pick" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`:''}
     </div>
   </div>
 
@@ -976,6 +1378,7 @@ PAGES.s3 = () => {
       <div class="sub" style="font-size:13px;color:var(--text-secondary);margin:4px 0 14px">Synthesize your reflections into a vivid, specific vision. Bullet points or a single paragraph — but concrete enough to guide real decisions.</div>
       <textarea data-b="s3.vision" style="font-family:var(--serif);font-size:16.5px;min-height:140px;background:var(--surface-1)" placeholder="Describe the life you want to be living in 5–10 years. Be specific about what you want to have built, experienced, and become…">${esc(S.s3.vision)}</textarea>
       <div class="note">Your purpose (step 2) and your strengths should inform and reinforce this vision.</div>
+      ${examples('s3.vision')}
     </div>
   </div>
 
@@ -1058,7 +1461,8 @@ PAGES.s4 = () => {
   <div class="card plain">
     <div class="field"><div class="qlabel">Portfolio reflections</div>
       <textarea data-b="s4.notes" placeholder="What patterns do you see? Does your current portfolio support your purpose and vision? Where can you reallocate time, energy, or money?">${esc(S.s4.notes)}</textarea>
-      <div class="note">Set high-level priorities, not a detailed plan — exactly as a corporate portfolio review does.</div></div>
+      <div class="note">Set high-level priorities, not a detailed plan — exactly as a corporate portfolio review does.</div>
+      ${examples('s4.notes')}</div>
   </div>
 
   ${pull('When Toni, an engineer, finished this exercise he found four areas in the urgent quadrant — significant other (he did not have one), mental health/mindfulness, societal engagement and education/learning — and far too much online entertainment. &ldquo;It became clear what he needed to change.&rdquo;')}`;
@@ -1103,6 +1507,7 @@ PAGES.s5 = () => {
   <div class="card plain">
     <div class="field"><div class="qlabel">Who conducts their life in a way I admire — and why?</div>
       <textarea data-b="s5.admire" placeholder="Think of 2–3 people (colleagues, family members, public figures, historical figures) whose personal and professional lives you admire. What specific choices, habits, or values make them admirable? What would they do if they were in your shoes?">${esc(S.s5.admire||'')}</textarea>
+      ${examples('s5.admire')}
       <div class="note">Your role models do not need to be famous. The parent who is fully present, the colleague who maintains deep friendships — these are equally powerful benchmarks.</div></div>
   </div>
 
@@ -1135,6 +1540,7 @@ PAGES.s5 = () => {
   <div class="card plain">
     <div class="field"><div class="qlabel">What can I apply from these benchmarks to my own life?</div>
       <textarea data-b="s5.benchNotes" placeholder="Based on the research findings and your role models, what specific insights are most relevant to your situation? What practices or priorities do you want to adopt or strengthen?">${esc(S.s5.benchNotes)}</textarea>
+      ${examples('s5.benchNotes')}
       <div class="note">Remember: you cannot copy and paste someone else&rsquo;s life strategy. Yours should be unique to you — but informed by what works.</div></div>
   </div>
 
@@ -1142,8 +1548,8 @@ PAGES.s5 = () => {
     <div class="ch"><h3>Going deeper: a job and career substrategy</h3>
       <div class="sub">If you know which life unit needs work but not what to change, write a substrategy for it — exactly as a business unit does under a corporate strategy. Career is the most common; the same pattern works for family, health or mindfulness.</div></div>
     <div class="cb">
-      ${JOB_Q.map((q,i)=>`<div class="field"><div class="qlabel">${esc(q)}</div><textarea data-b="s5.jobA.${i}" style="min-height:70px">${esc(S.s5.jobA[i]||'')}</textarea></div>`).join('')}
-      <div class="field"><label class="fl">So my career substrategy is</label><textarea data-b="s5.jobStrategy">${esc(S.s5.jobStrategy)}</textarea></div>
+      ${JOB_Q.map((q,i)=>`<div class="field"><div class="qlabel">${esc(q)}</div><textarea data-b="s5.jobA.${i}" style="min-height:70px">${esc(S.s5.jobA[i]||'')}</textarea>${examples('job:'+i, JOB_EXAMPLES[i])}</div>`).join('')}
+      <div class="field"><label class="fl">So my career substrategy is</label><textarea data-b="s5.jobStrategy">${esc(S.s5.jobStrategy)}</textarea>${examples('s5.jobStrategy')}</div>
     </div>
   </div>`;
 };
@@ -1164,6 +1570,10 @@ PAGES.s6 = () => {
       <div class="qlabel">Brainstorm: what could I change?</div>
       <textarea data-b="s6.brainstorm" style="min-height:150px" placeholder="Generate a long list of potential changes — small and large. Examples: reconnect with 3 old friends, visit grandpa weekly, change jobs, start a meditation practice, spend more time with kids, exercise daily, start a gratitude journal, move abroad, switch careers, start a business, volunteer monthly…">${esc(S.s6.brainstorm)}</textarea>
       <div class="note">Don&rsquo;t filter yet — just generate possibilities. You have 168 hours per week, so some changes will require reducing, outsourcing, or bundling existing activities.</div>
+      ${examples('s6.brainstorm')}
+      ${picker('s6.unmetFeel','How does the current portfolio make you feel?')}
+      ${picker('s6.unmetNeeds','Which needs is it failing to meet?')}
+      <div class="note">Rosenberg’s point: a request that is not traced back to an unmet need is a demand on yourself, and it will not survive February.</div>
     </div>
   </div>
 
@@ -1224,10 +1634,10 @@ PAGES.s6 = () => {
     <div class="cb">
       <div class="grid2" style="margin-bottom:8px">${FREE_TIME_TACTICS.map(t=>`<div style="border:1px solid var(--line);border-radius:9px;padding:12px 14px"><b>${esc(t.t)}</b><div class="tsub" style="margin-top:3px">${esc(t.d)}</div></div>`).join('')}</div>
       <div class="field" style="margin-top:16px"><label class="fl">My reallocation plan</label>
-        <textarea data-b="s6.freeing" placeholder="Cut online entertainment 6h &rarr; 2h. Bundle sport with my partner (covers two life units at once). Outsource…">${esc(S.s6.freeing)}</textarea></div>
+        <textarea data-b="s6.freeing" placeholder="Cut online entertainment 6h &rarr; 2h. Bundle sport with my partner (covers two life units at once). Outsource…">${esc(S.s6.freeing)}</textarea>${examples('s6.freeing')}</div>
       <div class="callout"><b>Leave slack.</b> Life strategy is about setting priorities, not filling every waking minute. Reserve downtime in the calendar — research puts peak happiness at two to five hours of free time a day.</div>
       <div class="field"><label class="fl">Why these choices and not the others</label>
-        <textarea data-b="s6.reflect" placeholder="I am deliberately not doing X this year because…">${esc(S.s6.reflect)}</textarea></div>
+        <textarea data-b="s6.reflect" placeholder="I am deliberately not doing X this year because…">${esc(S.s6.reflect)}</textarea>${examples('s6.reflect')}</div>
       <div class="callout ok"><b>Remember:</b> even a small change can have a big impact. Research shows that just 15 minutes of physical activity per day increases life expectancy by three years. Small, consistent actions compound over time — and ripple outward to everyone around you.</div>
     </div>
   </div>
@@ -1300,13 +1710,13 @@ PAGES.s7 = () => {
     <div class="cb">
       <div class="field"><div class="ask">⚓ Anchoring</div>
         <div class="why">Who will you tell about this plan, or invite to build their own life strategy alongside you and workshop the results together?</div>
-        <textarea data-b="s7.anchor" placeholder="Tell Marcus. Ask Anna and Tom to do their own and meet in six weeks.">${esc(S.s7.anchor)}</textarea></div>
+        <textarea data-b="s7.anchor" placeholder="Tell Marcus. Ask Anna and Tom to do their own and meet in six weeks.">${esc(S.s7.anchor)}</textarea>${examples('s7.anchor')}</div>
       <div class="field"><div class="ask">\u{1F3AF} Consequences</div>
         <div class="why">How will you reward yourself for succeeding — and what is the penalty if you do not? Toni promised a significant donation to charity if he broke his commitments.</div>
-        <textarea data-b="s7.consequence" placeholder="Reward: … Penalty: …">${esc(S.s7.consequence)}</textarea></div>
+        <textarea data-b="s7.consequence" placeholder="Reward: … Penalty: …">${esc(S.s7.consequence)}</textarea>${examples('s7.consequence')}</div>
       <div class="field"><div class="ask">\u{1F4C5} Check-ins</div>
         <div class="why">When each week will you spend 15 minutes reviewing and updating your life strategy?</div>
-        <textarea data-b="s7.checkin" placeholder="Sunday 18:00, 15 min, before the study session.">${esc(S.s7.checkin)}</textarea></div>
+        <textarea data-b="s7.checkin" placeholder="Sunday 18:00, 15 min, before the study session.">${esc(S.s7.checkin)}</textarea>${examples('s7.checkin')}</div>
     </div>
   </div>
 
@@ -1315,6 +1725,7 @@ PAGES.s7 = () => {
       <div class="sub">BCG recommends a 15-minute weekly check-in plus a one-to-two-hour deep review every 6–12 months. Half of companies review strategy annually; 20% do it more often.</div></div>
     <div class="cb">
       <textarea data-b="s7.schedule" placeholder="e.g., &quot;Every Sunday at 8pm — 15 min review. Every 6 months on my birthday — full strategy review with my accountability partner.&quot;">${esc(S.s7.schedule||'')}</textarea>
+      ${examples('s7.schedule')}
       <div class="btnrow"><a class="btn sm" href="#review">Open the 6-Month Review tool &rarr;</a></div>
     </div>
   </div>`;
@@ -1341,13 +1752,13 @@ PAGES.onepager = () => {
   const s1body = [txt(S.s1.takeaway), gaps.length?`<div class="ops-sub">Where I fall short today</div>`+list(gaps.map(g=>`<li><b>${esc(g.label)}</b> — importance ${g.imp}, satisfaction ${g.sat} <span style="color:var(--div-neg);font-weight:600">(+${g.imp-g.sat})</span></li>`)):''].filter(Boolean).join('');
   const s2fields = [
     ['What I am good at', pick(S.s2.strengths, nonEmpty(S.s2.strengthsTxt)?[S.s2.strengthsTxt]:[])],
-    ['My core values',    pick(S.s2.values,    nonEmpty(S.s2.valuesTxt)?[S.s2.valuesTxt]:[])],
+    ['My core values',    (S.s2.valuesTop||[]).length ? (S.s2.valuesTop.map(esc).join(' · ') + (S.s2.values.length>S.s2.valuesTop.length ? ` <span style="color:var(--text-muted)">(from ${S.s2.values.length} shortlisted)</span>` : '')) : pick(S.s2.values, nonEmpty(S.s2.valuesTxt)?[S.s2.valuesTxt]:[])],
     ['What lights me up', pick(S.s2.excites,   nonEmpty(S.s2.excitesTxt)?[S.s2.excitesTxt]:[])],
     ['The need I address',pick(S.s2.needs,     nonEmpty(S.s2.needsTxt)?[S.s2.needsTxt]:[])]
   ].filter(f=>f[1]);
   const s2body = [
     nonEmpty(S.s2.purpose)?`<div class="body" style="font-family:var(--serif);font-size:18px;line-height:1.45">${esc(S.s2.purpose)}</div>`:'',
-    s2fields.length?`<div class="opmeta">${s2fields.map(f=>`<div><span class="k">${esc(f[0])}</span>${esc(f[1])}</div>`).join('')}</div>`:''
+    s2fields.length?`<div class="opmeta">${s2fields.map(f=>`<div><span class="k">${esc(f[0])}</span>${f[0]==='My core values'?f[1]:esc(f[1])}</div>`).join('')}</div>`:''
   ].filter(Boolean).join('');
   const s3body = [txt(S.s3.vision),
     nonEmpty(S.s3.headline)?`<div class="body" style="font-family:var(--serif);font-style:italic;color:var(--text-secondary);margin-top:8px">Headline: “${esc(S.s3.headline)}”</div>`:'',
@@ -1536,6 +1947,7 @@ PAGES.review = () => {
     <div class="card plain">
       <div class="field" style="margin:0"><div class="qlabel">Review notes</div>
         <textarea data-b="reviewNotes" placeholder="What actually changed? What setbacks or shifting circumstances do I need to account for? Which of the seven steps needs rewriting?">${esc(S.reviewNotes||'')}</textarea>
+        ${examples('reviewNotes')}
         <div class="note">Review all seven steps, consider setbacks or shifting circumstances, and adjust. Then save a fresh snapshot.</div></div>
     </div>`:''}`;
 };
@@ -1736,6 +2148,32 @@ const ACTS = {
   's3-del-board'(el){ S.s3.board.splice(+el.dataset.i,1); },
   's4-mode'(el){ S.s4.colorMode = el.dataset.v; },
   's4-filter'(el){ S.s4.filter = +el.dataset.v; },
+  'v-top'(el){
+    const v = el.dataset.v, top = S.s2.valuesTop || [];
+    const i = top.indexOf(v);
+    if(i>=0) top.splice(i,1);
+    else if(top.length < 5) top.push(v);
+    else { alert('Five is the limit. Remove one first — that is the exercise.'); return true; }
+    S.s2.valuesTop = top;
+  },
+  'v-clear'(){ S.s2.valuesTop = []; },
+  's3-board-pick'(el){ if(S.s3.board.length<4) S.s3.board.push(el.dataset.v); },
+  'pick-toggle'(el){ const p=el.dataset.p; UI.open[p] = !UI.open[p]; if(!UI.open[p]) UI.q[p]=''; },
+  'pick-add'(el){
+    const p = el.dataset.p, v = prompt('Add your own ' + BANKS[p].noun.replace(/s$/,'') + ':');
+    if(!v || !v.trim()) return;
+    const arr = getPath(p)||[]; if(!arr.includes(v.trim())) arr.push(v.trim()); setPath(p,arr);
+  },
+  'ex-toggle'(el){ const k='ex:'+el.dataset.p; UI.open[k] = !UI.open[k]; },
+  'ex-use'(el){
+    const p = el.dataset.p, i = +el.dataset.i;
+    const list = (p.startsWith('job:') ? JOB_EXAMPLES[+p.split(':')[1]] : EXAMPLES[p]);
+    const txt = list[i];
+    const target = p.startsWith('job:') ? 's5.jobA.'+p.split(':')[1] : p;
+    const cur = (getPath(target)||'').trim();
+    setPath(target, cur ? cur + '\n\n' + txt : txt);
+    UI.open['ex:'+p] = false;
+  },
   'snap-save'(){
     const copy = JSON.parse(JSON.stringify(S));
     delete copy.snapshots; delete copy.reviewSel; delete copy.reviewNotes;
